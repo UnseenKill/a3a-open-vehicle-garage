@@ -28,6 +28,7 @@ A3OVG_VERIFY_SERVER();
 
 private _storage = [] call EFUNC(core,getStorage);
 private _data = _self call["serialize", []];
+private _toc = _self call["serializeTOC", []];
 
-(_storage call["updateTOC", [_self get "_uuid", _data, true]]) &&
+(_storage call["updateTOC", [_self get "_uuid", _toc, true]]) &&
 { _storage call["writeVehicle", [_self get "_uuid", _data]] };

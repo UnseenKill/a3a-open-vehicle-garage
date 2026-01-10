@@ -35,6 +35,7 @@ PREP(method_serializeInventory);
 PREP(method_serializeMisc);
 PREP(method_serializeProperties);
 PREP(method_serializeResupply);
+PREP(method_serializeTOC);
 PREP(method_serializeWeaponry);
 PREP(method_setLocked);
 PREP(method_setOwner);

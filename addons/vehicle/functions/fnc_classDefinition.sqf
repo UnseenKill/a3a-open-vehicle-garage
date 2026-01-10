@@ -235,6 +235,13 @@ createHashMapFromArray[
     METHOD_DEFINE(serializeResupply),
 
     /**
+     * serializeTOC() -> HashMap
+     *
+     * Serialize vehicle Table of Contents data.
+     */
+    METHOD_DEFINE(serializeTOC),
+
+    /**
      * serializeWeaponry(HashMap data) -> Nothing
      *
      * Serialize vehicle weaponry state into data.
