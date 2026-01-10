@@ -57,6 +57,8 @@ if !assert(_extract params[
     ["_vehicleClass", nil, [""]]
 ]) exitWith {};
 
+_vehicle setVariable["BIS_enableRandomization", false];
+
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
 
 _vehicle enableSimulation false;
