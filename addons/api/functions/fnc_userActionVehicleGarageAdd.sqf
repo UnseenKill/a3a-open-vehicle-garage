@@ -38,7 +38,7 @@ A3OVG_GET_CONFIG(_config);
 _this deleteAt 0;
 params[
     ["_priority", 6, [0]],
-    ["_range", getNumber(_config >> "Features" >> "vehicleUserActionRadius"), [0]]
+    ["_range", getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]]
 ];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
