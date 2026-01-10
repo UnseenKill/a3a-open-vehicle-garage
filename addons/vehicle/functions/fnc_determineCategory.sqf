@@ -7,12 +7,13 @@ Description:
 
 Parameters:
     0: _vehicle - Vehicle object <OBJECT>
+    1: _object - Vehicle hashmap object <HASHMAP>
 
 Optional:
 
 Example:
     (begin example)
-    [_vehicle] call A3OVG_vehicle_fnc_determineCategory;
+    [_vehicle, _self] call A3OVG_vehicle_fnc_determineCategory;
     (end example)
 
 Returns:
@@ -27,16 +28,19 @@ Author:
 A3OVG_FUNCTION_PREAMBLE(QFUNC(determineCategory));
 
 if !assert(params[
-    ["_vehicle", nil, [objNull]]
+    ["_vehicle", nil, [objNull]],
+    ["_object", nil, [createHashMap]]
 ]) exitWith {};
+
 if !assert(!isNull _vehicle) exitWith {};
+if !assert(VALIDATE_OBJECT(_object,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
 private _keys = GVAR(categoryFilters) get "priority";
 private _index = _keys findIf {
     private _categoryData = GVAR(categoryFilters) get "filters" get _x;
     private _filters = _categoryData get "filter";
 
-    _filters findIf { [_vehicle] call _x } != -1;
+    _filters findIf { [_vehicle, _object] call _x } != -1;
 };
 
 // There's a category to which any vehicle can default to; hence the assertion
