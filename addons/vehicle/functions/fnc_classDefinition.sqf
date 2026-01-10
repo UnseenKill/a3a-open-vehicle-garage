@@ -102,6 +102,13 @@ createHashMapFromArray[
     METHOD_DEFINE(getUUID),
 
     /**
+     * hasResupplyCapability(String resupplyType) -> Boolean
+     *
+     * Check if the vehicle has resupply capability.
+     */
+    METHOD_DEFINE(hasResupplyCapability),
+
+    /**
      * isLocked() -> Boolean
      *
      * Check if the vehicle is locked to its owner.
