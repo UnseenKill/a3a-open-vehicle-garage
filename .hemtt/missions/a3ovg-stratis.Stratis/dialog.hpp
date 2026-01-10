@@ -28,6 +28,12 @@ class GVAR(RscButtonDefault): GVAR(RscButton) {
     colorBackgroundDisabled[] = PRGB(GUI_BCG_RGB,0.5);
 };
 
+class GVAR(RscControlsGroupNoVScroll): RscControlsGroup {
+    class VScrollbar {
+        autoScrollEnabled = 0;
+    };
+};
+
 class GVAR(RscMiniButton): RscActiveText {
     style = ST_PICTURE;
 
@@ -102,7 +108,7 @@ class GVAR(Dialog) {
                     h = QUOTE(safeZoneH * 0.75);
                 };
 
-                class PanelLeft: RscControlsGroup {
+                class PanelLeft: GVAR(RscControlsGroupNoVScroll) {
                     x = QUOTE(pixelW * 8);
                     y = QUOTE(pixelH * 8);
                     w = QUOTE(safeZoneW * 0.2 - pixelW * 16);
@@ -119,14 +125,14 @@ class GVAR(Dialog) {
                         class MiniButtons: RscControlsGroup {
                             idc = IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST;
                             x = 0;
-                            y = QUOTE(pixelH * 8 + lineHeight);
+                            y = QUOTE(lineHeight + pixelH * 8);
                             w = QUOTE(safeZoneW * 0.2 - pixelW * 16);
-                            h = QUOTE(lineHeight - pixelH * 8);
+                            h = QUOTE(pixelH * 64);
 
                             class Controls {
                                 class BG: RscText {
                                     w = QUOTE(safeZoneW * 0.2 - pixelW * 16);
-                                    h = QUOTE(lineHeight - pixelH * 8);
+                                    h = QUOTE(pixelH * 64);
                                     colorBackground[] = {0,0,0,0.4};
                                 };
 
@@ -185,9 +191,9 @@ class GVAR(Dialog) {
                         class VehicleList: RscTree {
                             idc = IDC_RSCGARAGEDIALOG_LIST_VEHICLES;
                             x = 0;
-                            y = QUOTE(pixelH * 8 + 2 * lineHeight);
+                            y = QUOTE(lineHeight + pixelH * 80);
                             w = QUOTE(safeZoneW * 0.2 - pixelW * 16);
-                            h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 3);
+                            h = QUOTE(safeZoneH * 0.75 - lineHeight * 2 - pixelH * 104);
                             colorBackground[] = {0,0,0,0.4};
                             onLoad = QUOTE(call FUNC(dialogTreeOnLoad));
                         };
@@ -227,7 +233,7 @@ class GVAR(Dialog) {
                     };
                 };
 
-                class PanelMain: RscControlsGroup {
+                class PanelMain: GVAR(RscControlsGroupNoVScroll) {
                     x = QUOTE(safeZoneW * 0.2);
                     y = QUOTE(pixelH * 8);
                     w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
