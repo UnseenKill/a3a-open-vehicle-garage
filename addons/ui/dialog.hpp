@@ -13,6 +13,7 @@ FORWARD(RscControlsGroup);
 FORWARD(RscLine);
 FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
+FORWARD(RscProgress);
 FORWARD(RscStructuredText);
 FORWARD(RscText);
 FORWARD(RscTree);
@@ -45,6 +46,12 @@ class GVAR(RscMiniButton): RscActiveText {
     y = QUOTE(pixelH * 4);
     w = QUOTE(pixelW * 48);
     h = QUOTE(pixelH * 48);
+};
+
+class GVAR(RscProgress): RscProgress {
+    colorBar[] = PRGB(GUI_BCG_RGB,0.75);
+    colorFrame[] = {1,1,1,1};
+    onLoad = "(_this # 0) progressSetPosition 0";
 };
 
 class GVAR(RscTabButton): GVAR(RscButton) {
@@ -269,12 +276,13 @@ class GVAR(Dialog) {
                             x = 0;
                             y = QUOTE(lineHeight + pixelH * 8);
                             w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
-                            h = QUOTE(safeZoneH * 0.75 - pixelH * 24 - lineHeight);
+                            h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 2);
 
                             class Controls {
                                 class Background: GVAR(RscTextBackground) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
-                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 24 - lineHeight);
+                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 2);
+                                    colorBackground[] = {0.482, 0.518, 0.506, 1};
                                 };
 
                                 class TabWait: RscControlsGroup {
@@ -283,7 +291,7 @@ class GVAR(Dialog) {
                                     x = QUOTE(pixelW * 8);
                                     y = QUOTE(pixelH * 8);
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 40 - lineHeight);
+                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
                                     onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(isMainTabhost),true)]);
 
@@ -304,7 +312,7 @@ class GVAR(Dialog) {
                                     x = QUOTE(pixelW * 8);
                                     y = QUOTE(pixelH * 8);
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 40 - lineHeight);
+                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
                                     onLoad = QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabOverviewOnLoad)})] call FUNC(dialogRegisterTabHostCtrl));
 
@@ -359,7 +367,7 @@ class GVAR(Dialog) {
                                             x = 0;
                                             y = QUOTE(6 * lineHeight);
                                             w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-                                            h = QUOTE(safeZoneH * 0.75 - pixelH * 40 - 7 * lineHeight);
+                                            h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 8);
                                             sizeEx = QUOTE(safeZoneH * 0.02);
                                         };
                                     };
@@ -371,7 +379,7 @@ class GVAR(Dialog) {
                                     x = QUOTE(pixelW * 8);
                                     y = QUOTE(pixelH * 8);
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 40 - lineHeight);
+                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
                                     onLoad = QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabCustomizeOnLoad)})] call FUNC(dialogRegisterTabHostCtrl));
 
@@ -396,6 +404,83 @@ class GVAR(Dialog) {
                                             text = "#(rgb,8,8,3)color(0,0,0,1)";
                                         };
                                     };
+                                };
+                            };
+                        };
+
+                        class ResupplyGauges: RscControlsGroup {
+                            x = 0;
+                            y = QUOTE(safeZoneH * 0.75 - pixelH * 16 - lineHeight);
+                            w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
+                            h = QUOTE(lineHeight);
+
+                            class Controls {
+                                class BG: GVAR(RscTextBackground) {
+                                    w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
+                                    h = QUOTE(lineHeight);
+                                    colorBackground[] = {0,0,0,1};
+                                };
+
+                                class Label: GVAR(RscText) {
+                                    idc = IDC_RSCGARAGEDIALOG_TEXT_RESUPPLY_LABEL;
+                                    text = CSTRING(GarageDialog_Resupply_Label_Gauges);
+                                    x = 0;
+                                    y = 0;
+                                    w = QUOTE(safeZoneW * 0.1);
+                                };
+
+                                class FuelGauge: GVAR(RscProgress) {
+                                    idc = IDC_RSCGARAGEDIALOG_PROGRESS_FUEL;
+                                    x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                };
+
+                                class FuelGaugeLabel: GVAR(RscText) {
+                                    idc = IDC_RSCGARAGEDIALOG_TEXT_RESUPPLY_FUEL;
+                                    text = CSTRING(GarageDialog_Resupply_Label_Fuel);
+                                    x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                    style = ST_CENTER;
+                                };
+
+                                class AmmoGauge: GVAR(RscProgress) {
+                                    idc = IDC_RSCGARAGEDIALOG_PROGRESS_AMMO;
+                                    x = QUOTE(safeZoneW * 0.2 + pixelW * 16);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                };
+
+                                class AmmoGaugeLabel: GVAR(RscText) {
+                                    idc = IDC_RSCGARAGEDIALOG_TEXT_RESUPPLY_AMMO;
+                                    text = CSTRING(GarageDialog_Resupply_Label_Ammo);
+                                    x = QUOTE(safeZoneW * 0.2 + pixelW * 16);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                    style = ST_CENTER;
+                                };
+
+                                class RepairGauge: GVAR(RscProgress) {
+                                    idc = IDC_RSCGARAGEDIALOG_PROGRESS_REPAIR;
+                                    x = QUOTE(safeZoneW * 0.3 + pixelW * 24);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                };
+
+                                class RepairGaugeLabel: GVAR(RscText) {
+                                    idc = IDC_RSCGARAGEDIALOG_TEXT_RESUPPLY_REPAIR;
+                                    text = CSTRING(GarageDialog_Resupply_Label_Repair);
+                                    x = QUOTE(safeZoneW * 0.3 + pixelW * 24);
+                                    y = QUOTE(pixelH * 4);
+                                    w = QUOTE(safeZoneW * 0.1);
+                                    h = QUOTE(lineHeight - pixelH * 8);
+                                    style = ST_CENTER;
                                 };
                             };
                         };

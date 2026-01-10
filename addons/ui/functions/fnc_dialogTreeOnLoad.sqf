@@ -35,4 +35,6 @@ _treeView setVariable[QGVAR(loaded), createHashMap];
 _treeView ctrlAddEventHandler["TreeExpanded", { call FUNC(dialogTreeOnExpanded) }];
 _treeView ctrlAddEventHandler["TreeSelChanged", { call FUNC(dialogTreeOnSelChanged) }];
 
+[A3OVG_EVENT_UI_TOCUPDATE, { call FUNC(dialogTreeOnUpdateTOC) }, [_treeView]] call FUNC(subscribeToEvent);
+
 nil;

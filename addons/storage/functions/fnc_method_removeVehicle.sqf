@@ -47,7 +47,7 @@ try {
     };
 
     if !(_keepTOC) then {
-        _self call["removeKey", [SECTION_TOC, _uuid]];
+        _self call["updateTOC", [_uuid, createHashMap, false]];
     };
 
     _self call["removeKey", [SECTION_VEHICLE, _uuid]];

@@ -32,6 +32,10 @@
 #define A3OVG_MAKE_SCHEDULED(function) \
     if (!canSuspend) exitWith { _this spawn function }
 
+#define A3OVG_RESUPPLY_AMMO QUOTE(DOUBLES(PREFIX,ammo))
+#define A3OVG_RESUPPLY_FUEL QUOTE(DOUBLES(PREFIX,fuel))
+#define A3OVG_RESUPPLY_REPAIR QUOTE(DOUBLES(PREFIX,repair))
+
 #define A3OVG_UI_PUSH_CONTEXT() \
     (EGVAR(ui,context) pushBack [])
 #define A3OVG_UI_POP_CONTEXT() \
