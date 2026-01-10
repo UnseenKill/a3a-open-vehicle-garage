@@ -93,6 +93,22 @@
             <English>Repair Capacity</English>
             <German>Reparaturkapazität</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Ammo">
+            <English>Ammo</English>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Fuel">
+            <English>Fuel</English>
+            <German>Kraftstoff</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Gauges">
+            <English>Resupply status:</English>
+            <German>Nachschubzustand:</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Repair">
+            <English>Repair</English>
+            <German>Reparatur</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_CategoryLoading">
             <English>%1 (Loading from server...)</English>
             <German>%1 (Lade vom Server...)</German>
