@@ -17,6 +17,7 @@ PREP(method_isLocked);
 PREP(method_createUUID);
 PREP(method_getCategory);
 PREP(method_getUUID);
+PREP(method_hasResupplyCapability);
 PREP(method_loadFrom);
 PREP(method_restore);
 PREP(method_restoreCustomization);
