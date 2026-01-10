@@ -1,6 +1,9 @@
 A3OVG
 =====
 
+[![pipeline status](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/badges/dev/pipeline.svg)](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/commits/dev)
+[![Latest Release](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/badges/release.svg)](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/releases)
+[![Wiki](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/badges/custom.svg?key_text=Wiki&value_text=Link&value_color=ffc030)][a3ovg-wiki]
 [![Discord](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/badges/custom.svg?key_text=Discord&value_text=Link&value_color=db4000)][discord]
 
 **Arma ]|[ Open Vehicle Garage**
@@ -42,6 +45,8 @@ Usage
 
 A3OVG does nothing by itself. It's made to be used by third party mods as a vehicle storage.
 
+Take a look at the configuration & usage pages on the [mod's wiki page][a3ovg-wiki].
+
 Bugs
 ----
 
@@ -52,6 +57,7 @@ Authors
 
 * UnseenKill/gor3Splatter
 
+[a3ovg-wiki]: https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage/-/wikis/home
 [arma-tools]: https://store.steampowered.com/app/233800/Arma_3_Tools/
 [discord]: https://discord.gg/TfgYZeRWf4
 [git]: https://git-scm.com/downloads

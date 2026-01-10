@@ -95,11 +95,25 @@ createHashMapFromArray[
     METHOD_DEFINE(getCategory),
 
     /**
+     * getResupplyGauge(String supplyType) -> Array[current, max, isVanilla]
+     *
+     * Get resupply gauge information for a specific supply type.
+     */
+    METHOD_DEFINE(getResupplyGauge),
+
+    /**
      * getUUID() -> String
      *
      * Get the UUID of the vehicle.
      */
     METHOD_DEFINE(getUUID),
+
+    /**
+     * hasResupplyCapability(String resupplyType) -> Boolean
+     *
+     * Check if the vehicle has resupply capability.
+     */
+    METHOD_DEFINE(hasResupplyCapability),
 
     /**
      * isLocked() -> Boolean
@@ -151,6 +165,13 @@ createHashMapFromArray[
     METHOD_DEFINE(restoreInventory),
 
     /**
+     * restoreMisc(Object vehicle, HashMap data) -> Nothing
+     *
+     * Restore vehicle miscellaneous data from serialized data.
+     */
+    METHOD_DEFINE(restoreMisc),
+
+    /**
      * restoreResupply(Object vehicle, HashMap data) -> Nothing
      *
      * Restore vehicle resupply from serialized data.
@@ -200,6 +221,13 @@ createHashMapFromArray[
     METHOD_DEFINE(serializeInventory),
 
     /**
+     * serializeMisc(HashMap data) -> Nothing
+     *
+     * Serialize vehicle miscellaneous data into data.
+     */
+    METHOD_DEFINE(serializeMisc),
+
+    /**
      * serializeProperties(HashMap data) -> Nothing
      *
      * Serialize vehicle properties into data.
@@ -212,6 +240,13 @@ createHashMapFromArray[
      * Serialize vehicle resupply state into data.
      */
     METHOD_DEFINE(serializeResupply),
+
+    /**
+     * serializeTOC() -> HashMap
+     *
+     * Serialize vehicle Table of Contents data.
+     */
+    METHOD_DEFINE(serializeTOC),
 
     /**
      * serializeWeaponry(HashMap data) -> Nothing

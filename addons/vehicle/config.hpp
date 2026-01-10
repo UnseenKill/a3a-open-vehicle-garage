@@ -12,7 +12,7 @@ class A3OVG_CONFIG_CLASS_BASE {
             displayName = "";
             // Icon for the category
             icon = "";
-            // filter function: Bool [Object vehicle]
+            // filter function: Bool [Object vehicle, Hashmap vehicleHashmapObject]
             filter[] = {QUOTE(true)};
         };
 

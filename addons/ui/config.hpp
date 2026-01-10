@@ -7,7 +7,7 @@ class A3OVG_CONFIG_CLASS_BASE {
     class Features {
         // Whether to collapse multiple hints into one or execute callback on
         // all hints in current context
-        uiHintsCollapse = 0;
+        uiHintsCollapse = 1;
         // When collapsing hints, whether to use LIFO when executing subsequent
         // callbacks for non-collapsed hints
         uiHintsUncollapsedLIFO = 1;

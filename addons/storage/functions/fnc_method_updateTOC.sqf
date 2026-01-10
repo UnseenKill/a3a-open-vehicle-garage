@@ -21,12 +21,13 @@ Returns:
     <BOOL> Success status
 
 Environment:
-    Client/Server, Unscheduled
+    Server, Unscheduled
 
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 METHOD_PREAMBLE(updateTOC);
+A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_uuid", nil, [""]],
@@ -37,11 +38,7 @@ if !assert(params[
 private _result = if !(_create) then {
     _self call["removeKey", [SECTION_TOC, _uuid]];
 } else {
-    _self call["write", [SECTION_TOC, _uuid, createHashMapFromArray[
-        ["class", _data get "class"],
-        ["category", _data get "category"],
-        ["displayName", _data get "displayName"]
-    ]]];
+    _self call["write", [SECTION_TOC, _uuid, _data]];
 };
 
 if (_result) then {

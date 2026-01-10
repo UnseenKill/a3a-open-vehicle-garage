@@ -77,6 +77,10 @@
             <English>Inventory</English>
             <German>Inventar</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Plate_Label">
+            <English>License Plate</English>
+            <German>Kennzeichen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RearmCapacity_Label">
             <English>Rearm Capacity</English>
             <German>Nachladekapazität</German>
@@ -88,6 +92,34 @@
         <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RepairCapacity_Label">
             <English>Repair Capacity</English>
             <German>Reparaturkapazität</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Ammo">
+            <English>Ammunition</English>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Fuel">
+            <English>Fuel</English>
+            <German>Kraftstoff</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Gauges">
+            <English>Resupply status:</English>
+            <German>Nachschubzustand:</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Repair">
+            <English>Repair</English>
+            <German>Reparatur</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoAmmoVehicles">
+            <English>No rearming vehicles in garage.</English>
+            <German>Keine Aufmunitionierungsfahrzeuge in der Garage.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoFuelVehicles">
+            <English>No refueling vehicles in garage.</English>
+            <German>Keine Betankungsfahrzeuge in der Garage.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoRepairVehicles">
+            <English>No repair vehicles in garage.</English>
+            <German>Keine Reparaturfahrzeuge in der Garage.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_CategoryLoading">
             <English>%1 (Loading from server...)</English>

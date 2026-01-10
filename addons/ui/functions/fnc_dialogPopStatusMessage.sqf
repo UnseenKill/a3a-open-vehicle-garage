@@ -20,6 +20,10 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
+// Messages might still be queued but the dialog closed in frustration before.
+// Don't bother spooling up the function in that case.
+if !(dialog) exitWith {};
+
 A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPopStatusMessage),_display);
 
 _display setVariable[QGVAR(messagePopping), true];
