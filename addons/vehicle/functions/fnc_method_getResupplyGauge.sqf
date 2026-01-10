@@ -41,7 +41,7 @@ private _resupplyData = _serialized get "cargo";
 
 switch _supplyType do {
     case A3OVG_RESUPPLY_AMMO: {
-        if A3OVG_HAVE_ACE() then {
+        if (_resupplyData get "rearm" get "aceCurrent" isNotEqualTo -1) then {
             [_resupplyData get "rearm" get "aceCurrent", _resupplyData get "rearm" get "aceMax", false];
         } else {
             [_resupplyData get "rearm" get "cargo", 1, true];
@@ -49,7 +49,7 @@ switch _supplyType do {
     };
 
     case A3OVG_RESUPPLY_FUEL: {
-        if A3OVG_HAVE_ACE() then {
+        if (_resupplyData get "refuel" get "aceCurrent" isNotEqualTo -1) then {
             [_resupplyData get "refuel" get "aceCurrent", _resupplyData get "refuel" get "aceMax", false];
         } else {
             [_resupplyData get "refuel" get "cargo", 1, true];

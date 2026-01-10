@@ -3,6 +3,7 @@ PREP(bbCollides);
 PREP(broadcastEvent);
 PREP(getClassModInfo);
 PREP(getParentMethod);
+PREP(interpolateColor);
 PREP(new);
 PREP(registerClassDefinition);
 PREP(scourConfig);

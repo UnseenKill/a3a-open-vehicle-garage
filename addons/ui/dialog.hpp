@@ -45,7 +45,7 @@ class GVAR(RscMiniButton): RscActiveText {
 class GVAR(RscProgress): RscProgress {
     colorBar[] = PRGB(GUI_BCG_RGB,0.75);
     colorFrame[] = {1,1,1,1};
-    onLoad = "(_this # 0) progressSetPosition 0.4";
+    onLoad = "(_this # 0) progressSetPosition 0";
 };
 
 class GVAR(RscTabButton): GVAR(RscButton) {
@@ -416,6 +416,7 @@ class GVAR(Dialog) {
                                 };
 
                                 class Label: GVAR(RscText) {
+                                    idc = IDC_RSCGARAGEDIALOG_TEXT_RESUPPLY_LABEL;
                                     text = CSTRING(GarageDialog_Resupply_Label_Gauges);
                                     x = 0;
                                     y = 0;

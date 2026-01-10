@@ -21,6 +21,7 @@ PREP(dialogTreeOnLoad);
 PREP(dialogTreeOnSelChanged);
 PREP(dialogTreeOnUpdateTOC);
 PREP(dialogTreeUpdateVehicleEntry);
+PREP(dialogUpdateResupplyGauges);
 PREP(dialogUpdateUI);
 PREP(dialogWaitUntilTrue);
 PREP(showHint);
