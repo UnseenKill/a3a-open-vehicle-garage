@@ -85,6 +85,7 @@ GVAR(placementAbort) = false;
 GVAR(placeVehicle) = _vehicle;
 GVAR(collisions) = [];
 GVAR(paintBBs) = [_vehicle];
+GVAR(wantWater) = _vehicle isKindOf "Ship";
 GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] apply {
     actionKeys _x;
 }];
@@ -141,8 +142,13 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     if (!_wantUpdate && { _pos distance getPosATL _vehicle < 0.25 }) exitWith {};
 
-    _vehicle setPosATL [_pos#0, _pos#1, 0.05];
-    _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
+    if GVAR(wantWater) then {
+        _vehicle setPosASLW[_pos#0, _pos#1, 0];
+        _vehicle setVectorUp[0,0,1];
+    } else {
+        _vehicle setPosATL[_pos#0, _pos#1, 0.05];
+        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
+    };
 
     if (GVAR(rotateCW)) then {
         _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
@@ -160,7 +166,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     GVAR(paintBBs) = GVAR(paintBBs) - GVAR(collisions);
     GVAR(collisions) = [];
 
-    GVAR(validPlacement) = !surfaceIsWater getPosATL _vehicle;
+    GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater getPosATL _vehicle;
     GVAR(validPlacement) = GVAR(validPlacement) && { player distance _vehicle < 50 };
 
     if GVAR(validPlacement) then {
