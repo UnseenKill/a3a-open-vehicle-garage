@@ -7,9 +7,9 @@ Description:
 
 Parameters:
     0: _vehicle - Vehicle object <OBJECT>
-    1: _data - serialized data <HASHMAP>
 
 Optional:
+    1: _data - serialized data <HASHMAP>
 
 Returns:
     Nothing
@@ -23,10 +23,14 @@ Author:
 METHOD_PREAMBLE(restoreMisc);
 
 if !assert(params[
-    ["_vehicle", nil, [objNull]],
-    ["_data", nil, [createHashMap]]
+    ["_vehicle", nil, [objNull]]
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
+
+// Backwards compatibility: allow _data to be nil
+private _data = param[1, nil, [createHashMap]];
+
+if (isNil "_data") exitWith {};
 
 if (false isNotEqualTo(_data get "plate")) then {
     _vehicle setPlateNumber(_data get "plate");

@@ -45,4 +45,6 @@ _self call["serializeResupply", [_data]];
 _self call["serializeWeaponry", [_data]];
 _self call["serializeInventory", [_data]];
 
+_self set["_serialized", _data];
+
 _data;
