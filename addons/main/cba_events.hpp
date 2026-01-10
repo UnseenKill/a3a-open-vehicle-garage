@@ -22,6 +22,9 @@
 // Params: [String _statusText[, Bool _isError[, Number _displayTime]]]
 #define A3OVG_EVENT_UI_PUSHSTATUS QUOTE(TRIPLES(PREFIX,event,uiSetStatus))
 
+// Params: [Hashmap _tocData]
+#define A3OVG_EVENT_UI_TOCUPDATE QUOTE(TRIPLES(PREFIX,event,uiTOCUpdate))
+
 // Params: [Vehicle _vehicle]
 #define A3OVG_EVENT_UI_VEHICLE_DATACHANGED QUOTE(TRIPLES(PREFIX,event,uiVehicleChanged))
 // Params: []

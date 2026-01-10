@@ -19,6 +19,7 @@ PREP(dialogTabOverviewOnLoad);
 PREP(dialogTreeOnExpanded);
 PREP(dialogTreeOnLoad);
 PREP(dialogTreeOnSelChanged);
+PREP(dialogTreeOnUpdateTOC);
 PREP(dialogTreeUpdateVehicleEntry);
 PREP(dialogUpdateUI);
 PREP(dialogWaitUntilTrue);
