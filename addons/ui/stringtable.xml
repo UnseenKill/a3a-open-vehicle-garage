@@ -77,6 +77,10 @@
             <English>Inventory</English>
             <German>Inventar</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Plate_Label">
+            <English>License Plate</English>
+            <German>Kennzeichen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RearmCapacity_Label">
             <English>Rearm Capacity</English>
             <German>Nachladekapazität</German>
