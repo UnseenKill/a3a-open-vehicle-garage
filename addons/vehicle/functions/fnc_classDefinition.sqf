@@ -95,6 +95,13 @@ createHashMapFromArray[
     METHOD_DEFINE(getCategory),
 
     /**
+     * getResupplyGauge(String supplyType) -> Array[current, max, isVanilla]
+     *
+     * Get resupply gauge information for a specific supply type.
+     */
+    METHOD_DEFINE(getResupplyGauge),
+
+    /**
      * getUUID() -> String
      *
      * Get the UUID of the vehicle.

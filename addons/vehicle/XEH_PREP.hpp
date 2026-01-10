@@ -16,6 +16,7 @@ PREP(method_delete);
 PREP(method_isLocked);
 PREP(method_createUUID);
 PREP(method_getCategory);
+PREP(method_getResupplyGauge);
 PREP(method_getUUID);
 PREP(method_hasResupplyCapability);
 PREP(method_loadFrom);
