@@ -66,6 +66,15 @@ _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Fuel_Label), PERCENT(_data
 _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Damage_Label), PERCENT(_data get "damage" get "damage")];
 _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Inventory_Label), localize([LSTRING(GarageDialog_PreviewDynamic_InventorySaved_Text), LSTRING(GarageDialog_PreviewDynamic_InventoryEmpty_Text)] select([] isEqualTo(flatten(values(_data get "inventory")))))];
 
+if ((!isNil { _data get "misc" }) && { false isNotEqualTo(_data get "misc" get "plate") }) then {
+    private _plate = _data get "misc" get "plate";
+    if (_plate isEqualTo "") then {
+        _plate = "N/A";
+    };
+
+    _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Plate_Label), _plate];
+};
+
 if (_data get "cargo" get "repair" get "cargo" > 0) then {
     _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RepairCapacity_Label), PERCENT(_data get "cargo" get "repair" get "cargo")];
 };

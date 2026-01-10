@@ -151,6 +151,13 @@ createHashMapFromArray[
     METHOD_DEFINE(restoreInventory),
 
     /**
+     * restoreMisc(Object vehicle, HashMap data) -> Nothing
+     *
+     * Restore vehicle miscellaneous data from serialized data.
+     */
+    METHOD_DEFINE(restoreMisc),
+
+    /**
      * restoreResupply(Object vehicle, HashMap data) -> Nothing
      *
      * Restore vehicle resupply from serialized data.
@@ -198,6 +205,13 @@ createHashMapFromArray[
      * Serialize vehicle inventory into data.
      */
     METHOD_DEFINE(serializeInventory),
+
+    /**
+     * serializeMisc(HashMap data) -> Nothing
+     *
+     * Serialize vehicle miscellaneous data into data.
+     */
+    METHOD_DEFINE(serializeMisc),
 
     /**
      * serializeProperties(HashMap data) -> Nothing

@@ -42,6 +42,7 @@ try {
     if !(_self call["write", [SECTION_VEHICLE, _uuid, _keys]]) exitWith { false };
 
     _keys apply {
+        TRACE_2(QFUNC(method_writeVehicle),_x,_data get _x);
         _self call["write", [SECTION_VEHICLE, [_uuid, _x] joinString _separator, _data get _x]];
     };
 
