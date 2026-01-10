@@ -37,12 +37,23 @@ if !assert(params[
     ["_color", nil, [true, []]]
 ]) exitWith {};
 
+if (_color isEqualTo [] && { !isNil { _object getVariable QGVAR(textures) } }) exitWith {
+    {
+        _object setObjectTexture[_forEachIndex, _x];
+    } forEach(_object getVariable QGVAR(textures));
+
+    _object setVariable[QGVAR(textures), nil];
+
+    nil;
+};
+
 if (_color isEqualTo []) then {
     _color = "#reset";
 };
 
 if (_color isEqualType [] && {count _color == 4}) then {
     _color = format(["#(argb,8,8,3)color(%1,%2,%3,%4)"] + _color);
+    _object setVariable[QGVAR(textures), getObjectTextures _object];
 };
 
 getArray(configOf _object >> "hiddenselections") apply {
