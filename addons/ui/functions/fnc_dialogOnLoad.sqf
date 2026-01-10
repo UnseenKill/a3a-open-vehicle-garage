@@ -28,6 +28,13 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _display) exitWith {};
 
+A3OVG_UI_PUSH_CONTEXT();
+if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
+    while { dialog } do { closeDialog 1 };
+    ERROR("Garage Dialog load denied: canGarageOpen returned false.");
+    [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
+};
+
 INFO("Garage Dialog loading.");
 
 private _dialogControls = createHashMapFromArray[
