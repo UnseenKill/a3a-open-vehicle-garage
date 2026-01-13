@@ -1,5 +1,7 @@
 #define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX,garage,openAfter))
 #define A3OVG_EVENT_GARAGE_OPEN_BEFORE QUOTE(TRIPLES(PREFIX,garage,openBefore))
+#define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX,garage,initAfter))
+#define A3OVG_EVENT_GARAGE_INIT_BEFORE QUOTE(TRIPLES(PREFIX,garage,initBefore))
 
 // Params: [Control _button, Display _display]
 #define A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED QUOTE(TRIPLES(PREFIX,event,uiButtonMiniLockClicked))

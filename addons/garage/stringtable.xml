@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="Garage">
+        <Key ID="STR_A3OVG_Garage_Component">
+            <English>A3OVG - Garage Component</English>
+            <German>A3OVG - Garage Komponente</German>
+        </Key>
+    </Package>
+</Project>
