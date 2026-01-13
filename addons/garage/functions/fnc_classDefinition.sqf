@@ -25,7 +25,8 @@ createHashMapFromArray[
     ["#flags", ["sealead", "unscheduled"]],
 
     // Properties
-
+    ["_syncUUID", nil],
+    ["_toc", nil],
 
     // Methods
 
@@ -57,6 +58,34 @@ createHashMapFromArray[
      */
     METHOD_DEFINE_BODY(canResupplyRepair,{ [ARR_2(_self,[A3OVG_RESUPPLY_REPAIR])] call FUNC(method_canResupply) }),
 
+    /**
+     * generateSyncUUID() -> Nothing     
+     *
+     * Generate a new server-side synchronization UUID for the garage object.
+     * Clients are to consider themselves stale until their local UUID matches
+     * the server's UUID.
+     */
+    METHOD_DEFINE(generateSyncUUID),
+
+    /**
+     * getVehicleTOC() -> HASHMAP
+     *
+     * Get the Table of Contents (TOC) for vehicles in the garage.
+     */
+    METHOD_DEFINE(getVehicleTOC),
+
+    /**
+     * isStale() -> Bool
+     *
+     * Determine if the garage data is stale.
+     */
+    METHOD_DEFINE(isStale),
+
+    /**
+     * load() -> Nothing
+     *
+     * Load garage data from storage.
+     */
     METHOD_DEFINE(load),
 
     /**

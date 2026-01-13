@@ -21,6 +21,7 @@ Author:
 METHOD_PREAMBLE(sync);
 A3OVG_VERIFY_SERVER();
 
+_self call["generateSyncUUID", []];
 publicVariable QGVAR(garage);
 
 nil;

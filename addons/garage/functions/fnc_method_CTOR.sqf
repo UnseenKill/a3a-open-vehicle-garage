@@ -20,4 +20,6 @@ Author:
 ---------------------------------------------------------------------------- */
 METHOD_PREAMBLE(CTOR);
 
+_self call["generateSyncUUID", []];
+
 nil;

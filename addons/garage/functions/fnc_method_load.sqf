@@ -21,4 +21,10 @@ Author:
 METHOD_PREAMBLE(load);
 A3OVG_VERIFY_SERVER();
 
+private _storage = [] call EFUNC(core,getStorage);
+private _toc = _storage call["getVehicleTOC", []];
+
+_self set["_toc", _toc];
+_self call["sync", []];
+
 nil;

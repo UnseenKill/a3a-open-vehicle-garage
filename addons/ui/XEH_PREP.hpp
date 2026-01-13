@@ -1,3 +1,4 @@
+PREP(dialogAwaitSync);
 PREP(dialogButtonLockOnClicked);
 PREP(dialogButtonSelectOnClicked);
 PREP(dialogCreateVehicleDynamicInfo);
@@ -27,5 +28,4 @@ PREP(dialogWaitUntilTrue);
 PREP(showHint);
 PREP(showHintSingle);
 PREP(subscribeToEvent);
-PREP(triggerServerLoadTOC);
 PREP(triggerServerLoadUUIDs);

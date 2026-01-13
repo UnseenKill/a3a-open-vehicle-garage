@@ -65,6 +65,8 @@ private _eventMap = [
     [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, { call FUNC(dialogOnEventVehicleChanged) }]
 ];
 
+private _garage = EGVAR(garage,garage);
+
 // Set up UI namespace variables; keep those low and use the _display instead where applicable
 uiNamespace setVariable[QGVAR(dialog), _display];
 uiNamespace setVariable[QGVAR(events), _eventMap apply {
@@ -74,6 +76,7 @@ uiNamespace setVariable[QGVAR(events), _eventMap apply {
 
 // ...like so.
 _display setVariable[QGVAR(controls), _dialogControls];
+_display setVariable[QGVAR(garage), _garage];
 _display setVariable[QGVAR(messageIndex), 0];
 _display setVariable[QGVAR(messageStack), []];
 _display setVariable[QGVAR(vehicles), createHashMap];
@@ -131,6 +134,22 @@ _buttonsConfigs apply {
 
 // Set dialog to "loading" and trigger loading of TOC from server
 [true] call FUNC(dialogSetLoading);
-[] spawn FUNC(triggerServerLoadTOC);
+[{
+    params["_display","_garage"];
+
+    private _toc = _garage call["getVehicleTOC", []];
+    _display setVariable[QGVAR(toc), _toc];
+
+    TRACE_1(QFUNC(dialogOnLoad),_toc);
+
+    if (keys _toc isEqualTo []) exitWith {
+        [LLSTRING(GarageDialog_Status_NoVehiclesInGarage)] call FUNC(showHintSingle);
+        while { dialog } do { closeDialog 1 };
+    };
+
+    [] call FUNC(dialogOnUpdateTOC);
+    [false] call FUNC(dialogSetLoading);
+
+}, [_display, _garage]] call FUNC(dialogAwaitSync);
 
 nil;
