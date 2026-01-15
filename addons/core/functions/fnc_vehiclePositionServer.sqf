@@ -46,8 +46,8 @@ try {
     if !assert(!isNull _object) then { throw "Vehicle creation returned null object." };
 
     _vehicle call["restore", [_object]];
-    _object setPosATL _position;
     _object setVectorDirAndUp _vectorDirAndUp;
+    _object setPosATL _position;
     _vehicle call["delete", []];
 } catch {
     ERROR_2("Failed to create vehicle of type %1: %2",_vehicle get "_className",_exception);
