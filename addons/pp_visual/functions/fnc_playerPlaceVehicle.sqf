@@ -142,20 +142,20 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     if (!_wantUpdate && { _pos distance getPosATL _vehicle < 0.25 }) exitWith {};
 
-    if GVAR(wantWater) then {
-        _vehicle setPosASLW[_pos#0, _pos#1, 0];
-        _vehicle setVectorUp[0,0,1];
-    } else {
-        _vehicle setPosATL[_pos#0, _pos#1, 0.05];
-        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
-    };
-
     if (GVAR(rotateCW)) then {
         _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
     } else {
         if (GVAR(rotateCCW)) then {
             _vehicle setDir ((getDir _vehicle + diag_deltaTime * 120) mod 360);
         };
+    };
+
+    if GVAR(wantWater) then {
+        _vehicle setPosASLW[_pos#0, _pos#1, 0];
+        _vehicle setVectorUp[0,0,1];
+    } else {
+        _vehicle setPosATL[_pos#0, _pos#1, 0.05];
+        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
     };
 
     _vehicle setVariable[QGVAR(dir), getDir _vehicle];
