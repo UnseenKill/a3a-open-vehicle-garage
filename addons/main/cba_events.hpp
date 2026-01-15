@@ -3,6 +3,11 @@
 #define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX,garage,initAfter))
 #define A3OVG_EVENT_GARAGE_INIT_BEFORE QUOTE(TRIPLES(PREFIX,garage,initBefore))
 
+// Global event; params: [Object _object, Object _player]
+#define A3OVG_EVENT_VEHICLE_PLACED_AFTER QUOTE(TRIPLES(PREFIX,event,vehiclePlacedAfter))
+// Global event; params: [Vehicle _vehicle, Object _object, Object _player]
+#define A3OVG_EVENT_VEHICLE_PLACED_BEFORE QUOTE(TRIPLES(PREFIX,event,vehiclePlacedBefore))
+
 // Params: [Control _button, Display _display]
 #define A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED QUOTE(TRIPLES(PREFIX,event,uiButtonMiniLockClicked))
 // Params: [Control _button, Display _display]
