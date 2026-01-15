@@ -25,6 +25,7 @@ createHashMapFromArray[
     ["#flags", ["sealead", "unscheduled"]],
 
     // Properties
+    ["_resupply", nil],
     ["_syncUUID", nil],
     ["_toc", nil],
 
@@ -36,6 +37,13 @@ createHashMapFromArray[
      * Constructor method for garage object.
      */
     METHOD_DEFINE_NAME(#create,CTOR),
+
+    /**
+     * calculateResupply() -> Nothing
+     *
+     * Calculate resupply status
+     */
+    METHOD_DEFINE(calculateResupply),
 
     /**
      * canResupplyAmmo() -> Bool
@@ -66,6 +74,19 @@ createHashMapFromArray[
      * the server's UUID.
      */
     METHOD_DEFINE(generateSyncUUID),
+
+    /**
+     * getResupply(String type) -> HASHMAP
+     *
+     * Get resupply status for a given type.
+     *
+     * Result HASHMAP contains:
+     *      - vehicles: ARRAY of vehicle UUIDs
+     *      - current: INT current resupply amount
+     *      - max: INT maximum resupply amount
+     *      - vanilla: BOOL whether the resupply is vanilla
+     */
+    METHOD_DEFINE(getResupply),
 
     /**
      * getVehicleTOC() -> HASHMAP
