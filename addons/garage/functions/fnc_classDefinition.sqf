@@ -39,6 +39,11 @@ createHashMapFromArray[
     METHOD_DEFINE_NAME(#create,CTOR),
 
     /**
+     * toString() -> String
+     */
+    METHOD_DEFINE_NAME(#str,toString),
+
+    /**
      * calculateResupply() -> Nothing
      *
      * Calculate resupply status

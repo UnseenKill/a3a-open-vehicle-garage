@@ -9,3 +9,4 @@ PREP(method_getVehicleTOC);
 PREP(method_isStale);
 PREP(method_load);
 PREP(method_sync);
+PREP(method_toString);
