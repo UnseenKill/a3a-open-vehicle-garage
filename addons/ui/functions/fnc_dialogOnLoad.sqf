@@ -150,6 +150,6 @@ _buttonsConfigs apply {
     [] call FUNC(dialogOnUpdateTOC);
     [false] call FUNC(dialogSetLoading);
 
-}, [_display, _garage]] call FUNC(dialogAwaitSync);
+}, [_display, _garage]] spawn FUNC(dialogAwaitSync);
 
 nil;
