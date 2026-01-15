@@ -282,7 +282,7 @@ class GVAR(Dialog) {
                                 class Background: GVAR(RscTextBackground) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 2);
-                                    colorBackground[] = {0.482, 0.518, 0.506, 1};
+                                    colorBackground[] = {0.475, 0.522, 0.506, 1};
                                 };
 
                                 class TabWait: RscControlsGroup {
