@@ -37,7 +37,7 @@ private _hardLock = param[1, false, [true]];
 private _controls = _display getVariable QGVAR(controls);
 private _vehicle = _display getVariable QGVAR(vehicle);
 private _haveSelection = !(isNil "_vehicle");
-private ["_hostCtrl","_isLocked"];
+private ["_control","_hostCtrl","_isLocked"];
 
 // Buttons below the vehicle tree
 _hostCtrl = _controls get "hostGrpButtons";
@@ -62,6 +62,13 @@ _hostCtrl = _controls get "hostGrpTabButtons";
 _isLocked = !_isUiAvailable || { !_haveSelection };
 
 APPLY_LOCK();
+
+#ifndef __A3OVG_PRODUCTION__
+_control = _hostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
+if (_control isEqualType controlNull && { !isNull(_control) }) then {
+    _control ctrlEnable true;
+};
+#endif // __A3OVG_PRODUCTION__
 
 // Tree control
 _hostCtrl = _controls get "treeView";

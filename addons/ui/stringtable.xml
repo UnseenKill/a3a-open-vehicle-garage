@@ -41,6 +41,10 @@
             <English>Customize</English>
             <German>Anpassen</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabDebugAction_Label">
+            <English>Debug</English>
+            <German>Debug</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabOverview_Label">
             <English>Overview</English>
             <German>Übersicht</German>

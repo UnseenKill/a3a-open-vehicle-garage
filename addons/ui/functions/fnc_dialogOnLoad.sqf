@@ -93,7 +93,7 @@ allControls (_dialogControls get "tabHost")
 
 // Set tab switcher buttons events handlers
 allControls (_dialogControls get "hostGrpTabButtons") 
-    select { ctrlType _x isEqualTo CT_BUTTON }
+    select { ctrlType _x isEqualTo CT_BUTTON && { ctrlIDC _x isNotEqualTo IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION } }
     apply { _x ctrlAddEventHandler["ButtonClick", { call FUNC(dialogOnTabButtonClick) }] };
 
 // Lock button behavior

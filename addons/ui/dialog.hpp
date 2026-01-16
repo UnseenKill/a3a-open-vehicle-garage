@@ -270,6 +270,15 @@ class GVAR(Dialog) {
                                     onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_CUSTOMIZE)]);
                                     x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
                                 };
+#ifdef __A3OVG_UI_DEBUG_ACTION__
+                                class ButtonDebugAction: GVAR(RscTabButton) {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
+                                    text = CSTRING(GarageDialog_BtnTabDebugAction_Label);
+                                    x = QUOTE(safeZoneW * 0.5 - pixelW * 8);
+                                    // action function should be provided by script.sqf
+                                    action = QUOTE([] call FUNC(dialogButtonDebugActionOnClicked));
+                                };
+#endif // __A3OVG_UI_DEBUG_ACTION__
                             };
                         };
 
