@@ -86,7 +86,7 @@ class GVAR(RscTitleBar) : RscText {
 
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
-    movingEnable = 0;
+    movingEnable = 1;
     onLoad = QUOTE(call FUNC(dialogOnLoad));
     onUnload = QUOTE(call FUNC(dialogOnUnload));
 
@@ -94,12 +94,14 @@ class GVAR(Dialog) {
         class Title: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitleMain_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.1);
+            moving = 1;
         };
 
         class Branding: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitlePoweredBy_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.5);
             style = QUOTE(ST_RIGHT);
+            moving = 1;
         };
 
         class Main: RscControlsGroup {
