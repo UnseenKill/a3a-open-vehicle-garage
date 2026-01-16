@@ -8,6 +8,7 @@ class CfgFunctions {
             PATHTO_FNC(loadGarage);
             PATHTO_FNC(openGarage);
             PATHTO_FNC(garageVehicle);
+            PATHTO_FNC(getGarage);
             PATHTO_FNC(purgePrefix);
             PATHTO_FNC(setStoragePrefix);
             PATHTO_FNC(uiStackHint);

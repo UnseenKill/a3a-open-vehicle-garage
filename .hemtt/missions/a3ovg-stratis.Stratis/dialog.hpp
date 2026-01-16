@@ -276,7 +276,7 @@ class GVAR(Dialog) {
                                     text = CSTRING(GarageDialog_BtnTabDebugAction_Label);
                                     x = QUOTE(safeZoneW * 0.5 - pixelW * 8);
                                     // action function should be provided by script.sqf
-                                    action = QUOTE([] call FUNC(dialogButtonDebugActionOnClicked));
+                                    action = QUOTE([] call compile preprocessFileLineNumbers QQUOTE(3den_ui_debug_action.sqf));
                                 };
 #endif // __A3OVG_UI_DEBUG_ACTION__
                             };
