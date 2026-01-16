@@ -8,6 +8,7 @@ Description:
 Parameters:
 
 Optional:
+    0: _signalClients - Trigger A3OVG_EVENT_GARAGE_CHANGED_AFTER on clients <BOOL> (default: false)
 
 Returns:
     Nothing
@@ -23,5 +24,9 @@ A3OVG_VERIFY_SERVER();
 
 _self call["generateSyncUUID", []];
 publicVariable QGVAR(garage);
+
+if (param[0, false, [true]]) then {
+    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, []] call CBA_fnc_globalEvent;
+};
 
 nil;

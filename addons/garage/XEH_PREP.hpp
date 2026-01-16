@@ -8,5 +8,7 @@ PREP(method_getResupply);
 PREP(method_getVehicleTOC);
 PREP(method_isStale);
 PREP(method_load);
+PREP(method_onVehicleDelete);
 PREP(method_sync);
+PREP(method_syncAndNotify);
 PREP(method_toString);

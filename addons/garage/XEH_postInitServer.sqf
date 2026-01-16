@@ -14,4 +14,6 @@ try {
     ERROR_1("Failed to initialize garage singleton: %1",_exception);
 };
 
+[A3OVG_EVENT_VEHICLE_DELETE_AFTER, { GVAR(garage) call["onVehicleDelete", _this] }] call CBA_fnc_addEventHandler;
+
 nil;

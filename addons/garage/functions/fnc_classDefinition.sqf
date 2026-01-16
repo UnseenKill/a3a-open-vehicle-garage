@@ -115,9 +115,23 @@ createHashMapFromArray[
     METHOD_DEFINE(load),
 
     /**
+     * onVehicleDelete(String vehicleUUID) -> Nothing
+     *
+     * Handle vehicle deletion from storage.
+     */
+    METHOD_DEFINE(onVehicleDelete),
+
+    /**
      * sync() -> Nothing
      *
      * Sync garage singleton object with clients.
      */
-    METHOD_DEFINE(sync)
+    METHOD_DEFINE(sync),
+
+    /**
+     * syncAndNotify() -> Nothing
+     *
+     * Sync garage singleton object with clients. Trigger A3OVG_EVENT_GARAGE_CHANGED_AFTER on clients.
+     */
+    METHOD_DEFINE(syncAndNotify)
 ];
