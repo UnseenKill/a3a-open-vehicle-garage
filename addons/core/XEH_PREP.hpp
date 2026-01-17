@@ -1,8 +1,10 @@
 PREP(compileCallbacks);
 PREP(compileStatements);
 PREP(getStorage);
+PREP(globalEvent);
 PREP(isMutexLocked);
 PREP(loadVehicleUUIDs);
+PREP(localEvent);
 PREP(runCallback);
 PREP(sanitizeStoragePrefix);
 PREP(setMutex);

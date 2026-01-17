@@ -32,6 +32,6 @@ INFO_1("Deleting vehicle with UUID %1",_uuid);
 private _storage = [] call EFUNC(core,getStorage);
 
 _storage call["removeVehicle", [_uuid]];
-[A3OVG_EVENT_VEHICLE_DELETE_AFTER, [_uuid]] call CBA_fnc_localEvent;
+[A3OVG_EVENT_VEHICLE_DELETE_AFTER, [_uuid]] call EFUNC(core,localEvent);
 
 nil;

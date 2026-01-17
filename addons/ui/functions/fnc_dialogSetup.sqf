@@ -120,7 +120,7 @@ _buttonsConfigs apply {
         _control ctrlAddEventHandler["ButtonClick", {
             params["_control"];
             TRACE_1(_control getVariable QGVAR(buttonClickEvent),_control);
-            [_control getVariable QGVAR(buttonClickEvent), [_control, uiNamespace getVariable QGVAR(dialog)]] call CBA_fnc_localEvent;
+            [_control getVariable QGVAR(buttonClickEvent), [_control, uiNamespace getVariable QGVAR(dialog)]] call EFUNC(core,localEvent);
         }];
     };
 };
