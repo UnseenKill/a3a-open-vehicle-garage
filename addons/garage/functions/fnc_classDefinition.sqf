@@ -122,6 +122,13 @@ createHashMapFromArray[
     METHOD_DEFINE(onVehicleDelete),
 
     /**
+     * onVehicleGaraged(Vehicle vehicle, Object player, Object vehicleObject) -> Nothing
+     *
+     * Handle vehicle being garaged.
+     */
+    METHOD_DEFINE(onVehicleGaraged),
+
+    /**
      * sync() -> Nothing
      *
      * Sync garage singleton object with clients.

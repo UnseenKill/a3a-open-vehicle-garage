@@ -32,5 +32,6 @@ waitUntil { !isNil QEGVAR(garage,garage) };
 
 INFO("Loading garage data...");
 EGVAR(garage,garage) call["load", []];
+EGVAR(garage,garage) call["sync", []];
 
 nil;

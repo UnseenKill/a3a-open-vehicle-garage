@@ -27,6 +27,5 @@ private _toc = _storage call["getVehicleTOC", []];
 _self set["_toc", _toc];
 
 _self call["calculateResupply", []];
-_self call["sync", []];
 
 nil;
