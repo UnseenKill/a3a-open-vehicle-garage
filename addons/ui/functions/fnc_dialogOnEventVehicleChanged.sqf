@@ -28,12 +28,19 @@ if !assert(params[
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
 private _vehicles = _display getVariable QGVAR(vehicles);
+private _uuid = _vehicle call["getUUID", []];
 
-if !((_vehicle call["getUUID", []]) in _vehicles) then {
-    INFO_2("change event for previously unknown vehicle %1 (%2); adding to vehicles hashmap",_vehicle get "_displayName",_vehicle call[ARR_2("getUUID",[])]);
-    _vehicles set[_vehicle call["getUUID", []], _vehicle];
+if !(_uuid in _vehicles) then {
+    INFO_2("change event for previously unknown vehicle %1 (%2); adding to vehicles hashmap",_vehicle get "_displayName",_uuid);
 };
 
+_vehicles set[_uuid, _vehicle];
+
 [_vehicle] call FUNC(dialogTreeUpdateVehicleEntry);
+
+if ((!isNil { _display getVariable QGVAR(vehicle) }) && 
+    { (_display getVariable QGVAR(vehicle) call["getUUID", []]) isEqualTo _uuid }) then {
+    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
+};
 
 nil;

@@ -67,7 +67,7 @@ switch _type do {
             _vehicle setDamage 0;
         } else {
             _data get "damage" set["damage", 0];
-            _data get "damage" set["hitPoints", _data get "damage" get "hitPoints" apply { 0 }];
+            _data get "damage" get "hitPoints" set[2, _data get "damage" get "hitPoints" select 2 apply { 0 }];
         };
     };
 
