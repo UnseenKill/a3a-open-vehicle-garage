@@ -24,7 +24,6 @@ Author:
 ---------------------------------------------------------------------------- */
 METHOD_PREAMBLE(doResupply);
 A3OVG_VERIFY_SERVER();
-A3OVG_GET_CONFIG(_config);
 
 if !assert(params[
     ["_stock", nil, [createHashMap]],
@@ -34,6 +33,7 @@ if !assert(params[
 ]) exitWith {false};
 
 TRACE_2(QFUNC(method_doResupply),_stock,_type);
+A3OVG_GET_CONFIG(_config);
 
 private _consumption = if (_stock get "vanilla") then {
     [_config >> "Garage" >> "Resupply" >> "VanillaConsumption" >> _type, "NUMBER", -1] call CBA_fnc_getConfigEntry;
@@ -43,6 +43,7 @@ private _consumption = if (_stock get "vanilla") then {
 
 if (_consumption < 0) exitWith {
     WARNING_2("Cannot resupply vehicle %1: unknown consumption for type %2",_vehicle,_type);
+    false;
 };
 
 private _isRealVehicle = (_vehicle isEqualType objNull);
@@ -99,7 +100,7 @@ switch _type do {
 };
 
 if !(_isRealVehicle) then {
-    _vehicle call["write", [false]];
+    _updates set[_vehicle call["getUUID", []], _vehicle];
 };
 
 true;

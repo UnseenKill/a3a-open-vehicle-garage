@@ -152,15 +152,6 @@ createHashMapFromArray[
     METHOD_DEFINE(resupplyVehicles),
 
     /**
-     * resupplyVehiclesServer(String type, Array vehicleUUIDs, String responseKey, Number responseRecipient) -> Array
-     *
-     * Server-side handler to resupply vehicles with given resupply type in the garage.
-     *
-     * Returns ARRAY of vehicle UUIDs that were resupplied.
-     */
-    METHOD_DEFINE(resupplyVehiclesServer),
-
-    /**
      * sync() -> Nothing
      *
      * Sync garage singleton object with clients.

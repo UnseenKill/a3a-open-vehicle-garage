@@ -22,10 +22,10 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(resupplyVehicle);
-A3OVG_VERIFY_CLIENT();
+if (!canSuspend) exitWith { _this spawn FUNC(method_resupplyVehicles) };
 
-if !assert(canSuspend) exitWith {};
+A3OVG_VERIFY_CLIENT();
+METHOD_PREAMBLE(resupplyVehicles);
 
 if !assert(params[
     ["_resupplyType", nil, [""]],
@@ -35,13 +35,13 @@ if !assert(params[
 
 private _responseKey = [] call CBA_fnc_createUUID;
 private _timeout = diag_tickTime + 15; // 15 seconds timeout
-[_self, [_resupplyType, _vehicles apply {
+[_resupplyType, _vehicles apply {
     if (_x isEqualType objNull) then {
         _x;
     } else {
         _x call["getUUID", []];
     };
-}], _responseKey, clientOwner] remoteExecCall[QFUNC(method_resupplyVehiclesServer), 2];
+}, _responseKey, clientOwner] remoteExecCall[QFUNC(resupplyVehicles), 2];
 
 waitUntil {
     (!isNil { missionNamespace getVariable _responseKey }) ||
@@ -49,11 +49,16 @@ waitUntil {
 };
 
 if (isNil { missionNamespace getVariable _responseKey }) exitWith {
-    WARNING_1("Resupply vehicles timed out for type %1", _resupplyType);
+    WARNING_1("Resupply vehicles timed out for type %1",_resupplyType);
     [];
 };
 
 private _response = missionNamespace getVariable _responseKey;
 missionNamespace setVariable[_responseKey, nil];
 
-_response;
+isNil {
+    private _thisArgs = param[3, nil];
+    [_response] call _callback;
+};
+
+nil;

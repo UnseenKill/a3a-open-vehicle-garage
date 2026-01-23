@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_resupplyVehiclesServer
+Function: A3OVG_garage_fnc_resupplyVehicles
 
 Description:
     Server-side handler to resupply vehicles with given resupply type in the garage.
@@ -22,16 +22,17 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(resupplyVehiclesServer);
+TRACE_1(QFUNC(resupplyVehicles),_this);
+A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_resupplyType", nil, [""]],
     ["_vehicles", nil, [[]]],
     ["_responseKey", nil, [""]],
-    ["_responseRecipient", nil, [-1]]
+    ["_responseRecipient", nil, [0]]
 ]) exitWith {};
 
-private _resupply = _self call["getResupply", [_resupplyType]];
+private _resupply = GVAR(garage) call["getResupply", [_resupplyType]];
 private _updates = createHashMap;
 
 if !assert(!isNil "_resupply") exitWith {};
@@ -43,19 +44,24 @@ _resupply set["vehicles", _resupply get "vehicles" apply {
 
 _vehicles apply {
     private _vehicleUUID = _x;
-    private _vehicle = if (_vehicleUUID isEqualTo "") then {
+    private _vehicle = if (_vehicleUUID isEqualType "") then {
         [_vehicleUUID] call EFUNC(vehicle,load);
     } else {
         _x;
     };
 
     if !isNil "_vehicle" then {
-        if (_resupply call["doResupply", [_resupply, _resupplyType, _updates, _vehicle]]) then {
-            /* OKAY */
+        if (GVAR(garage) call["doResupply", [_resupply, _resupplyType, _updates, _vehicle]]) then {
+            /* okay */
         };
     };
 };
 
 missionNamespace setVariable[_responseKey, _updates, _responseRecipient];
+
+_updates apply {
+    _y call["write", [false]];
+    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, [_y]] call EFUNC(util,broadcastEvent);
+};
 
 nil;

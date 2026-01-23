@@ -12,7 +12,7 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=6;
+		nextID=8;
 	};
 	class Camera
 	{
@@ -347,8 +347,8 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={1684.6652,8.4289188,5204.1836};
-								angles[]={0,1.6474901,0};
+								position[]={1724.3174,8.4289188,5265.562};
+								angles[]={-0,3.2182868,0};
 							};
 							side="Empty";
 							flags=4;
@@ -362,7 +362,6 @@ class Mission
 							};
 							id=29;
 							type="B_Radar_System_01_F";
-							atlOffset=4.7683716e-07;
 							class CustomAttributes
 							{
 								class Attribute0
@@ -1272,7 +1271,6 @@ class Mission
 								};
 							};
 							id=17;
-							atlOffset=142.91;
 						};
 						class Item15
 						{
@@ -1527,7 +1525,6 @@ class Mission
 						};
 					};
 					id=38;
-					atlOffset=31.722691;
 				};
 				class Item1
 				{
@@ -1548,7 +1545,6 @@ class Mission
 				};
 			};
 			id=39;
-			atlOffset=10.173172;
 		};
 		class Item3
 		{

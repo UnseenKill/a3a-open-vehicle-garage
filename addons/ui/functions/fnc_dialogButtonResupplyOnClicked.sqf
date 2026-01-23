@@ -33,8 +33,9 @@ private _vehicle = _display getVariable QGVAR(vehicle);
 
 if (_garage call["canResupply", [_resupplyType, _vehicle]]) then {
     _control ctrlEnable false;
+
     _garage call["resupplyVehicles", [_resupplyType, [_vehicle], {
-        params["_control","_resupplyType"];
+        _thisArgs params["_control","_resupplyType"];
 
         private _sounds = createHashMapFromArray[
             [A3OVG_RESUPPLY_AMMO, QGVAR(Rearm)],
