@@ -31,4 +31,5 @@ if !assert(params[
 ]) exitWith { false };
 if ((_vehicle isEqualType objNull) && { !assert(!isNull _vehicle) }) exitWith { false };
 
+// ace_refuel_canReceive
 !(_vehicle isKindOf "StaticWeapon");

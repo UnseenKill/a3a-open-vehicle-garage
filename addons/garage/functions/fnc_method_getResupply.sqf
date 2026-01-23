@@ -29,4 +29,4 @@ if !(_type in (_self get "_resupply")) exitWith {
     ERROR_1("Resupply type %1 not found in garage resupply data.",_type);
 };
 
-_self get "_resupply" get _type;
++(_self get "_resupply" get _type);

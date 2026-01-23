@@ -49,7 +49,7 @@ switch _supplyType do {
     case A3OVG_RESUPPLY_FUEL: {
         if !([_self get "_className"] call EFUNC(util,vehicleCanTakeFuel)) exitWith { -1 };
 
-        _self get "_serialized" get "fuel";
+        _self get "_serialized" get "fuel" get "fuel";
     };
 
     case A3OVG_RESUPPLY_REPAIR: {

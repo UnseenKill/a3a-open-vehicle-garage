@@ -50,9 +50,19 @@ _resupply apply {
         private _gauge = _vehicle call["getResupplyGauge", [_type]];
         if !assert(_gauge isNotEqualTo false) then { continue };
         _gauge params [["_current", 0], ["_max", 0], ["_vanilla", true]];
-        _totalCurrent = _totalCurrent + _current;
-        _totalMax = _totalMax + _max;
-        _isVanilla = _vanilla;
+
+        if !(_vanilla) then {
+            _totalCurrent = _totalCurrent + _current;
+            _totalMax = _totalMax + _max;
+            _isVanilla = false;
+        } else {
+            if (_totalMax == 0) then {
+                _totalCurrent = _current;
+                _totalMax = _max;
+            } else {
+                _totalCurrent = ((_totalCurrent + _current) / 2);
+            };
+        };
     };
 
     _resupply set[_x, createHashMapFromArray([

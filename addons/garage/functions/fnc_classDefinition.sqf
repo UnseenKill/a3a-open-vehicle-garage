@@ -79,6 +79,13 @@ createHashMapFromArray[
     METHOD_DEFINE_BODY(canResupplyRepair,{ [ARR_2(_self,[A3OVG_RESUPPLY_REPAIR])] call FUNC(method_canResupply) }),
 
     /**
+     * doResupply(Hashmap stock, String type, Vehicle vehicle) -> Bool
+     *
+     * Perform resupply on the given vehicle.
+     */
+    METHOD_DEFINE(doResupply),
+
+    /**
      * generateSyncUUID() -> Nothing     
      *
      * Generate a new server-side synchronization UUID for the garage object.
@@ -134,6 +141,24 @@ createHashMapFromArray[
      * Handle vehicle being garaged.
      */
     METHOD_DEFINE(onVehicleGaraged),
+
+    /**
+     * resupplyVehicles(String type, Array vehicles) -> Array
+     *
+     * Resupply vehicles with given resupply type in the garage.
+     *
+     * Returns ARRAY of vehicle UUIDs that were resupplied.
+     */
+    METHOD_DEFINE(resupplyVehicles),
+
+    /**
+     * resupplyVehiclesServer(String type, Array vehicleUUIDs, String responseKey, Number responseRecipient) -> Array
+     *
+     * Server-side handler to resupply vehicles with given resupply type in the garage.
+     *
+     * Returns ARRAY of vehicle UUIDs that were resupplied.
+     */
+    METHOD_DEFINE(resupplyVehiclesServer),
 
     /**
      * sync() -> Nothing

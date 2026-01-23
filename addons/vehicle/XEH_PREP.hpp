@@ -6,6 +6,7 @@ PREP(garageClient);
 PREP(garageServer);
 PREP(load);
 PREP(new);
+PREP(restoreWeaponry);
 PREP(saveProperties);
 PREP(sortTOC);
 
