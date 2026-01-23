@@ -44,6 +44,7 @@ if !assert(params[
 _self set["_serialized", _data];
 _self set["_vehicle", objNull];
 
+ADOPT_PROPERTY_NIL(_canShowPlates,[true],true,false);
 ADOPT_PROPERTY(_category,[""]);
 ADOPT_PROPERTY(_className,[""]);
 ADOPT_PROPERTY(_displayName,[""]);

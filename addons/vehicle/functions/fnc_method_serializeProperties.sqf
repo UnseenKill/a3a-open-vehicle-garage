@@ -32,6 +32,7 @@ if !assert(params[
 ]) exitWith {};
 
 _data set["_properties", createHashMapFromArray[
+    ["_canShowPlates", _self get "_canShowPlates"],
     ["_category", _self get "_category"],
     ["_className", _self get "_className"],
     ["_displayName", _self get "_displayName"],

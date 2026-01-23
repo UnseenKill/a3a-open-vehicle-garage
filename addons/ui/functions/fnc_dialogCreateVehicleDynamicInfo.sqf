@@ -70,9 +70,9 @@ _items pushBack ["Class name", _data get "class"];
 private["_gauge"];
 
 [
-    [A3OVG_RESUPPLY_AMMO, LSTRING(GarageDialog_PreviewDynamic_Ammo_Label)],
+    [A3OVG_RESUPPLY_REPAIR, LSTRING(GarageDialog_PreviewDynamic_Condition_Label)],
     [A3OVG_RESUPPLY_FUEL, LSTRING(GarageDialog_PreviewDynamic_Fuel_Label)],
-    [A3OVG_RESUPPLY_REPAIR, LSTRING(GarageDialog_PreviewDynamic_Condition_Label)]
+    [A3OVG_RESUPPLY_AMMO, LSTRING(GarageDialog_PreviewDynamic_Ammo_Label)]
 ] apply {
     _x params["_type","_label"];
     private _gauge = _vehicle call["getStateGauge", [_type]];
@@ -83,7 +83,7 @@ private["_gauge"];
 
 _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Inventory_Label), localize([LSTRING(GarageDialog_PreviewDynamic_InventorySaved_Text), LSTRING(GarageDialog_PreviewDynamic_InventoryEmpty_Text)] select([] isEqualTo(flatten(values(_data get "inventory")))))];
 
-if ([_data get "class"] call EFUNC(util,vehicleCanShowPlates)) then {
+if (_vehicle get "_canShowPlates") then {
     if ((!isNil { _data get "misc" }) && { false isNotEqualTo(_data get "misc" get "plate") }) then {
         private _plate = _data get "misc" get "plate";
         if (_plate isEqualTo "") then {

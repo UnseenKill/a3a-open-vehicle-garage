@@ -6,7 +6,7 @@ Description:
     Determine if a vehicle's model can show license plates.
 
 Parameters:
-    0: _vehicle - Vehicle to probe <OBJECT,STRING>
+    0: _vehicle - Vehicle to probe <OBJECT>
 
 Optional:
 
@@ -27,16 +27,8 @@ Author:
 TRACE_1(QFUNC(vehicleCanShowPlates),_this);
 
 if !assert(params[
-    ["_vehicle", nil, [objNull, ""]]
+    ["_vehicle", nil, [objNull]]
 ]) exitWith { false };
-if ((_vehicle isEqualType objNull) && { !assert(!isNull _vehicle) }) exitWith { false };
+if !assert(!isNull _vehicle) exitWith { false };
 
-private _config = if (_vehicle isEqualType objNull) then {
-    configOf _vehicle;
-} else {
-    configFile >> "CfgVehicles" >> _vehicle;
-};
-
-if !assert(isClass _config) exitWith { false };
-
-isText(_config >> "PlateInfos" >> "name");
+getText(configOf _vehicle >> "PlateInfos" >> "name") in selectionNames _vehicle;

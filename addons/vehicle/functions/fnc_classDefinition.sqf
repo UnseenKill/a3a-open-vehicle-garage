@@ -26,6 +26,8 @@ createHashMapFromArray[
 
     // Properties
 
+    // <BOOL> - can vehicle show license plates
+    ["_canShowPlates", nil],
     // <STRING> - key of vehicle category, lowercase classname
     ["_category", nil],
     // <STRING> - vehicle classname
