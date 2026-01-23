@@ -22,11 +22,11 @@ Author:
 ---------------------------------------------------------------------------- */
 METHOD_PREAMBLE(loadFrom);
 
-#define ADOPT_PROPERTY_NIL(property,validation,allowNil) if true then { \
+#define ADOPT_PROPERTY_NIL(property,validation,allowNil,defaultValue) if true then { \
     private _value = _data get QUOTE(_properties) get QUOTE(property); \
     if ((allowNil) && { isNil "_value" }) exitWith { \
         TRACE_1(QUOTE(DOUBLES(loadFrom,property)),"<nil>"); \
-        _self set[QUOTE(property), nil]; \
+        _self set[QUOTE(property), defaultValue]; \
     }; \
     if assert([_value] params[["_validated", nil, validation]]) then { \
         TRACE_1(QUOTE(DOUBLES(loadFrom,property)),_validated); \
@@ -35,7 +35,7 @@ METHOD_PREAMBLE(loadFrom);
         throw format["failed to load property '%1' from serialized data.", QUOTE(property)]; \
     }; \
 }
-#define ADOPT_PROPERTY(property,validation) ADOPT_PROPERTY_NIL(property,validation,false)
+#define ADOPT_PROPERTY(property,validation) ADOPT_PROPERTY_NIL(property,validation,false,nil)
 
 if !assert(params[
     ["_data", nil, [createHashMap]]
@@ -47,8 +47,9 @@ _self set["_vehicle", objNull];
 ADOPT_PROPERTY(_category,[""]);
 ADOPT_PROPERTY(_className,[""]);
 ADOPT_PROPERTY(_displayName,[""]);
+ADOPT_PROPERTY_NIL(_isArmed,[true],true,false);
 ADOPT_PROPERTY(_owner,[""]);
-ADOPT_PROPERTY_NIL(_ownerLock,[""],true);
+ADOPT_PROPERTY_NIL(_ownerLock,[""],true,nil);
 ADOPT_PROPERTY(_uuid,[""]);
 
 nil;

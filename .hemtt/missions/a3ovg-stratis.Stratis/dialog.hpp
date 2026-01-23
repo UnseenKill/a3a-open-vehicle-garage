@@ -173,6 +173,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 172);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_AMMO;
+                                    };
                                 };
 
                                 class ButtonShortRepair: GVAR(RscMiniButton) {
@@ -183,6 +187,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 220);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_REPAIR;
+                                    };
                                 };
 
                                 class ButtonShortRefuel: GVAR(RscMiniButton) {
@@ -193,6 +201,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 268);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED;
+
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_FUEL;
+                                    };
                                 };
                             };
                         };

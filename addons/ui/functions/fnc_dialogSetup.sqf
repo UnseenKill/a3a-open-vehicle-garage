@@ -28,6 +28,7 @@ if !assert(params[
 
 INFO("Garage Dialog setting up...");
 
+private["_configs"];
 private _dialogControls = createHashMapFromArray[
     ["btnSelect", _display displayCtrl IDC_RSCGARAGEDIALOG_BTN_SPAWN],
     ["customizePicPip", _display displayCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP],
@@ -51,6 +52,9 @@ private _eventMap = [
     [A3OVG_EVENT_GARAGE_CHANGED_AFTER, { call FUNC(dialogOnEventGarageChanged) }],
     // Buttons event handlers
     [A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED, { call FUNC(dialogButtonLockOnClicked) }],
+    [A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
+    [A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
+    [A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
     [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, { call FUNC(dialogButtonSelectOnClicked) }],
     // Status bar messages
     [A3OVG_EVENT_UI_PUSHSTATUS, { call FUNC(dialogPushStatus) }],
@@ -104,16 +108,43 @@ allControls (_dialogControls get "hostGrpTabButtons")
     };
 }, [_display]] call FUNC(subscribeToEvent);
 
-// Buttons dialog config event handlers setup
-private _buttonsConfigs = [configFile >> QGVAR(Dialog), {
-    isText(_config >> QGVAR(buttonClickEvent));
+// Control variables setup
+_configs = [configFile >> QGVAR(Dialog), {
+    isClass(_config >> QGVAR(controlVariables))
 }] call EFUNC(util,scourConfig);
 
-_buttonsConfigs apply {
+_configs apply {
     private _idc = getNumber(_x >> "idc");
     private _control = _display displayCtrl _idc;
 
-    TRACE_2(QFUNC(dialogOnLoad),_idc,_control);
+    TRACE_2(QFUNC(dialogSetup),_idc,_control);
+
+    if assert(_control isEqualType controlNull) then {
+        configProperties[_x >> QGVAR(controlVariables), "true", true] apply {
+            private _varName = configName _x;
+            private _varValue = switch true do {
+                case isArray(_x): { getArray _x };
+                case isNumber(_x): { getNumber _x };
+                case isText(_x): { getText _x };
+                default { nil };
+            };
+
+            TRACE_3(QFUNC(dialogSetup),_idc,_varName,_varValue);
+            _control setVariable[_varName, _varValue];
+        };
+    };
+};
+
+// Buttons dialog config event handlers setup
+_configs = [configFile >> QGVAR(Dialog), {
+    isText(_config >> QGVAR(buttonClickEvent));
+}] call EFUNC(util,scourConfig);
+
+_configs apply {
+    private _idc = getNumber(_x >> "idc");
+    private _control = _display displayCtrl _idc;
+
+    TRACE_2(QFUNC(dialogSetup),_idc,_control);
 
     if assert(_control isEqualType controlNull) then {
         _control setVariable[QGVAR(buttonClickEvent), getText(_x >> QGVAR(buttonClickEvent))];

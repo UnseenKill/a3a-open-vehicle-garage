@@ -35,6 +35,7 @@ _data set["_properties", createHashMapFromArray[
     ["_category", _self get "_category"],
     ["_className", _self get "_className"],
     ["_displayName", _self get "_displayName"],
+    ["_isArmed", _self get "_isArmed"],
     ["_owner", _self get "_owner"],
     ["_ownerLock", _self get "_ownerLock"],
     ["_serialized", nil],

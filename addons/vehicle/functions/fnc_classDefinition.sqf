@@ -32,6 +32,8 @@ createHashMapFromArray[
     ["_className", nil],
     // <STRING> - vehicle display name
     ["_displayName", nil],
+    // <BOOL> - is vehicle armed
+    ["_isArmed", nil],
     // <STRING> - vehicle owner's playerUID
     ["_owner", nil],
     // <STRING> - vehicle locked to owner only (UID)
@@ -100,6 +102,13 @@ createHashMapFromArray[
      * Get resupply gauge information for a specific supply type.
      */
     METHOD_DEFINE(getResupplyGauge),
+
+    /**
+     * getStateGauge(String supplyType) -> Number
+     *
+     * Get vehicle state gauge information (ammo/fuel/damage) [0-1].
+     */
+    METHOD_DEFINE(getStateGauge),
 
     /**
      * getUUID() -> String

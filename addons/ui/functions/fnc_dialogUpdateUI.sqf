@@ -33,6 +33,7 @@ if !assert(params[
     ["_isUiAvailable", nil, [false]]
 ]) exitWith {};
 
+private _garage = _display getVariable QGVAR(garage);
 private _hardLock = param[1, false, [true]];
 private _controls = _display getVariable QGVAR(controls);
 private _vehicle = _display getVariable QGVAR(vehicle);
@@ -55,7 +56,16 @@ if (!_isLocked && { _vehicle call["isLocked", []] }) then {
 _hostCtrl = _controls get "hostGrpMiniButtons";
 _isLocked = !_isUiAvailable || { !_haveSelection };
 
-APPLY_LOCK();
+allControls _hostCtrl select { ctrlType _x in[CT_ACTIVETEXT, CT_BUTTON] } apply {
+    private _resupplyType = _x getVariable[QGVAR(resupplyType), ""];
+    private _thisLocked = _isLocked;
+
+    if (!_thisLocked && { _resupplyType isNotEqualTo "" }) then {
+        _thisLocked = !(_garage call["canResupply", [_resupplyType, _vehicle]]);
+    };
+
+    _x ctrlEnable !(_thisLocked);
+};
 
 // Tab selection buttons
 _hostCtrl = _controls get "hostGrpTabButtons";

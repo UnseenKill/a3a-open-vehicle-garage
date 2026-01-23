@@ -61,9 +61,13 @@
             <English>By:</English>
             <German>Von:</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Damage_Label">
-            <English>Damage</English>
-            <German>Schaden</German>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Ammo_Label">
+            <English>Ammunition</English>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Condition_Label">
+            <English>Condition</English>
+            <German>Zustand</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Fuel_Label">
             <English>Fuel</English>

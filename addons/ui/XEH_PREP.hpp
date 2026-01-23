@@ -1,5 +1,6 @@
 PREP(dialogAwaitSync);
 PREP(dialogButtonLockOnClicked);
+PREP(dialogButtonResupplyOnClicked);
 PREP(dialogButtonSelectOnClicked);
 PREP(dialogCreateVehicleDynamicInfo);
 PREP(dialogFetchCategory);

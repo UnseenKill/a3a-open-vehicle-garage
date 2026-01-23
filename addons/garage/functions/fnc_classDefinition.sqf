@@ -51,6 +51,13 @@ createHashMapFromArray[
     METHOD_DEFINE(calculateResupply),
 
     /**
+     * canResupply(String type[, Vehicle vehicle]) -> Bool
+     *
+     * Determine if any garaged vehicle provides `type` resupply.
+     */
+    METHOD_DEFINE(canResupply),
+
+    /**
      * canResupplyAmmo() -> Bool
      *
      * Determine if a garaged vehicle can resupply ammunition.

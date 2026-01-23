@@ -55,6 +55,11 @@ if !assert((!isNil "_data") && { _data isEqualType createHashMap}) exitWith {};
 
 private _items = [];
 private _line = 0;
+private _colorize = {
+    params["_value"];
+    if (_value == 1) exitWith { [1,1,1,1] };
+    [_value, [1,0,0,1], [0,0.8,0,1]] call EFUNC(util,interpolateColor);
+};
 
 #define PERCENT(VALUE) (((100 * (VALUE)) toFixed 0) + "%")
 #ifndef __A3OVG_PRODUCTION__
@@ -62,17 +67,31 @@ _items pushBack ["UUID", _uuid, true];
 _items pushBack ["Class name", _data get "class"];
 #endif
 
-_items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Fuel_Label), PERCENT(_data get "fuel")];
-_items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Damage_Label), PERCENT(_data get "damage" get "damage")];
+private["_gauge"];
+
+[
+    [A3OVG_RESUPPLY_AMMO, LSTRING(GarageDialog_PreviewDynamic_Ammo_Label)],
+    [A3OVG_RESUPPLY_FUEL, LSTRING(GarageDialog_PreviewDynamic_Fuel_Label)],
+    [A3OVG_RESUPPLY_REPAIR, LSTRING(GarageDialog_PreviewDynamic_Condition_Label)]
+] apply {
+    _x params["_type","_label"];
+    private _gauge = _vehicle call["getStateGauge", [_type]];
+    if (_gauge >= 0) then {
+        _items pushBack[localize _label, PERCENT(_gauge), false, [_gauge] call _colorize];
+    };
+};
+
 _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Inventory_Label), localize([LSTRING(GarageDialog_PreviewDynamic_InventorySaved_Text), LSTRING(GarageDialog_PreviewDynamic_InventoryEmpty_Text)] select([] isEqualTo(flatten(values(_data get "inventory")))))];
 
-if ((!isNil { _data get "misc" }) && { false isNotEqualTo(_data get "misc" get "plate") }) then {
-    private _plate = _data get "misc" get "plate";
-    if (_plate isEqualTo "") then {
-        _plate = "N/A";
-    };
+if ([_data get "class"] call EFUNC(util,vehicleCanShowPlates)) then {
+    if ((!isNil { _data get "misc" }) && { false isNotEqualTo(_data get "misc" get "plate") }) then {
+        private _plate = _data get "misc" get "plate";
+        if (_plate isEqualTo "") then {
+            _plate = "N/A";
+        };
 
-    _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Plate_Label), _plate];
+        _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Plate_Label), _plate];
+    };
 };
 
 if (_data get "cargo" get "repair" get "cargo" > 0) then {
@@ -111,7 +130,8 @@ _items apply {
     _x params[
         ["_label", nil, [""]],
         ["_text", nil, [""]],
-        ["_edit", false, [true]]
+        ["_edit", false, [true]],
+        ["_color", nil, [[]]]
     ];
 
     _ctrl = _display ctrlCreate[QGVAR(RscText), -1, _hostControl];
@@ -125,6 +145,10 @@ _items apply {
     _ctrl ctrlSetFontHeight lineHeight;
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText _text;
+
+    if !(isNil "_color") then {
+        _ctrl ctrlSetTextColor _color;
+    };
 
     INC(_line);
 };
