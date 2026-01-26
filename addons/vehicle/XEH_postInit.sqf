@@ -1,4 +1,11 @@
 #include "script_component.hpp"
 
 INFO("Comiling vehicle categories filters...");
-GVAR(categoryFilters) = compileFinal([] call FUNC(compileCategoryFilters));
+
+private _compiledFilters = [] call FUNC(compileCategoryFilters);
+
+if (!isNil "_compiledFilters" && { _compiledFilters isEqualType createHashMap }) then {
+    GVAR(categoryFilters) = compileFinal _compiledFilters;
+};
+
+nil;
