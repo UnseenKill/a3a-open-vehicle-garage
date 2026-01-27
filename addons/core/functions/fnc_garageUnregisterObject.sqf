@@ -33,7 +33,7 @@ if !assert(params[
 if !assert(!isNull _object) exitWith {};
 
 if !(isNil { _object getVariable QGVAR(ehMPKilled) }) then {
-    _object removeMPEventHandler["Killed", _object getVariable QGVAR(ehMPKilled)];
+    _object removeMPEventHandler["MPKilled", _object getVariable QGVAR(ehMPKilled)];
     _object setVariable[QGVAR(ehMPKilled), nil];
 };
 
