@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_api_fnc_getGarage
+Function: A3OVG_fnc_getGarage
 
 Description:
     Get garage interface singleton object.
