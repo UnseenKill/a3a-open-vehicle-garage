@@ -1,5 +1,7 @@
 PREP(compileCallbacks);
 PREP(compileStatements);
+PREP(garageRegisterObject);
+PREP(garageUnregisterObject);
 PREP(getStorage);
 PREP(globalEvent);
 PREP(isMutexLocked);
