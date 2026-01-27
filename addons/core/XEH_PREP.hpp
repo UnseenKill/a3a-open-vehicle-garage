@@ -8,6 +8,7 @@ PREP(localEvent);
 PREP(runCallback);
 PREP(sanitizeStoragePrefix);
 PREP(setMutex);
+PREP(userActionGarageCanShow);
 PREP(vehiclePositionClient);
 PREP(vehiclePositionServer);
 PREP(vehicleSelect);

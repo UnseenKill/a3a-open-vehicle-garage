@@ -6,6 +6,7 @@ PREP(getParentMethod);
 PREP(interpolateColor);
 PREP(isVehicleArmed);
 PREP(new);
+PREP(playerIsIncapacitated);
 PREP(registerClassDefinition);
 PREP(scourConfig);
 PREP(setObjectColor);

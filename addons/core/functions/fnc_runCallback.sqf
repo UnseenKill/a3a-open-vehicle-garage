@@ -18,7 +18,7 @@ Example:
     (end example)
 
 Returns:
-    Callback return value
+    <ANY> Last callback's return value or first false encountered
 
 Author:
     UnseenKill/gor3Splatter
@@ -48,7 +48,11 @@ if !assert(!isNil "_callbacks") exitWith {
     ERROR_1("no such compiled callback: %1",_key);
 };
 
+private["_result"];
+
 _callbacks findIf {
-    private _result = _params call _x;
+    _result = _params call _x;
     !(isNil "_result") && { _result isEqualTo false };
-} == -1;
+};
+
+RETNIL(_result);

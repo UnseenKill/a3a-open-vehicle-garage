@@ -18,14 +18,14 @@ class A3OVG_CONFIG_CLASS_BASE {
             QCOND(alive __V,VehicleGarageDeniedDead),
             QCOND(locked __V <= 1,VehicleGarageDeniedLocked),
             QCOND(crew __V isEqualTo [],VehicleGarageDeniedCrewed),
-            QCOND(isNull attachedTo __V,VehicleGarageDeniedAttachedToSomething),
-            QCOND(__V distance __P <= 25,VehicleGarageDeniedTooFarFromVehicle)
+            QCOND(isNull attachedTo __V,VehicleGarageDeniedAttachedToSomething)
         };
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage
         canVehicleLock[] = {
             QCOND(__V call[ARR_2(QQUOTE(canLock),[__P])],VehicleLockDeniedOwner)
         };
+
         // (Bool [Vehicle vehicle, Object player]) Whether players can unlock a vehicle from within the garage
         canVehicleUnlock[] = {
             QCOND(__V call[ARR_2(QQUOTE(canUnlock),[__P])],VehicleUnlockDeniedOwner)
@@ -45,7 +45,7 @@ class A3OVG_CONFIG_CLASS_BASE {
         // Add "garage vehicle" user actions to any vehicle
         vehicleUserActionGlobal = 1;
         // Radius around a garage in which vehicles can be garaged
-        vehicleUserActionRadius = 250;
+        vehicleUserActionRadius = 50;
         // Maximum distance a player can be from their vehicle to garage it
         vehicleUserActionRange = 10;
     };

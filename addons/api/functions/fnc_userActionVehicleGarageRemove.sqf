@@ -31,12 +31,10 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-private _actionId = _vehicle getVariable QGVAR(userActionGarageVehicleId);
+private _actionId = _vehicle getVariable QEGVAR(core,userActionGarageVehicleId);
 
-if isNil "_actionId" then {
-    false;
-} else {
+(isNil "_actionId") || {
     _vehicle removeAction _actionId;
-    _vehicle setVariable[QGVAR(userActionGarageVehicleId), nil, true];
+    _vehicle setVariable[QEGVAR(core,userActionGarageVehicleId), nil];
     true;
 };
