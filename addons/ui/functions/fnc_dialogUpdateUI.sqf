@@ -33,11 +33,12 @@ if !assert(params[
     ["_isUiAvailable", nil, [false]]
 ]) exitWith {};
 
+private _garage = _display getVariable QGVAR(garage);
 private _hardLock = param[1, false, [true]];
 private _controls = _display getVariable QGVAR(controls);
 private _vehicle = _display getVariable QGVAR(vehicle);
 private _haveSelection = !(isNil "_vehicle");
-private ["_hostCtrl","_isLocked"];
+private ["_control","_hostCtrl","_isLocked"];
 
 // Buttons below the vehicle tree
 _hostCtrl = _controls get "hostGrpButtons";
@@ -55,13 +56,29 @@ if (!_isLocked && { _vehicle call["isLocked", []] }) then {
 _hostCtrl = _controls get "hostGrpMiniButtons";
 _isLocked = !_isUiAvailable || { !_haveSelection };
 
-APPLY_LOCK();
+allControls _hostCtrl select { ctrlType _x in[CT_ACTIVETEXT, CT_BUTTON] } apply {
+    private _resupplyType = _x getVariable[QGVAR(resupplyType), ""];
+    private _thisLocked = _isLocked;
+
+    if (!_thisLocked && { _resupplyType isNotEqualTo "" }) then {
+        _thisLocked = !(_garage call["canResupply", [_resupplyType, _vehicle]]);
+    };
+
+    _x ctrlEnable !(_thisLocked);
+};
 
 // Tab selection buttons
 _hostCtrl = _controls get "hostGrpTabButtons";
 _isLocked = !_isUiAvailable || { !_haveSelection };
 
 APPLY_LOCK();
+
+#ifndef __A3OVG_PRODUCTION__
+_control = _hostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
+if (_control isEqualType controlNull && { !isNull(_control) }) then {
+    _control ctrlEnable true;
+};
+#endif // __A3OVG_PRODUCTION__
 
 // Tree control
 _hostCtrl = _controls get "treeView";

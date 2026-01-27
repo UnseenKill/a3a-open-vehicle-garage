@@ -7,7 +7,7 @@ Description:
 
 Parameters:
     0: _vehicle - Vehicle object <OBJECT>
-    1: _data - serialized data <NUMBER>
+    1: _data - serialized data <HASHMAP>
 
 Optional:
 
@@ -24,10 +24,10 @@ METHOD_PREAMBLE(restoreFuel);
 
 if !assert(params[
     ["_vehicle", nil, [objNull]],
-    ["_data", nil, [0]]
+    ["_data", nil, [createHashMap]]
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-_vehicle setFuel _data;
+_vehicle setFuel(_data get "fuel");
 
 nil;

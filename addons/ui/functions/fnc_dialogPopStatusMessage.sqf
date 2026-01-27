@@ -22,7 +22,7 @@ Author:
 ---------------------------------------------------------------------------- */
 // Messages might still be queued but the dialog closed in frustration before.
 // Don't bother spooling up the function in that case.
-if !(dialog) exitWith {};
+if !(uiNamespace getVariable QGVAR(dialog) isEqualType displayNull) exitWith {};
 
 A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPopStatusMessage),_display);
 
@@ -45,6 +45,18 @@ if !assert(_item params[
     ["_isError", nil, [true]],
     ["_displayTime", nil, [0]]
 ]) exitWith {};
+
+#ifndef __A3OVG_PRODUCTION__
+private _stack = _display getVariable QGVAR(messageStack);
+if (_stack isEqualTo []) then {
+    TRACE_4(QFUNC(dialogPopStatusMessage),_message,_isError,_displayTime,_stack);
+} else {
+    TRACE_3(QFUNC(dialogPopStatusMessage),_message,_isError,_displayTime);
+    _stack apply {
+        TRACE_1(QFUNC(dialogPopStatusMessage),_x);
+    };
+};
+#endif // __A3OVG_PRODUCTION__
 
 _statusBar select _index ctrlSetText _message;
 

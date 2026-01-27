@@ -86,7 +86,7 @@ class GVAR(RscTitleBar) : RscText {
 
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
-    movingEnable = 0;
+    movingEnable = 1;
     onLoad = QUOTE(call FUNC(dialogOnLoad));
     onUnload = QUOTE(call FUNC(dialogOnUnload));
 
@@ -94,12 +94,14 @@ class GVAR(Dialog) {
         class Title: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitleMain_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.1);
+            moving = 1;
         };
 
         class Branding: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitlePoweredBy_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.5);
             style = QUOTE(ST_RIGHT);
+            moving = 1;
         };
 
         class Main: RscControlsGroup {
@@ -171,6 +173,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 172);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_AMMO;
+                                    };
                                 };
 
                                 class ButtonShortRepair: GVAR(RscMiniButton) {
@@ -181,6 +187,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 220);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_REPAIR;
+                                    };
                                 };
 
                                 class ButtonShortRefuel: GVAR(RscMiniButton) {
@@ -191,6 +201,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 268);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED;
+
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_FUEL;
+                                    };
                                 };
                             };
                         };
@@ -268,6 +282,15 @@ class GVAR(Dialog) {
                                     onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_CUSTOMIZE)]);
                                     x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
                                 };
+#ifdef __A3OVG_UI_DEBUG_ACTION__
+                                class ButtonDebugAction: GVAR(RscTabButton) {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
+                                    text = CSTRING(GarageDialog_BtnTabDebugAction_Label);
+                                    x = QUOTE(safeZoneW * 0.5 - pixelW * 8);
+                                    // action function should be provided by script.sqf
+                                    action = QUOTE([] call compile preprocessFileLineNumbers QQUOTE(3den_ui_debug_action.sqf));
+                                };
+#endif // __A3OVG_UI_DEBUG_ACTION__
                             };
                         };
 
@@ -282,7 +305,7 @@ class GVAR(Dialog) {
                                 class Background: GVAR(RscTextBackground) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 2);
-                                    colorBackground[] = {0.482, 0.518, 0.506, 1};
+                                    colorBackground[] = {0.475, 0.522, 0.506, 1};
                                 };
 
                                 class TabWait: RscControlsGroup {

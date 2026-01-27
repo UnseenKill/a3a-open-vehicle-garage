@@ -36,3 +36,22 @@
 #ifndef LQELSTRING
     #define LQELSTRING(section,string) localize QELSTRING(section,string)
 #endif
+
+#ifndef DEBUG_SYNCHRONOUS
+    #undef LOG_SYS
+    #ifndef DEBUG_WITH_TRACE
+        #define LOG_SYS(LEVEL,MESSAGE) LOG_SYS_FORMAT(LEVEL,MESSAGE) call CBA_fnc_log
+    #else
+        #define LOG_SYS(LEVEL,MESSAGE) if !(toLowerANSI(LEVEL) in ['trace','error','warning']) then { \
+            LOG_SYS_FORMAT(LEVEL,MESSAGE) call CBA_fnc_log; \
+        } else { \
+            private _stack = diag_stacktrace; \
+            reverse _stack; \
+            LOG_SYS_FORMAT(LEVEL,MESSAGE) call CBA_fnc_log; \
+            _stack apply { \
+                _x params['_fnc','_line']; \
+                format['    [] %1 %2',_line,_fnc] call CBA_fnc_log; \
+            }; \
+        }
+    #endif
+#endif

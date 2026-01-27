@@ -8,6 +8,7 @@ Description:
 Parameters:
 
 Optional:
+    0: _reserialize - Whether to reserialize the vehicle data before writing <BOOL> (default: true)
 
 Example:
     (begin example)
@@ -26,8 +27,15 @@ Author:
 METHOD_PREAMBLE(write);
 A3OVG_VERIFY_SERVER();
 
+private _reserialize = param[0, true, [true]];
+
 private _storage = [] call EFUNC(core,getStorage);
-private _data = _self call["serialize", []];
+private _data = if (_reserialize) then {
+    _self call["serialize", []];
+} else {
+    _self get "_serialized";
+};
+
 private _toc = _self call["serializeTOC", []];
 
 (_storage call["updateTOC", [_self get "_uuid", _toc, true]]) &&

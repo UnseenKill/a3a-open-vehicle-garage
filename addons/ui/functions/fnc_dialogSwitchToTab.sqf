@@ -31,7 +31,7 @@ private _tabHostCtrl = _display displayCtrl _idcTabHostCtrl;
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
 private _canSwitch = try {
-    [A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, [_tabHostCtrl]] call CBA_fnc_localEvent;
+    [A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, [_tabHostCtrl]] call EFUNC(core,localEvent);
     true;
 } catch {
     INFO("Tab switch prevented by onActivateCallback.");
@@ -53,6 +53,6 @@ allControls (_controls get "tabHost")
     };
 
 waitUntil { ctrlCommitted _tabHostCtrl };
-[A3OVG_EVENT_UI_DIALOG_TABCHANGED_AFTER, [_tabHostCtrl]] call CBA_fnc_localEvent;
+[A3OVG_EVENT_UI_DIALOG_TABCHANGED_AFTER, [_tabHostCtrl]] call EFUNC(core,localEvent);
 
 nil;

@@ -46,8 +46,22 @@ if (isNil QGVAR(storageSingleton)) then {
     // Set by fnc_verifyConfigServer
     private _database = localNamespace getVariable QGVAR(storageDatabase);
     // Set by A3OVG_fnc_setStoragePrefix
-    private _prefix = localNamespace getVariable QGVAR(storagePrefix);
+    private _prefix = switch true do {
+        case !(isNil { localNamespace getVariable QGVAR(storagePrefix) }): {
+            if isText(_storageAdapter >> "prefix") then {
+                WARNING_2("overwriting storage adapter prefix %1 with runtime prefix %2.",str getText(_storageAdapter >> "prefix"),str(localNamespace getVariable QGVAR(storagePrefix)));
+            };
 
+            localNamespace getVariable QGVAR(storagePrefix);
+        };
+        case isText(_storageAdapter >> "prefix"): {
+            getText(_storageAdapter >> "prefix");
+        };
+        default {
+            nil
+        };
+    };
+    
     LOG_1("Storage database: %1",_database);
     LOG_1("Storage prefix: %1",RETDEF(_prefix,"<none>"));
 

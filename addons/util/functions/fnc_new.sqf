@@ -33,7 +33,9 @@ if !assert(params[
 
 private _ctorArguments = param[1, [], [[]]];
 
-if !assert(_className in GVAR(classRegistry)) exitWith {};
+if !assert(_className in GVAR(classRegistry)) exitWith {
+    throw format["Class %1 is not registered.", str _className];
+};
 
 private _classDef = GVAR(classRegistry) get _className;
 

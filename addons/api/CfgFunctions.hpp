@@ -1,9 +1,14 @@
 class CfgFunctions {
     class PREFIX {
         class COMPONENT {
+            PATHTO_FNC(canResupplyAmmo);
+            PATHTO_FNC(canResupplyFuel);
+            PATHTO_FNC(canResupplyRepair);
             PATHTO_FNC(commitChanges);
+            PATHTO_FNC(loadGarage);
             PATHTO_FNC(openGarage);
             PATHTO_FNC(garageVehicle);
+            PATHTO_FNC(getGarage);
             PATHTO_FNC(purgePrefix);
             PATHTO_FNC(setStoragePrefix);
             PATHTO_FNC(uiStackHint);

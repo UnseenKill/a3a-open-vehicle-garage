@@ -14,6 +14,8 @@ class A3OVG_CONFIG_CLASS_BASE {
             className = QADDON;
             // Human-readable name; unused
             name = "Storage interface adapter";
+            // Storage prefix for this adapter
+            // prefix = "";
         };
     };
 };

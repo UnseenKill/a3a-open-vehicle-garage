@@ -6,6 +6,7 @@ PREP(garageClient);
 PREP(garageServer);
 PREP(load);
 PREP(new);
+PREP(restoreWeaponry);
 PREP(saveProperties);
 PREP(sortTOC);
 
@@ -17,6 +18,7 @@ PREP(method_isLocked);
 PREP(method_createUUID);
 PREP(method_getCategory);
 PREP(method_getResupplyGauge);
+PREP(method_getStateGauge);
 PREP(method_getUUID);
 PREP(method_hasResupplyCapability);
 PREP(method_loadFrom);

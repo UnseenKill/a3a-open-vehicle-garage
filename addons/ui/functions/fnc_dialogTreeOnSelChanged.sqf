@@ -40,7 +40,7 @@ _controls get "previewVehicleTextHost" ctrlShow _show;
 
 if !(_show) exitWith {
     _display setVariable[QGVAR(vehicle), nil];
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call CBA_fnc_localEvent;
+    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
     [false, false] call FUNC(dialogUpdateUI);
 };
 
@@ -48,7 +48,7 @@ private _vehicle = _display getVariable QGVAR(vehicles) get _uuid;
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
 _display setVariable[QGVAR(vehicle), _vehicle];
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call CBA_fnc_localEvent;
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
 [true] call FUNC(dialogUpdateUI);
 
 nil;

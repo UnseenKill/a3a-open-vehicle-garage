@@ -1,14 +1,16 @@
+#define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_triggerServerLoadTOC
+Function: A3OVG_ui_fnc_dialogAwaitSync
 
 Description:
-    Triggers the server to load the vehicle Table of Contents (TOC) for the
-    player.
+    Wait until client garage singleton is synchronized with server.
 
 Parameters:
+    0: _callback - Code to execute once sync is complete <CODE>
 
 Optional:
+    1: _params - Parameters to pass to callback code <ARRAY>
 
 Returns:
     Nothing
@@ -19,16 +21,18 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_FUNCTION_PREAMBLE(QFUNC(triggerServerLoadTOC));
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogAwaitSync),_display);
+A3OVG_MAKE_SCHEDULED(FUNC(dialogAwaitSync));
 
-private _waitUUID = [] call CBA_fnc_createUUID;
-[_waitUUID, owner player] remoteExecCall[QEFUNC(core,loadVehicleTOC), 2];
+if !assert(params[
+    ["_callback", nil, [{}]]
+]) exitWith {};
 
-INFO_1("Sent vehicle TOC request to server as request %1",_waitUUID);
+private _parameters = param[1, [], [[]]];
 
+private _garage = _display getVariable QGVAR(garage);
 private _stamp = diag_tickTime;
 private _loadSuccess = false;
-private _display = uiNamespace getVariable QGVAR(dialog);
 private _ctrl = _display getVariable QGVAR(controls) get "waitTab";
 private _n = 1;
 private _longWait = false;
@@ -46,21 +50,17 @@ while { !(_loadSuccess) } do {
     uiSleep 0.5;
 
     if (isNil { uiNamespace getVariable QGVAR(dialog) }) then {
-        INFO("Garage Dialog closed before vehicle TOC received from server.");
+        INFO("Garage Dialog closed before sync await.");
         break;
     };
 
-    if (missionNamespace getVariable[_waitUUID, false] isEqualType createHashMap) then {
-        INFO_1("Received vehicle TOC from server after %1 seconds.",diag_tickTime - _stamp);
-        _loadSuccess = true;
-        continue;
-    };
+    _loadSuccess = !(_garage call["isStale", []]);
 
     if ((diag_tickTime - _stamp) > 5) then {
         WARNING_1("Waiting a long time for vehicle TOC from server: %1 seconds.",diag_tickTime - _stamp);
         
         if !(_longWait) then {
-            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call CBA_fnc_localEvent;
+            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call EFUNC(core,localEvent);
             _longWait = true;
         };
     };
@@ -74,18 +74,6 @@ while { !(_loadSuccess) } do {
 
 if !(_loadSuccess) exitWith {};
 
-private _toc = missionNamespace getVariable _waitUUID;
-missionNamespace setVariable[_waitUUID, nil];
-_display setVariable[QGVAR(toc), _toc];
-
-TRACE_1(QFUNC(triggerServerLoadTOC),_toc);
-
-if (keys _toc isEqualTo []) exitWith {
-    [LLSTRING(GarageDialog_Status_NoVehiclesInGarage)] call FUNC(showHintSingle);
-    while { dialog } do { closeDialog 1 };
-};
-
-[] call FUNC(dialogOnUpdateTOC);
-[false] call FUNC(dialogSetLoading);
+_parameters call _callback;
 
 nil;

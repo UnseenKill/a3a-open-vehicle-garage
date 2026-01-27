@@ -38,9 +38,9 @@ if !assert(params[
 private _excludeCaller = param[2, false, [true]];
 
 if !(_excludeCaller) then {
-    [_eventName, _eventParams] call CBA_fnc_globalEvent;
+    [_eventName, _eventParams] call EFUNC(core,globalEvent);
 } else {
-    [_eventName, _eventParams] remoteExecCall[QFUNC(CBA_fnc_localEvent), -CBA_clientID];
+    [_eventName, _eventParams] remoteExecCall[QFUNC(EFUNC(core,localEvent)), -CBA_clientID];
 };
 
 nil;

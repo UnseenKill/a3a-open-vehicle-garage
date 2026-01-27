@@ -136,19 +136,12 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         GVAR(collisions) apply { [_x, []] call EFUNC(util,setObjectColor) };
     };
 
+    GVAR(position) = screenToWorld[0.5, 0.5];
+
     private _vehicle = GVAR(placeVehicle);
-    private _pos = screenToWorld[0.5, 0.75];
     private _wantUpdate = GVAR(rotateCW) || { GVAR(rotateCCW) };
 
-    if (!_wantUpdate && { _pos distance getPosATL _vehicle < 0.25 }) exitWith {};
-
-    if GVAR(wantWater) then {
-        _vehicle setPosASLW[_pos#0, _pos#1, 0];
-        _vehicle setVectorUp[0,0,1];
-    } else {
-        _vehicle setPosATL[_pos#0, _pos#1, 0.05];
-        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
-    };
+    if (!_wantUpdate && { GVAR(position) distance getPosATL _vehicle < 0.25 }) exitWith {};
 
     if (GVAR(rotateCW)) then {
         _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
@@ -156,6 +149,14 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         if (GVAR(rotateCCW)) then {
             _vehicle setDir ((getDir _vehicle + diag_deltaTime * 120) mod 360);
         };
+    };
+
+    if GVAR(wantWater) then {
+        _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
+        _vehicle setVectorUp[0,0,1];
+    } else {
+        _vehicle setPosATL[GVAR(position)#0, GVAR(position)#1, 0.05];
+        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
     };
 
     _vehicle setVariable[QGVAR(dir), getDir _vehicle];
@@ -325,7 +326,6 @@ removeMissionEventHandler["EachFrame", GVAR(eachFrameEH_Preview)];
 removeMissionEventHandler["EachFrame", GVAR(eachFrameEH_Debug)];
 _events apply { _display displayRemoveEventHandler _x };
 
-private _position = getPosATL _vehicle;
 private _vectorDirAndUp = [vectorDir _vehicle, vectorUp _vehicle];
 
 if (_canDelete || { !GVAR(validPlacement) }) then {
@@ -343,7 +343,7 @@ if !GVAR(validPlacement) then {
     INFO_1("%1: placement confirmed",QFUNC(playerPlaceVehicle));
 
     if assert(_parameters get "callbackPlaced" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
-        [_vehicle, _position, _vectorDirAndUp, _callbackParams] call _callbackCode;
+        [_vehicle, GVAR(position), _vectorDirAndUp, _callbackParams] call _callbackCode;
     };
 };
 

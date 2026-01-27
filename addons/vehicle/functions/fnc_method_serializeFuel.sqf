@@ -33,6 +33,10 @@ if !assert(params[
 
 private _vehicle = _self get "_vehicle";
 
-_data set["fuel", fuel _vehicle];
+_data set["fuel", createHashMapFromArray[
+    ["fuel", fuel _vehicle],
+    ["capacityMax", _vehicle getVariable["ace_refuel_fuelCapacity", -1]],
+    ["capacityCurrent", if isNil {_vehicle getVariable "ace_refuel_fuelCapacityCurrent"} then [{-1}, {(fuel _vehicle) / 100 * (_vehicle getVariable "ace_refuel_fuelCapacityCurrent")}]]
+]];
 
 nil;

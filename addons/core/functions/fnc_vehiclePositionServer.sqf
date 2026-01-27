@@ -45,11 +45,17 @@ private _object = (_vehicle get "_className") createVehicle[0,0,1000];
 try {
     if !assert(!isNull _object) then { throw "Vehicle creation returned null object." };
 
+    [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,globalEvent);
     _vehicle call["restore", [_object]];
-    _object setPosATL _position;
     _object setVectorDirAndUp _vectorDirAndUp;
+    _object setPosATL _position;
     _vehicle call["delete", []];
+    [A3OVG_EVENT_VEHICLE_PLACED_AFTER, [_object, _player]] call EFUNC(core,globalEvent);
 } catch {
+    if !(isNull _object) then {
+        deleteVehicle _object;
+    };
+
     ERROR_2("Failed to create vehicle of type %1: %2",_vehicle get "_className",_exception);
 };
 

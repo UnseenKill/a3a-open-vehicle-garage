@@ -33,8 +33,10 @@ if !assert(params[
 if !assert(!isNull _vehicle) exitWith {};
 
 _self set["_vehicle", _vehicle];
+_self set["_canShowPlates", [_vehicle] call EFUNC(util,vehicleCanShowPlates)];
 _self set["_category", [_vehicle, _self] call FUNC(determineCategory)];
 _self set["_className", typeOf _vehicle];
 _self set["_displayName", getText(configOf _vehicle >> "displayName")];
+_self set["_isArmed", [_vehicle] call EFUNC(util,isVehicleArmed)];
 
 nil;
