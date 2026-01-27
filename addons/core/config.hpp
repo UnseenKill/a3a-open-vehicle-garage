@@ -19,7 +19,7 @@ class A3OVG_CONFIG_CLASS_BASE {
             QCOND(locked __V <= 1,VehicleGarageDeniedLocked),
             QCOND(crew __V isEqualTo [],VehicleGarageDeniedCrewed),
             QCOND(isNull attachedTo __V,VehicleGarageDeniedAttachedToSomething),
-            QCOND(__V distance __P <= 25,VehicleGarageDeniedTooFarFromGarage)
+            QCOND(__V distance __P <= 25,VehicleGarageDeniedTooFarFromVehicle)
         };
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage
@@ -60,7 +60,7 @@ class A3OVG_CONFIG_CLASS_BASE {
                 ECSTRING(UI,VehicleGarageDeniedDead),
                 ECSTRING(UI,VehicleGarageDeniedLocked),
                 ECSTRING(UI,VehicleGarageDeniedNotAVehicle),
-                ECSTRING(UI,VehicleGarageDeniedTooFarFromGarage),
+                ECSTRING(UI,VehicleGarageDeniedTooFarFromVehicle),
                 ECSTRING(UI,VehicleLockDeniedOwner),
                 ECSTRING(UI,VehicleUnlockDeniedOwner)
             };

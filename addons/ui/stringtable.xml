@@ -237,7 +237,7 @@
             <English>The object is not a vehicle.</English>
             <German>Das Objekt ist kein Fahrzeug.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_VehicleGarageDeniedTooFarFromGarage">
+        <Key ID="STR_A3OVG_UI_VehicleGarageDeniedTooFarFromVehicle">
             <English>You are too far from the vehicle to garage it.</English>
             <German>Du bist zu weit vom Fahrzeug entfernt, um es abzustellen.</German>
         </Key>
