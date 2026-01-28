@@ -7,10 +7,7 @@ Description:
 
 Parameters:
     0: _pp - Position provider object <HASHMAP>
-    1: _vehicle - Vehicle object <HASHMAP>
-    2: _position - Desired vehicle position <ARRAY>
-    3: _vectorDirAndUp - Desired vehicle up and direction vector <ARRAY>
-    4: _player - Player object <OBJECT>
+    1: _player - Player object <OBJECT>
 
 Optional:
 
@@ -28,25 +25,27 @@ A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_pp", nil, [createHashMap]],
-    ["_vehicle", nil, [createHashMap]],
-    ["_position", nil, [[]], [2,3]],
-    ["_vectorDirAndUp", nil, [[]]],
     ["_player", nil, [objNull]]
 ]) exitWith {};
 
 if !assert(VALIDATE_OBJECT(_pp,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
-if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 if !assert(!isNull _player) exitWith {};
+
+private _vehicle = _pp call["getVehicle", []];
+private _position = _pp call["getPosition", []];
+private _request = _pp call["getRequest", []];
+private _vectorDirAndUp = _pp call["getVectorDirAndUp", []];
 
 INFO_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
 
 private _object = (_vehicle get "_className") createVehicle[0,0,1000];
+private _pylonMagazines = _request getOrDefault["_pylons", []];
 
 try {
     if !assert(!isNull _object) then { throw "Vehicle creation returned null object." };
 
     [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,globalEvent);
-    _vehicle call["restore", [_object]];
+    _vehicle call["restore", [_object, _pylonMagazines]];
     _object setVectorDirAndUp _vectorDirAndUp;
     _object setPosATL _position;
     _vehicle call["delete", []];
