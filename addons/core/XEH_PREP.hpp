@@ -1,5 +1,7 @@
 PREP(compileCallbacks);
 PREP(compileStatements);
+PREP(garageRegisterObject);
+PREP(garageUnregisterObject);
 PREP(getStorage);
 PREP(globalEvent);
 PREP(isMutexLocked);
@@ -8,6 +10,7 @@ PREP(localEvent);
 PREP(runCallback);
 PREP(sanitizeStoragePrefix);
 PREP(setMutex);
+PREP(userActionGarageCanShow);
 PREP(vehiclePositionClient);
 PREP(vehiclePositionServer);
 PREP(vehicleSelect);

@@ -9,8 +9,9 @@ Parameters:
     0: _vehicle - Vehicle object <OBJECT>
 
 Optional:
-    1: _priority - Priority of the action <SCALAR> (default: 6)
-    2: _range - Range of the action <SCALAR> (default: 15)
+    1: _priority - Priority of the action <NUMBER> (default: 6)
+    2: _range - Range of the action <NUMBER> (default: 10 from config)
+    3: _actionRadius - Radius around a garage in the vehicle can be garaged <NUMBER> (default: 50 from config)
 
 Example:
     (begin example)
@@ -38,7 +39,8 @@ A3OVG_GET_CONFIG(_config);
 _this deleteAt 0;
 params[
     ["_priority", 6, [0]],
-    ["_range", getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]]
+    ["_range", getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]],
+    ["_actionRadius", getNumber(_config >> "Features" >> "vehicleUserActionRadius"), [0]]
 ];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
@@ -51,7 +53,7 @@ private _actionId = _vehicle addAction[
     false,
     true,
     "",
-    QUOTE(isNull objectParent _this),
+    QUOTE([ARR_2(_originalTarget,_this)] call EFUNC(core,userActionGarageCanShow)),
     _range
 ];
 _vehicle setUserActionText[
@@ -59,6 +61,7 @@ _vehicle setUserActionText[
     "<img size='1' image='\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa' /> " + format[LELSTRING(UI,vehicleGarageUALong), getText(configOf _vehicle >> "displayName")],
     "<img size='1' image='\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa' /> " + LELSTRING(UI,vehicleGarageUA)
 ];
-_vehicle setVariable[QGVAR(userActionGarageVehicleId), _actionId, true];
+_vehicle setVariable[QEGVAR(core,userActionGarageVehicleId), _actionId];
+_vehicle setVariable[QEGVAR(core,userActionGarageVehicleRadius), _actionRadius];
 
 nil;

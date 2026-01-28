@@ -39,7 +39,7 @@ params[
     ["_range", 15, [0]]
 ];
 
-[_object] call FUNCMAIN(userActionOpenGarageRemove);
+[_object, false] call FUNCMAIN(userActionOpenGarageRemove);
 
 private _actionId = _object addAction[
     "",
@@ -60,6 +60,11 @@ _object setUserActionText[
 ];
 
 _object setVariable[QGVAR(userActionOpenGarageId), _actionId, true];
-EGVAR(core,garageObjects) pushBackUnique _object;
+
+// Only notify server once; subsequent player connects can add their user
+// actions but needn't re-register the garage object
+if !(_object in EGVAR(core,garageObjects)) then {
+    [_object] remoteExecCall[QEFUNC(core,garageRegisterObject), 2];
+};
 
 nil;
