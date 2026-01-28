@@ -27,11 +27,11 @@ createHashMapFromArray[
     // Properties
 
     // Placed position
-    ["_position", []],
+    ["_position", nil],
     // Placement request hashmap
     ["_request", nil],
     // Vector direction and up
-    ["_vdup", []],
+    ["_vdup", nil],
     // Vehicle hashmap object
     ["_vehicle", nil],
 
@@ -61,6 +61,13 @@ createHashMapFromArray[
      * Get calculated vehicle position.
      */
     METHOD_DEFINE_BODY(getPosition,_self get "_position"),
+
+    /**
+     * getRequest() -> Hashmap
+     *
+     * Get vehicle placement request hashmap.
+     */
+    METHOD_DEFINE_BODY(getRequest,_self get "_request"),
 
     /**
      * getVectorDirAndUp() -> Vector
