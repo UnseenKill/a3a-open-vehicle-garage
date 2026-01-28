@@ -54,5 +54,6 @@ allControls (_controls get "tabHost")
 
 waitUntil { ctrlCommitted _tabHostCtrl };
 [A3OVG_EVENT_UI_DIALOG_TABCHANGED_AFTER, [_tabHostCtrl]] call EFUNC(core,localEvent);
+ctrlSetFocus _tabHostCtrl;
 
 nil;

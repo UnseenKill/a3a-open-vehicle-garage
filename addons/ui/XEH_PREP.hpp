@@ -21,6 +21,7 @@ PREP(dialogTabCustomizeOnActivate);
 PREP(dialogTabCustomizeOnLoad);
 PREP(dialogTabCustomizeUpdatePreview);
 PREP(dialogTabOverviewOnLoad);
+PREP(dialogTabPylonsOnLoad);
 PREP(dialogTreeOnExpanded);
 PREP(dialogTreeOnLoad);
 PREP(dialogTreeOnSelChanged);
