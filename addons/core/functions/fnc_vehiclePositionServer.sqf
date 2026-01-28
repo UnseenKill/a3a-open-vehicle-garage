@@ -7,10 +7,7 @@ Description:
 
 Parameters:
     0: _pp - Position provider object <HASHMAP>
-    1: _vehicle - Vehicle object <HASHMAP>
-    2: _position - Desired vehicle position <ARRAY>
-    3: _vectorDirAndUp - Desired vehicle up and direction vector <ARRAY>
-    4: _player - Player object <OBJECT>
+    1: _player - Player object <OBJECT>
 
 Optional:
 
@@ -28,15 +25,15 @@ A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_pp", nil, [createHashMap]],
-    ["_vehicle", nil, [createHashMap]],
-    ["_position", nil, [[]], [2,3]],
-    ["_vectorDirAndUp", nil, [[]]],
     ["_player", nil, [objNull]]
 ]) exitWith {};
 
 if !assert(VALIDATE_OBJECT(_pp,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
-if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 if !assert(!isNull _player) exitWith {};
+
+private _vehicle = _pp call["getVehicle", []];
+private _position = _pp call["getPosition", []];
+private _vectorDirAndUp = _pp call["getVectorDirAndUp", []];
 
 INFO_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
 

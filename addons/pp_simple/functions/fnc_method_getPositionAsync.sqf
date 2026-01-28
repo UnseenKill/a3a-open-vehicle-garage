@@ -33,6 +33,9 @@ private _position = _inFront findEmptyPosition[10, 5, _vehicle get "_className"]
 
 if !assert(_position isNotEqualTo []) then { throw "Could not find empty position in front of player." };
 
-[_callback, [_self, _vehicle, _position, [vectorDir player vectorMultiply -1, surfaceNormal _position]]] call CBA_fnc_execNextFrame;
+_self set["_position", _position];
+_self set["_vdup", [vectorDir player vectorMultiply -1, surfaceNormal _position]];
+
+[_callback, [_self]] call CBA_fnc_execNextFrame;
 
 nil;
