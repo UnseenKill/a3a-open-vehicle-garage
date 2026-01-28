@@ -1,4 +1,5 @@
 #define __A3OVG_IS_3DEN__
+#define __A3OVG_UI_DEBUG_ACTION__
 //#define __A3OVG_USE_NS__
 #include "script_component.hpp"
 #include "dialog.hpp"

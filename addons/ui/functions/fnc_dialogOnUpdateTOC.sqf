@@ -24,6 +24,6 @@ A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_display);
 private _toc = _display getVariable QGVAR(toc);
 
 [] call FUNC(dialogUpdateResupplyGauges);
-[A3OVG_EVENT_UI_TOCUPDATE, [_toc]] call CBA_fnc_localEvent;
+[A3OVG_EVENT_UI_TOCUPDATE, [_toc]] call EFUNC(core,localEvent);
 
 nil;

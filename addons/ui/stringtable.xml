@@ -41,9 +41,17 @@
             <English>Customize</English>
             <German>Anpassen</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabDebugAction_Label">
+            <English>Debug</English>
+            <German>Debug</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabOverview_Label">
             <English>Overview</English>
             <German>Übersicht</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabPylons_Label">
+            <English>Pylons</English>
+            <German>Pylone</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnUnlock_Label">
             <English>Unlock Vehicle</English>
@@ -57,9 +65,13 @@
             <English>By:</English>
             <German>Von:</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Damage_Label">
-            <English>Damage</English>
-            <German>Schaden</German>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Ammo_Label">
+            <English>Ammunition</English>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Condition_Label">
+            <English>Condition</English>
+            <German>Zustand</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Fuel_Label">
             <English>Fuel</English>
@@ -161,6 +173,10 @@
             <English>\n\n\n\nPicture-in-picture is disabled in settings.\nYou won't see a preview, but you can still customize your vehicle.</English>
             <German>\n\n\n\nBild-in-Bild ist in den Einstellungen deaktiviert.\nDu wirst keine Vorschau sehen, kannst dein Fahrzeug aber trotzdem anpassen.</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_GarageDialog_TabPylons_Presets_Label">
+            <English>Use Preset</English>
+            <German>Vorgabe benutzen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TitleMain_Label">
             <English>Vehicle Garage</English>
             <German>Fahrzeuggarage</German>
@@ -229,7 +245,7 @@
             <English>The object is not a vehicle.</English>
             <German>Das Objekt ist kein Fahrzeug.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_VehicleGarageDeniedTooFarFromGarage">
+        <Key ID="STR_A3OVG_UI_VehicleGarageDeniedTooFarFromVehicle">
             <English>You are too far from the vehicle to garage it.</English>
             <German>Du bist zu weit vom Fahrzeug entfernt, um es abzustellen.</German>
         </Key>

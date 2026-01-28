@@ -28,37 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-private _weaponsPilot = getArray(configOf _vehicle >> "weapons");
-
-getAllPylonsInfo _vehicle apply {
-    _x params["_index", "_name", "_turret", "_magazine", "_count"];
-    _vehicle weaponsTurret _turret 
-        select { !(_x in _weaponsPilot) }
-        apply { _vehicle removeWeaponTurret[_x, _turret] };
-    _vehicle setPylonLoadout[_name, "", true, _turret];
-};
-
-private _turretsReset = [];
-_data get "magazines" apply {
-    _x params["_magazine", "_turret", "_count"];
-    TRACE_3(QFUNC(method_restoreWeaponry),_magazine,_count,_turret);
-
-    if !(_turret in _turretsReset) then {
-        _vehicle removeAllMagazinesTurret _turret;
-        _turretsReset pushBack _turret;
-    };
-
-    _vehicle addMagazineTurret[_magazine, _turret, _count];
-};
-
-_data get "pylons" apply {
-    _x params["_index", "_name", "_turret", "_magazine", "_count"];
-    TRACE_5(QFUNC(method_restoreWeaponry),_index,_name,_turret,_magazine,_count);
-
-    if (_count >= 0) then {
-        _vehicle setPylonLoadout[_index, _magazine, true, _turret];
-        _vehicle setAmmoOnPylon[_index, _count];
-    };
-};
+[_vehicle, _data] call FUNC(restoreWeaponry);
 
 nil;

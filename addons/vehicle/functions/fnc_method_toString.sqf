@@ -20,6 +20,6 @@ Author:
 ---------------------------------------------------------------------------- */
 if !assert(params[
     ["_self", nil, [createHashMap]]
-]) exitWith {};
+]) exitWith {""};
 
 format["%1(%2)", _self get "_className", _self get "_uuid"];

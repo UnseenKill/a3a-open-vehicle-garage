@@ -31,7 +31,7 @@ private _tabHostCtrl = _display displayCtrl _idcTabHostCtrl;
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
 private _canSwitch = try {
-    [A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, [_tabHostCtrl]] call CBA_fnc_localEvent;
+    [A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, [_tabHostCtrl]] call EFUNC(core,localEvent);
     true;
 } catch {
     INFO("Tab switch prevented by onActivateCallback.");
@@ -41,18 +41,29 @@ private _canSwitch = try {
 if !(_canSwitch) exitWith {};
 
 private _controls = _display getVariable QGVAR(controls);
+private _disable = [];
 
 allControls (_controls get "tabHost") 
     select {
         (ctrlType _x isEqualTo CT_CONTROLS_GROUP) &&
         { _x getVariable[QGVAR(isMainTabhost), false] }
     } apply {
-        _x setVariable[QGVAR(isActiveTab), (_x isEqualTo _tabHostCtrl)];
-        _x ctrlSetFade(parseNumber(_x isNotEqualTo _tabHostCtrl));
+        private _isActive = (_x isEqualTo _tabHostCtrl);
+        _x setVariable[QGVAR(isActiveTab), _isActive];
+        _x ctrlSetFade(parseNumber(!_isActive));
         _x ctrlCommit 0.25;
+
+        if !_isActive then {
+            _disable pushBack _x;
+        };
     };
 
 waitUntil { ctrlCommitted _tabHostCtrl };
-[A3OVG_EVENT_UI_DIALOG_TABCHANGED_AFTER, [_tabHostCtrl]] call CBA_fnc_localEvent;
+
+_disable apply { _x ctrlEnable false };
+_tabHostCtrl ctrlEnable true;
+
+[A3OVG_EVENT_UI_DIALOG_TABCHANGED_AFTER, [_tabHostCtrl]] call EFUNC(core,localEvent);
+ctrlSetFocus _tabHostCtrl;
 
 nil;

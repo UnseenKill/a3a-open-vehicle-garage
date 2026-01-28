@@ -9,6 +9,8 @@
 
 FORWARD(RscActiveText);
 FORWARD(RscButton);
+FORWARD(RscCheckBox);
+FORWARD(RscCombo);
 FORWARD(RscControlsGroup);
 FORWARD(RscLine);
 FORWARD(RscPicture);
@@ -18,6 +20,17 @@ FORWARD(RscStructuredText);
 FORWARD(RscText);
 FORWARD(RscTree);
 #undef FORWARD
+
+// Uncomment the define to suppress all onLoad and onUnload events; used for
+// testing layouting of the dialog, only.
+//#define __EVIL_BITCH_MONSTER_OF_DEATH__
+#ifndef __EVIL_BITCH_MONSTER_OF_DEATH__
+    #define ONLOAD(fnc) onLoad = fnc
+    #define ONUNLOAD(fnc) onUnload = fnc
+#else
+    #define ONLOAD(fnc) __empty0__ = fnc
+    #define ONUNLOAD(fnc) __empty1__ = fnc
+#endif // __EVIL_BITCH_MONSTER_OF_DEATH__
 
 class GVAR(RscButton): RscButton {
     sizeEx = QUOTE(safeZoneH * 0.025);
@@ -86,20 +99,23 @@ class GVAR(RscTitleBar) : RscText {
 
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
-    movingEnable = 0;
-    onLoad = QUOTE(call FUNC(dialogOnLoad));
-    onUnload = QUOTE(call FUNC(dialogOnUnload));
+    movingEnable = 1;
+
+    ONLOAD(QUOTE(call FUNC(dialogOnLoad)));
+    ONUNLOAD(QUOTE(call FUNC(dialogOnUnload)));
 
     class Controls {
         class Title: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitleMain_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.1);
+            moving = 1;
         };
 
         class Branding: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitlePoweredBy_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.5);
             style = QUOTE(ST_RIGHT);
+            moving = 1;
         };
 
         class Main: RscControlsGroup {
@@ -171,6 +187,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 172);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_AMMO;
+                                    };
                                 };
 
                                 class ButtonShortRepair: GVAR(RscMiniButton) {
@@ -181,6 +201,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 220);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED;
+                                    
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_REPAIR;
+                                    };
                                 };
 
                                 class ButtonShortRefuel: GVAR(RscMiniButton) {
@@ -191,6 +215,10 @@ class GVAR(Dialog) {
                                     x = QUOTE(safeZoneW * 0.2 - pixelW * 268);
 
                                     GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED;
+
+                                    class GVAR(controlVariables) {
+                                        GVAR(resupplyType) = A3OVG_RESUPPLY_FUEL;
+                                    };
                                 };
                             };
                         };
@@ -202,7 +230,7 @@ class GVAR(Dialog) {
                             w = QUOTE(safeZoneW * 0.2 - pixelW * 16);
                             h = QUOTE(safeZoneH * 0.75 - lineHeight * 2 - pixelH * 104);
                             colorBackground[] = {0,0,0,0.4};
-                            onLoad = QUOTE(call FUNC(dialogTreeOnLoad));
+                            ONLOAD(QUOTE(call FUNC(dialogTreeOnLoad)));
                         };
 
                         class Buttons: RscControlsGroup {
@@ -258,16 +286,32 @@ class GVAR(Dialog) {
                                 class ButtonOverview: GVAR(RscTabButton) {
                                     idc = IDC_RSCGARAGEDIALOG_BTN_TAB_OVERVIEW;
                                     text = CSTRING(GarageDialog_BtnTabOverview_Label);
-                                    onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_OVERVIEW)]);
+                                    ONLOAD(QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_OVERVIEW)]));
                                     x = 0;
                                 };
 
                                 class ButtonCustomize: GVAR(RscTabButton) {
                                     idc = IDC_RSCGARAGEDIALOG_BTN_TAB_CUSTOMIZE;
                                     text = CSTRING(GarageDialog_BtnTabCustomize_Label);
-                                    onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_CUSTOMIZE)]);
+                                    ONLOAD(QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_CUSTOMIZE)]));
                                     x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
                                 };
+
+                                class ButtonPylons: GVAR(RscTabButton) {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_PYLONS;
+                                    text = CSTRING(GarageDialog_BtnTabPylons_Label);
+                                    ONLOAD(QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_PYLONS)]));
+                                    x = QUOTE(safeZoneW * 0.2 + pixelW * 16);
+                                };
+#ifdef __A3OVG_UI_DEBUG_ACTION__
+                                class ButtonDebugAction: GVAR(RscTabButton) {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
+                                    text = CSTRING(GarageDialog_BtnTabDebugAction_Label);
+                                    x = QUOTE(safeZoneW * 0.5 - pixelW * 8);
+                                    // action function should be provided by script.sqf
+                                    action = QUOTE([] call compile preprocessFileLineNumbers QQUOTE(3den_ui_debug_action.sqf));
+                                };
+#endif // __A3OVG_UI_DEBUG_ACTION__
                             };
                         };
 
@@ -282,7 +326,7 @@ class GVAR(Dialog) {
                                 class Background: GVAR(RscTextBackground) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 8);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 32 - lineHeight * 2);
-                                    colorBackground[] = {0.482, 0.518, 0.506, 1};
+                                    colorBackground[] = {0.475, 0.522, 0.506, 1};
                                 };
 
                                 class TabWait: RscControlsGroup {
@@ -293,7 +337,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    onLoad = QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(isMainTabhost),true)]);
+                                    ONLOAD(QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(isMainTabhost),true)]));
 
                                     class Controls {
                                         class Hourglass: RscPictureKeepAspect {
@@ -314,7 +358,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    onLoad = QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabOverviewOnLoad)})] call FUNC(dialogRegisterTabHostCtrl));
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabOverviewOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
 
                                     class Controls {
                                         class VehiclePicture: RscPictureKeepAspect {
@@ -381,7 +425,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    onLoad = QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabCustomizeOnLoad)})] call FUNC(dialogRegisterTabHostCtrl));
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabCustomizeOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
 
                                     class Controls {
                                         class PipDisabledHint: RscText {
@@ -402,6 +446,74 @@ class GVAR(Dialog) {
                                             w = QUOTE(safeZoneW * 0.5 - pixelW * 24);
                                             h = QUOTE(safeZoneH * 0.75 - pixelH * 40 - 8 * lineHeight);
                                             text = "#(rgb,8,8,3)color(0,0,0,1)";
+                                        };
+                                    };
+                                };
+
+                                class TabPylons: RscControlsGroup {
+                                    idc = IDC_RSCGARAGEDIALOG_GROUP_TAB_PYLONS;
+                                    fade = 1;
+                                    x = QUOTE(pixelW * 8);
+                                    y = QUOTE(pixelH * 8);
+                                    w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
+                                    h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
+
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabPylonsOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
+
+                                    class Controls {
+                                        /*class BG: ctrlStaticBackground {
+                                            x = ((safeZoneW * 0.6 - pixelW * 24) - (125 * pixelW * pixelGrid * 0.75)) / 2;
+                                            y = ((safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2) - (90 * pixelW * pixelGrid * 0.75)) / 2;
+                                            w = 125 * pixelW * pixelGrid * 0.75;
+                                            h = 90 * pixelW * pixelGrid * 0.75;
+                                            colorBackground[] = {0,1,0,0.5};
+                                        };*/
+
+                                        class PresetsLabel: GVAR(RscText) {
+                                            text = CSTRING(GarageDialog_TabPylons_Presets_Label);
+                                            x = 0;
+                                            y = 0;
+                                            w = QUOTE(safeZoneW * 0.1);
+                                        };
+
+                                        class PresetsCombo: RscCombo {
+                                            idc = IDC_RSCGARAGEDIALOG_COMBO_TAB_PYLONS_PRESETS;
+                                            x = QUOTE(safeZoneW * 0.1 + pixelW * 8);
+                                            y = 0;
+                                            w = QUOTE(safeZoneW * 0.1);
+                                            h = QUOTE(lineHeight);
+                                        };
+
+                                        class MirrorLabel: GVAR(RscText) {
+                                            text = "$STR_3DEN_Object_Attribute_PylonsMirror_displayName";
+                                            tooltip = "$STR_3DEN_Object_Attribute_PylonsMirror_tooltip";
+                                            x = QUOTE(lineHeight * SCALE_FACTOR_X * 0.5 + pixelW * 8);
+                                            y = QUOTE(lineHeight + pixelH * 8);
+                                            w = QUOTE(safeZoneW * 0.1);
+                                        };
+
+                                        class MirrorCheckbox: RscCheckBox {
+                                            idc = IDC_RSCGARAGEDIALOG_CHECKBOX_TAB_PYLONS_MIRROR;
+                                            x = 0;
+                                            y = QUOTE(lineHeight + pixelH * 8);
+                                            w = QUOTE(lineHeight * SCALE_FACTOR_X * 0.5);
+                                            h = QUOTE(lineHeight * SCALE_FACTOR_Y * 0.5);
+                                        };
+
+                                        class Picture: RscPictureKeepAspect {
+                                            idc = IDC_RSCGARAGEDIALOG_PIC_TAB_PYLONS;
+                                            x = QUOTE(((safeZoneW * 0.6 - pixelW * 24) - (125 * pixelW * pixelGrid * 0.75)) / 2);
+                                            y = QUOTE(((safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2) - (90 * pixelW * pixelGrid * 0.75)) / 2);
+                                            w = QUOTE(125 * pixelW * pixelGrid * 0.75);
+                                            h = QUOTE(90 * pixelW * pixelGrid * 0.75);
+                                        };
+
+                                        class DynamicPylonsHostGroup: RscControlsGroup {
+                                            idc = IDC_RSCGARAGEDIALOG_GROUP_TAB_PYLONS_DYNAMICPYLONSHOST;
+                                            x = QUOTE(((safeZoneW * 0.6 - pixelW * 24) - (125 * pixelW * pixelGrid * 0.75)) / 2);
+                                            y = QUOTE(((safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2) - (90 * pixelW * pixelGrid * 0.75)) / 2);
+                                            w = QUOTE(125 * pixelW * pixelGrid * 0.75);
+                                            h = QUOTE(90 * pixelW * pixelGrid * 0.75);
                                         };
                                     };
                                 };

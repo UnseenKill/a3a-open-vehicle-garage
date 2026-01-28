@@ -8,25 +8,24 @@ class EditorData
 	toggles=545;
 	class ItemIDProvider
 	{
-		nextID=53;
+		nextID=57;
 	};
 	class LayerIndexProvider
 	{
-		nextID=6;
+		nextID=8;
 	};
 	class Camera
 	{
-		pos[]={1694.2378,75.416618,5146.1025};
-		dir[]={0.23172501,-0.69534826,0.68028986};
-		up[]={0.22420432,0.71867293,0.65821093};
-		aside[]={0.94659173,1.4901161e-08,-0.32243454};
+		pos[]={1707.6239,30.5,5170.4282};
+		dir[]={0.048664559,-0.68034887,0.73127091};
+		up[]={0.04517588,0.7328884,0.67884731};
+		aside[]={0.99779296,-3.7252903e-09,-0.066401049};
 	};
 };
 binarizationWanted=0;
 sourceName="a3ovg-stratis";
 addons[]=
 {
-	"A3_Characters_F",
 	"A3_Modules_F_Curator_Curator",
 	"A3_Air_F_EPC_Plane_CAS_01",
 	"A3_Air_F_Heli_Light_01",
@@ -41,9 +40,11 @@ addons[]=
 	"A3_Soft_F_Offroad_01",
 	"A3_Soft_F_Quadbike_01",
 	"A3_Armor_F_Tank_AFV_Wheeled_01",
+	"A3_Characters_F",
 	"A3_Characters_F_Exp_Civil",
 	"A3_Structures_F_Enoch_Industrial_Garages",
-	"A3_Structures_F_Ind_DieselPowerPlant"
+	"A3_Structures_F_Ind_DieselPowerPlant",
+	"A3_Soft_F_Gamma_Hatchback_01"
 };
 class AddonsMetaData
 {
@@ -52,92 +53,92 @@ class AddonsMetaData
 		items=16;
 		class Item0
 		{
-			className="A3_Characters_F";
-			name="Arma 3 Alpha - Characters and Clothing";
-			author="Bohemia Interactive";
-			url="https://www.arma3.com";
-		};
-		class Item1
-		{
 			className="A3_Modules_F_Curator";
 			name="Arma 3 Zeus Update - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item2
+		class Item1
 		{
 			className="A3_Air_F_EPC";
 			name="Arma 3 Win Episode - Aircraft";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item3
+		class Item2
 		{
 			className="A3_Air_F";
 			name="Arma 3 Alpha - Aircraft";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item4
+		class Item3
 		{
 			className="A3_Static_F_Sams";
 			name="Arma 3 Sams - Turrets";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item5
+		class Item4
 		{
 			className="A3_Armor_F_Beta";
 			name="Arma 3 Beta - Armored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item6
+		class Item5
 		{
 			className="A3_Air_F_Jets";
 			name="Arma 3 Jets - Aircraft";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item7
+		class Item6
 		{
 			className="A3_Soft_F_Enoch";
 			name="Arma 3 Contact Platform - Unarmored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item8
+		class Item7
 		{
 			className="A3_Soft_F_Gamma";
 			name="Arma 3 - Unarmored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item9
+		class Item8
 		{
 			className="A3_Soft_F";
 			name="Arma 3 Alpha - Unarmored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item10
+		class Item9
 		{
 			className="A3_Armor_F_EPC";
 			name="Arma 3 Win Episode - Armored Land Vehicles";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item11
+		class Item10
 		{
 			className="A3_Static_F";
 			name="Arma 3 Alpha - Turrets";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item12
+		class Item11
 		{
 			className="A3_Armor_F_Tank";
 			name="Arma 3 Tank - Armored Land Vehicles";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item12
+		{
+			className="A3_Characters_F";
+			name="Arma 3 Alpha - Characters and Clothing";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
@@ -196,38 +197,8 @@ class Mission
 	};
 	class Entities
 	{
-		items=12;
+		items=13;
 		class Item0
-		{
-			dataType="Group";
-			side="West";
-			class Entities
-			{
-				items=1;
-				class Item0
-				{
-					dataType="Object";
-					class PositionInfo
-					{
-						position[]={1706.6989,5.5014391,5200.9385};
-						angles[]={0,4.9741888,0};
-					};
-					side="West";
-					flags=7;
-					class Attributes
-					{
-						isPlayer=1;
-					};
-					id=1;
-					type="B_officer_F";
-				};
-			};
-			class Attributes
-			{
-			};
-			id=0;
-		};
-		class Item1
 		{
 			dataType="Logic";
 			class PositionInfo
@@ -294,7 +265,7 @@ class Mission
 				nAttributes=4;
 			};
 		};
-		class Item2
+		class Item1
 		{
 			dataType="Layer";
 			name="Objects";
@@ -347,8 +318,8 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={1684.6652,8.4289188,5204.1836};
-								angles[]={0,1.6474901,0};
+								position[]={1724.3174,8.4289188,5265.562};
+								angles[]={-0,3.2182868,0};
 							};
 							side="Empty";
 							flags=4;
@@ -1527,7 +1498,7 @@ class Mission
 						};
 					};
 					id=38;
-					atlOffset=31.722691;
+					atlOffset=31.723524;
 				};
 				class Item1
 				{
@@ -1548,9 +1519,9 @@ class Mission
 				};
 			};
 			id=39;
-			atlOffset=10.173172;
+			atlOffset=10.172768;
 		};
-		class Item3
+		class Item2
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1565,7 +1536,7 @@ class Mission
 			id=43;
 			type="Land_dp_smallFactory_F";
 		};
-		class Item4
+		class Item3
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1581,7 +1552,7 @@ class Mission
 			id=44;
 			type="Land_dp_smallFactory_F";
 		};
-		class Item5
+		class Item4
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1597,7 +1568,7 @@ class Mission
 			id=45;
 			type="Land_dp_smallFactory_F";
 		};
-		class Item6
+		class Item5
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1613,7 +1584,7 @@ class Mission
 			id=46;
 			type="Land_dp_smallFactory_F";
 		};
-		class Item7
+		class Item6
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1629,7 +1600,7 @@ class Mission
 			id=47;
 			type="Land_dp_smallFactory_F";
 		};
-		class Item8
+		class Item7
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1644,7 +1615,7 @@ class Mission
 			id=49;
 			type="B_Heli_Light_01_dynamicLoadout_F";
 		};
-		class Item9
+		class Item8
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1660,7 +1631,7 @@ class Mission
 			id=50;
 			type="B_Heli_Light_01_dynamicLoadout_F";
 		};
-		class Item10
+		class Item9
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1676,7 +1647,7 @@ class Mission
 			id=51;
 			type="B_Heli_Light_01_dynamicLoadout_F";
 		};
-		class Item11
+		class Item10
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1691,6 +1662,52 @@ class Mission
 			};
 			id=52;
 			type="B_Heli_Light_01_dynamicLoadout_F";
+		};
+		class Item11
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1707.3627,6.9501238,5151.6572};
+				angles[]={-0,1.5707963,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=54;
+			type="C_Hatchback_01_sport_F";
+		};
+		class Item12
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={1717.5553,5.5014391,5198.4087};
+						angles[]={0,4.712389,-0};
+					};
+					side="West";
+					flags=7;
+					class Attributes
+					{
+						isPlayer=1;
+					};
+					id=56;
+					type="B_Soldier_GL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=55;
 		};
 	};
 };

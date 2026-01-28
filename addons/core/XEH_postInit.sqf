@@ -7,4 +7,18 @@ if !([] call FUNC(verifyConfig)) then {
 } else {
     INFO("Configuration verified successfully.");
     GVAR(callbacks) = compileFinal([] call FUNC(compileCallbacks));
+
+    // Variable is initialize in preInit, but we publish in postInit
+    publicVariable QGVAR(garageObjects);
 };
+
+#ifndef __A3OVG_PRODUCTION__
+[A3OVG_EVENT_VEHICLE_PLACED_AFTER, {
+    params["_object", "_player"];
+    INFO_2("Vehicle placed event triggered; vehicle=%1, player=%2",typeOf _object,name _player);
+
+    allCurators apply {
+        _x addCuratorEditableObjects[[_object], false];
+    };
+}] call CBA_fnc_addEventHandler;
+#endif // __A3OVG_PRODUCTION__

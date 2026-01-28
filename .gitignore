@@ -1,6 +1,6 @@
 *.pbo
 .hemtt/missions/~*
-.hemtt/missions/*/script.sqf
+.hemtt/missions/*/3den_*.sqf
 .hemttout
 .hemttprivatekey
 .local

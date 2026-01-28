@@ -50,7 +50,10 @@ private _vehicleClass = _self get "_vehicle" get "_className";
         params["","_position","_vectorDirAndUp","_params"];
         _params params["_self","_callback"];
 
-        [_callback, [_self, _self get "_vehicle", _position, _vectorDirAndUp]] call CBA_fnc_execNextFrame;
+        _self set["_position", _position];
+        _self set["_vdup", _vectorDirAndUp];
+
+        [_callback, [_self]] call CBA_fnc_execNextFrame;
     }, [_self, _callback]]]
 ]] call FUNC(playerPlaceVehicle);
 

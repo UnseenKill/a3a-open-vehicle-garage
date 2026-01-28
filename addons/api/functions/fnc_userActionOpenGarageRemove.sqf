@@ -9,6 +9,9 @@ Parameters:
     0: _object - Object from which the user action will be removed <OBJECT>
 
 Optional:
+    1: _notifyServer - Whether to notify the server of the removal <BOOL>
+        Set to `false` if userActionOpenGarageAdd would follow this function
+        immediately for any garage object (default: true)
 
 Example:
     (begin example)
@@ -31,7 +34,11 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _object) exitWith {};
 
-EGVAR(core,garageObjects) = EGVAR(core,garageObjects) - [_object];
+private _notifyServer = param[1, true, [true]];
+
+if (_notifyServer && { _object in EGVAR(core,garageObjects) }) then {
+    [_object] remoteExecCall[QEFUNC(core,garageUnregisterObject), 2];
+};
 
 private _actionId = _object getVariable QGVAR(userActionOpenGarageId);
 
