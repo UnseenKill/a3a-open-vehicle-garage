@@ -4,6 +4,7 @@
 #include "script_component.hpp"
 #include "dialog.hpp"
 
+enableDebugConsole = 1;
 missionGroup = "A3OVG_MISSION_GROUP";
 
 import A3OVG_CONFIG_CLASS_BASE;

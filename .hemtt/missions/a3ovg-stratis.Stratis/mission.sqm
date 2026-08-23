@@ -12,14 +12,14 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=8;
+		nextID=12;
 	};
 	class Camera
 	{
-		pos[]={1707.6239,30.5,5170.4282};
-		dir[]={0.048664559,-0.68034887,0.73127091};
-		up[]={0.04517588,0.7328884,0.67884731};
-		aside[]={0.99779296,-3.7252903e-09,-0.066401049};
+		pos[]={1706.075,30.5,5155.0347};
+		dir[]={0.35262871,-0.497255,0.7927146};
+		up[]={0.20210402,0.86760348,0.45433247};
+		aside[]={0.91368091,2.9667717e-08,-0.40643898};
 	};
 };
 binarizationWanted=0;
@@ -203,8 +203,8 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={1722.8922,5.5,5180.6997};
-				angles[]={0,5.6022096,0};
+				position[]={1714.944,5.5,5185.7622};
+				angles[]={0,5.60221,0};
 			};
 			id=23;
 			type="ModuleCurator_F";
@@ -219,7 +219,7 @@ class Mission
 						class data
 						{
 							singleType="STRING";
-							value="";
+							value="#adminLogged";
 						};
 					};
 				};
@@ -319,7 +319,7 @@ class Mission
 							class PositionInfo
 							{
 								position[]={1724.3174,8.4289188,5265.562};
-								angles[]={-0,3.2182868,0};
+								angles[]={0,3.2182868,0};
 							};
 							side="Empty";
 							flags=4;
@@ -1669,7 +1669,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={1707.3627,6.9501238,5151.6572};
-				angles[]={-0,1.5707963,0};
+				angles[]={0,1.5707963,0};
 			};
 			side="Empty";
 			flags=4;
@@ -1692,7 +1692,7 @@ class Mission
 					class PositionInfo
 					{
 						position[]={1717.5553,5.5014391,5198.4087};
-						angles[]={0,4.712389,-0};
+						angles[]={0,4.712389,0};
 					};
 					side="West";
 					flags=7;
@@ -1708,6 +1708,27 @@ class Mission
 			{
 			};
 			id=55;
+		};
+	};
+	class Connections
+	{
+		class LinkIDProvider
+		{
+			nextID=1;
+		};
+		class Links
+		{
+			items=1;
+			class Item0
+			{
+				linkID=0;
+				item0=23;
+				item1=56;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
 		};
 	};
 };
