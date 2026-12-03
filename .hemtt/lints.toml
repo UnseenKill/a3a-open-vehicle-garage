@@ -1,2 +1,5 @@
+[sqf]
+direct_private = false
+
 [sqf.var_all_caps]
 options.ignore = ["OO_INIDBI"]
