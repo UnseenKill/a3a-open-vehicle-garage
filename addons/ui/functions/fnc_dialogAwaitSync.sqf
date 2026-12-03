@@ -50,7 +50,7 @@ while { !(_loadSuccess) } do {
     uiSleep 0.5;
 
     if (isNil { uiNamespace getVariable QGVAR(dialog) }) then {
-        INFO("Garage Dialog closed before sync await.");
+        LOG("Garage Dialog closed before sync await.");
         break;
     };
 

@@ -33,7 +33,7 @@ if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {}
 if !assert(!isNull _player) exitWith {};
 if !assert(!isNull _vehicleObject) exitWith {};
 
-INFO_3("Vehicle %1 garaged by player %2 (object %3)",_vehicle,_player,_vehicleObject);
+LOG_3("Vehicle %1 garaged by player %2 (object %3)",_vehicle,_player,_vehicleObject);
 
 _self call["load", []];
 _self call["syncAndNotify", []];

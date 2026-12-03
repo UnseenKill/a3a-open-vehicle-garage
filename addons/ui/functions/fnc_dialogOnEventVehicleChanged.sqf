@@ -31,7 +31,7 @@ private _vehicles = _display getVariable QGVAR(vehicles);
 private _uuid = _vehicle call["getUUID", []];
 
 if !(_uuid in _vehicles) then {
-    INFO_2("change event for previously unknown vehicle %1 (%2); adding to vehicles hashmap",_vehicle get "_displayName",_uuid);
+    LOG_2("change event for previously unknown vehicle %1 (%2); adding to vehicles hashmap",_vehicle get "_displayName",_uuid);
 };
 
 _vehicles set[_uuid, _vehicle];

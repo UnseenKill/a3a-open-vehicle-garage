@@ -36,7 +36,7 @@ private _position = _pp call["getPosition", []];
 private _request = _pp call["getRequest", []];
 private _vectorDirAndUp = _pp call["getVectorDirAndUp", []];
 
-INFO_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
+LOG_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
 
 private _object = (_vehicle get "_className") createVehicle[0,0,1000];
 private _pylonMagazines = _request getOrDefault["_pylons", []];

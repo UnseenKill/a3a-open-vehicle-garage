@@ -6,4 +6,4 @@ ADDON = true;
 
 GVAR(classRegistry) = createHashMap;
 
-INFO("class registry is open");
+LOG("class registry is open");

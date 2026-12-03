@@ -63,7 +63,7 @@ TRACE_2(QFUNC(dialogTreeUpdateVehicleEntry),_uuid,_nodePath);
 
 // Create category if not existing
 if (_nodePath isEqualTo []) then {
-    INFO_1("creating new category node for %1",_category get "name");
+    LOG_1("creating new category node for %1",_category get "name");
 
     private _index = _treeView tvAdd[[], _category get "displayName"];
     _treeView tvSetPicture[[_index], _category get "icon"];
@@ -74,7 +74,7 @@ if (_nodePath isEqualTo []) then {
 
 // Create vehicle node if not existing
 if (count _nodePath isEqualTo 1) then {
-    INFO_2("creating new vehicle node for %1 (%2)",_uuid,_vehicle get "_displayName");
+    LOG_2("creating new vehicle node for %1 (%2)",_uuid,_vehicle get "_displayName");
 
     private _index = _treeView tvAdd[[_nodePath], _vehicle get "_displayName"];
     _nodePath pushBack _index;

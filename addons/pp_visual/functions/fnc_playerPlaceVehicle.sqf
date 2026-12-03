@@ -225,7 +225,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
             } == -1;
 
             if (!GVAR(validPlacement) && { !(_collider in GVAR(collisions)) }) then {
-                INFO_1("Collision with %1",_collider);
+                LOG_1("Collision with %1",_collider);
 
                 _collider setVariable[QGVAR(bbRelative), 0 boundingBoxReal _collider];
 
@@ -313,9 +313,9 @@ GVAR(marker) = createMarkerLocal[hashValue _vehicle, [0,0,0]];
 GVAR(marker) setMarkerAlphaLocal 0;
 #endif
 
-INFO_1("%1: placement loop starting",QFUNC(playerPlaceVehicle));
+LOG_1("%1: placement loop starting",QFUNC(playerPlaceVehicle));
 waitUntil { (isNil QGVAR(placeVehicle)) || { isNull GVAR(placeVehicle) } };
-INFO_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
+LOG_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
 
 deleteMarker GVAR(marker);
 
@@ -333,13 +333,13 @@ if (_canDelete || { !GVAR(validPlacement) }) then {
 };
 
 if !GVAR(validPlacement) then {
-    INFO_1("%1: placement aborted",QFUNC(playerPlaceVehicle));
+    LOG_1("%1: placement aborted",QFUNC(playerPlaceVehicle));
 
     if assert(_parameters get "callbackAbort" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
         [_vehicleClass, _callbackParams] call _callbackCode;
     };
 } else {
-    INFO_1("%1: placement confirmed",QFUNC(playerPlaceVehicle));
+    LOG_1("%1: placement confirmed",QFUNC(playerPlaceVehicle));
 
     if assert(_parameters get "callbackPlaced" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
         [_vehicle, GVAR(position), _vectorDirAndUp, _callbackParams] call _callbackCode;

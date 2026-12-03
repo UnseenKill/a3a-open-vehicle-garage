@@ -34,7 +34,7 @@ private _vehicleClass = _self get "_vehicle" get "_className";
         params["_vehicleClass","_params"];
         _params params["_uuid"];
 
-        INFO_2("Placement of vehicle class %1 aborted; resetting mutex for UUID %2.",_vehicleClass,_uuid);
+        LOG_2("Placement of vehicle class %1 aborted; resetting mutex for UUID %2.",_vehicleClass,_uuid);
         [_uuid, objNull] remoteExec[QEFUNC(core,setMutex), 2];
     }, [_self get "_vehicle" call["getUUID", []]]]],
     ["callbackStart", [{

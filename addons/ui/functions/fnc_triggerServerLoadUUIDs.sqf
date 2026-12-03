@@ -37,7 +37,7 @@ if !assert(params[
 private _waitUUID = [] call CBA_fnc_createUUID;
 [_waitUUID, owner player, _vehicleUUIDs] remoteExecCall[QEFUNC(core,loadVehicleUUIDs), 2];
 
-INFO_1("Sent vehicle UUIDs request to server as request %1",_waitUUID);
+LOG_1("Sent vehicle UUIDs request to server as request %1",_waitUUID);
 
 private _stamp = diag_tickTime;
 
@@ -48,7 +48,7 @@ waitUntil {
 };
 
 if (isNil { uiNamespace getVariable QGVAR(dialog) }) exitWith {
-    INFO_1("Garage Dialog closed before vehicle UUIDs received from server (%1).",_waitUUID);
+    LOG_1("Garage Dialog closed before vehicle UUIDs received from server (%1).",_waitUUID);
 };
 
 // Request timed out; clean up tree branch, show error
@@ -66,7 +66,7 @@ if (missionNamespace getVariable[_waitUUID, false] isEqualType false) exitWith {
 };
 
 // Extract, store, signal completion
-INFO_2("response to request %1 received from server after %2 seconds.",_waitUUID,diag_tickTime - _stamp);
+LOG_2("response to request %1 received from server after %2 seconds.",_waitUUID,diag_tickTime - _stamp);
 
 private _data = missionNamespace getVariable _waitUUID;
 private _vehicles = _display getVariable QGVAR(vehicles);

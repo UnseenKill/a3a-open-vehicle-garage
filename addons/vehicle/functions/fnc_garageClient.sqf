@@ -44,7 +44,7 @@ private _index = _attached findIf {
 };
 
 if (_index != -1) exitWith {
-    INFO_3("vehicle garaging of %1 denied by attached object %2 for %3",_vehicle,_attached select _index,player);
+    LOG_3("vehicle garaging of %1 denied by attached object %2 for %3",_vehicle,_attached select _index,player);
     [format[LELSTRING(UI,VehicleGarageDeniedAttached), A3OVG_VEH_NAME(_attached select _index)]] call EFUNC(ui,showHint);
 };
 
