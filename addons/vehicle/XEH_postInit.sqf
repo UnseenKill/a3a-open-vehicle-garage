@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-INFO("Comiling vehicle categories filters...");
+INFO("Compiling vehicle categories filters...");
 
 private _compiledFilters = [] call FUNC(compileCategoryFilters);
 
