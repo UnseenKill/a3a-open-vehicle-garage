@@ -13,6 +13,7 @@ PREP(method_load);
 PREP(method_onVehicleDelete);
 PREP(method_onVehicleGaraged);
 PREP(method_resupplyVehicles);
+PREP(method_save);
 PREP(method_sync);
 PREP(method_syncAndNotify);
 PREP(method_toString);

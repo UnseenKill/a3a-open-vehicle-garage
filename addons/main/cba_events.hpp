@@ -2,6 +2,8 @@
 
 // All clients event; when something was added/removed/changed in the garage; params: None
 #define A3OVG_EVENT_GARAGE_CHANGED_AFTER QUOTE(TRIPLES(PREFIX,event,garageChangedAfter))
+// Client-to-server event; when client wants to commit changes to the garage; params: None
+#define A3OVG_EVENT_GARAGE_COMMIT_CHANGES QUOTE(TRIPLES(PREFIX,event,garageCommitChanges))
 // Client event; triggered on client machine after garage UI is opened; params: None
 #define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX,event,garageOpenAfter))
 // Client event; triggered on client machine before garage UI is opened; params: None

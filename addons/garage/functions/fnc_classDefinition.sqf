@@ -152,6 +152,13 @@ createHashMapFromArray[
     METHOD_DEFINE(resupplyVehicles),
 
     /**
+     * save() -> Nothing
+     *
+     * Save garage data to storage.
+     */
+    METHOD_DEFINE(save),
+
+    /**
      * sync() -> Nothing
      *
      * Sync garage singleton object with clients.
