@@ -13,10 +13,10 @@
 #define REQUIRED_VERSION 2.20
 
 // Define DEBUG_MODE_FULL for full debug mode when not in production
-#ifndef __A3OVG_PRODUCTION__
-    #define DEBUG_MODE_FULL
+//#ifndef __A3OVG_PRODUCTION__
+    //#define DEBUG_MODE_FULL
     //#define DEBUG_WITH_TRACE
-#endif
+//#endif
 
 /*
 // Defined DEBUG_MODE_NORMAL in a few CBA_fncs to prevent looped logging :)
