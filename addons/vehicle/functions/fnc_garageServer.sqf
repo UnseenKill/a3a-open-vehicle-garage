@@ -43,7 +43,7 @@ _vehicles apply {
         detach _vehicleObject;
     };
 
-    INFO_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
+    LOG_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
     [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,localEvent);
 
     private _vehicle = [_vehicleObject] call FUNC(new);

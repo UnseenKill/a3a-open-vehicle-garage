@@ -34,7 +34,7 @@ private _canSwitch = try {
     [A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, [_tabHostCtrl]] call EFUNC(core,localEvent);
     true;
 } catch {
-    INFO("Tab switch prevented by onActivateCallback.");
+    LOG("Tab switch prevented by onActivateCallback.");
     false;
 };
 

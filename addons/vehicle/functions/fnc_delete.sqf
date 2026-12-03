@@ -27,7 +27,7 @@ if !assert(params[
     ["_uuid", "", [""]]
 ]) exitWith {};
 
-INFO_1("Deleting vehicle with UUID %1",_uuid);
+LOG_1("Deleting vehicle with UUID %1",_uuid);
 
 private _storage = [] call EFUNC(core,getStorage);
 

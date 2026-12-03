@@ -53,7 +53,7 @@ if (getNumber(_defaultAdapter >> "scope") == 0) then {
     throw format["Storage adapter class %1 is not public (scope == 0).", str configName _defaultAdapter];
 };
 
-INFO_1("using storage adapter: %1",str configName _defaultAdapter);
+LOG_1("using storage adapter: %1",str configName _defaultAdapter);
 localNamespace setVariable[QGVAR(configVerifiedStorage), _defaultAdapter];
 
 nil;

@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-INFO("Garage singleton init");
+LOG("Garage singleton init");
 A3OVG_GET_CONFIG(_config);
 
 private _garageClassName = getText(_config >> "Garage" >> "className");

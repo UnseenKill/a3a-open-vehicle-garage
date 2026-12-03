@@ -44,7 +44,7 @@ if !(_resupplyType in A3OVG_RESUPPLY_TYPES) exitWith {
 private _resupply = _self get "_resupply" get _resupplyType;
 
 if (_resupply get "vehicles" isEqualTo []) exitWith {
-    INFO_1("Resupply type %1 is not available in the garage.",_resupplyType);
+    LOG_1("Resupply type %1 is not available in the garage.",_resupplyType);
     false
 };
 

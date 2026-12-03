@@ -33,7 +33,7 @@ if (!(isNil "_storage") && { !(_storage isEqualType createHashMap) }) then {
 };
 
 if (isNil "_storage") then {
-    INFO_1("profile namespace is uninitialized for storage_ns, creating new hashmap at %1",str _nsKey);
+    LOG_1("profile namespace is uninitialized for storage_ns, creating new hashmap at %1",str _nsKey);
     _storage = createHashMap;
     profileNamespace setVariable[_nsKey, _storage];
 };

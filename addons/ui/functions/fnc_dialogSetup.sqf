@@ -26,7 +26,7 @@ if !assert(params[
     ["_display", nil, [displayNull]]
 ]) exitWith {};
 
-INFO("Garage Dialog setting up...");
+LOG("Garage Dialog setting up...");
 
 private["_configs"];
 private _dialogControls = createHashMapFromArray[

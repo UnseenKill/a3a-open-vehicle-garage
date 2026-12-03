@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-INFO("sealing class registry");
+LOG("sealing class registry");
 
 GVAR(classRegistry) = compileFinal GVAR(classRegistry);
 
