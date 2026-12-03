@@ -14,6 +14,26 @@
 
 #define A3OVG_CONFIG_CLASS_BASE TRIPLES(PREFIX,Config,Base)
 #define A3OVG_CONFIG_CLASS DOUBLES(PREFIX,Config)
+
+#define A3OVG_DUMP_TRACE() (if true then { \
+    private _xnn = 0; \
+    private _xst = diag_stacktrace; \
+    diag_log text "--------------------------------------------------------"; \
+    diag_log text format["Stack trace (called @%1:%2):", __FILE__, __LINE__]; \
+    reverse _xst; \
+    _xst apply { \
+        _x params["_xfn", "_xln", "_xsn"]; \
+        private _xln = if (_xfn isEqualTo "") then { \
+            format["<anonymous>:%1 %2", _xln, _xsn]; \
+        } else { \
+            format["%1:%2 %3", _xfn, _xln, _xsn]; \
+        }; \
+        diag_log text format["[%1] %2", [_xnn, 3] call CBA_fnc_formatNumber, _xln]; \
+        INC(_xnn); \
+    }; \
+    diag_log text "--------------------------------------------------------"; \
+})
+
 #define A3OVG_FEATURE_ENABLED(config,feature) (getNumber(config >> "Features" >> QUOTE(feature)) != 0)
 #define A3OVG_FUNCTION_PREAMBLE(function) \
     TRACE_1(function,_this); \
