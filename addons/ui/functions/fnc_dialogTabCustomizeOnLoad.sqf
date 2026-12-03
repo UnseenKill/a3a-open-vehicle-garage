@@ -27,8 +27,8 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
-[A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, { call FUNC(dialogTabCustomizeOnActivate) }] call FUNC(subscribeToEvent);
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, { [] call FUNC(dialogTabCustomizeUpdatePreview) }] call FUNC(subscribeToEvent);
+[A3OVG_EVENT_UI_DIALOG_TABCHANGED_BEFORE, LINKFUNC(dialogTabCustomizeOnActivate)] call FUNC(subscribeToEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(dialogTabCustomizeUpdatePreview)] call FUNC(subscribeToEvent);
 
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TEXT_TAB_PREVIEW_PIPDISABLED ctrlShow !isPiPEnabled;
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP ctrlShow isPiPEnabled;

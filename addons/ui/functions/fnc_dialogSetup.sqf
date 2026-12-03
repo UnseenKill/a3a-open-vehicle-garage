@@ -49,17 +49,17 @@ private _dialogControls = createHashMapFromArray[
 
 private _eventMap = [
     // A3OVG_EVENT_GARAGE_CHANGED_AFTER()
-    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, { call FUNC(dialogOnEventGarageChanged) }],
+    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, LINKFUNC(dialogOnEventGarageChanged)],
     // Buttons event handlers
-    [A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED, { call FUNC(dialogButtonLockOnClicked) }],
-    [A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
-    [A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
-    [A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED, { call FUNC(dialogButtonResupplyOnClicked) }],
-    [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, { call FUNC(dialogButtonSelectOnClicked) }],
+    [A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED, LINKFUNC(dialogButtonLockOnClicked)],
+    [A3OVG_EVENT_UI_BUTTON_MINIREARM_CLICKED, LINKFUNC(dialogButtonResupplyOnClicked)],
+    [A3OVG_EVENT_UI_BUTTON_MINIREFUEL_CLICKED, LINKFUNC(dialogButtonResupplyOnClicked)],
+    [A3OVG_EVENT_UI_BUTTON_MINIREPAIR_CLICKED, LINKFUNC(dialogButtonResupplyOnClicked)],
+    [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, LINKFUNC(dialogButtonSelectOnClicked)],
     // Status bar messages
-    [A3OVG_EVENT_UI_PUSHSTATUS, { call FUNC(dialogPushStatus) }],
+    [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],
     // A3OVG_EVENT_UI_VEHICLE_DATACHANGED(Vehicle _vehicle)
-    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, { call FUNC(dialogOnEventVehicleChanged) }]
+    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleChanged)]
 ];
 
 private _garage = EGVAR(garage,garage);
@@ -91,7 +91,7 @@ allControls (_dialogControls get "tabHost")
 // Set tab switcher buttons events handlers
 allControls (_dialogControls get "hostGrpTabButtons") 
     select { ctrlType _x isEqualTo CT_BUTTON && { ctrlIDC _x isNotEqualTo IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION } }
-    apply { _x ctrlAddEventHandler["ButtonClick", { call FUNC(dialogOnTabButtonClick) }] };
+    apply { _x ctrlAddEventHandler["ButtonClick", LINKFUNC(dialogOnTabButtonClick)] };
 
 // Lock button behavior
 [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {

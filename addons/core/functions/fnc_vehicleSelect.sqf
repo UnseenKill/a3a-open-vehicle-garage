@@ -49,7 +49,7 @@ private _provider = [_pp, [_request, _vehicle]] call EFUNC(util,new);
 if !assert(VALIDATE_OBJECT(_provider,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
 
 try {
-    _provider call["getPositionAsync", [{ call FUNC(vehiclePositionClient) }]];
+    _provider call["getPositionAsync", [LINKFUNC(vehiclePositionClient)]];
 } catch {
     ERROR_1("Error trying to get vehicle position from provider: %1",_exception);
     [_uuid, objNull] remoteExecCall[QFUNC(setMutex), 2];

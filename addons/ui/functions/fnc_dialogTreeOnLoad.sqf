@@ -32,9 +32,9 @@ _treeView setVariable[QGVAR(loading), createHashMap];
 // Keeps track of categories already loaded
 _treeView setVariable[QGVAR(loaded), createHashMap];
 
-_treeView ctrlAddEventHandler["TreeExpanded", { call FUNC(dialogTreeOnExpanded) }];
-_treeView ctrlAddEventHandler["TreeSelChanged", { call FUNC(dialogTreeOnSelChanged) }];
+_treeView ctrlAddEventHandler["TreeExpanded", LINKFUNC(dialogTreeOnExpanded)];
+_treeView ctrlAddEventHandler["TreeSelChanged", LINKFUNC(dialogTreeOnSelChanged)];
 
-[A3OVG_EVENT_UI_TOCUPDATE, { call FUNC(dialogTreeOnUpdateTOC) }, [_treeView]] call FUNC(subscribeToEvent);
+[A3OVG_EVENT_UI_TOCUPDATE, LINKFUNC(dialogTreeOnUpdateTOC), [_treeView]] call FUNC(subscribeToEvent);
 
 nil;
