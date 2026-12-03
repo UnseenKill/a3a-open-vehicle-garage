@@ -1,5 +1,5 @@
 // COMPONENT should be defined in the script_component.hpp and included BEFORE this hpp
-#define PREFIX A3OVG
+#define PREFIX a3ovg
 
 #include "script_production.hpp"
 #include "script_version.hpp"
