@@ -1,2 +1,12 @@
+[sqf]
+# Too generic; does not take into account `isNil` checks, for example
+direct_private = false
+# Too generic; `(isNil "_x") && { _x > 0 }` is considered inefficient...
+short_circuit_bool_var = false
+
+[sqf.unused]
+enabled = true
+#options.check_params = true
+
 [sqf.var_all_caps]
 options.ignore = ["OO_INIDBI"]

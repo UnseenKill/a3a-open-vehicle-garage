@@ -69,7 +69,6 @@ if (missionNamespace getVariable[_waitUUID, false] isEqualType false) exitWith {
 INFO_2("response to request %1 received from server after %2 seconds.",_waitUUID,diag_tickTime - _stamp);
 
 private _data = missionNamespace getVariable _waitUUID;
-private _display = uiNamespace getVariable QGVAR(dialog);
 private _vehicles = _display getVariable QGVAR(vehicles);
 
 _data apply {

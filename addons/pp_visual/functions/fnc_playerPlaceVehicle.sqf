@@ -24,12 +24,12 @@ A3OVG_FUNCTION_PREAMBLE(QFUNC(playerPlaceVehicle));
 A3OVG_MAKE_SCHEDULED(FUNC(playerPlaceVehicle));
 
 if !assert(params[
-    ["_vehicleClass", nil, ["", objNull]],
+    ["_vehicleClassOrObj", nil, ["", objNull]],
     ["_parameters", nil, [createHashMap]]
 ]) exitWith {};
 
-if !assert(!(_vehicleClass isEqualType objNull) || { !isNull _vehicleClass }) exitWith {};
-if !assert(!(_vehicleClass isEqualType "") || { _vehicleClass isNotEqualTo "" }) exitWith {};
+if !assert(!(_vehicleClassOrObj isEqualType objNull) || { !isNull _vehicleClassOrObj }) exitWith {};
+if !assert(!(_vehicleClassOrObj isEqualType "") || { _vehicleClassOrObj isNotEqualTo "" }) exitWith {};
 if !assert([_parameters, [
     ["callbackAbort", {}, [{}, []]],
     ["callbackStart", {}, [{}, []]],
@@ -45,11 +45,11 @@ _parameters apply {
     };
 };
 
-private _canDelete = (_vehicleClass isEqualType "");
-private _extract = if (_vehicleClass isEqualType objNull) then {
-    [_vehicleClass, typeOf _vehicleClass];
+private _canDelete = (_vehicleClassOrObj isEqualType "");
+private _extract = if (_vehicleClassOrObj isEqualType objNull) then {
+    [_vehicleClassOrObj, typeOf _vehicleClassOrObj];
 } else {
-    [_vehicleClass createVehicleLocal[0,0,1000], _vehicleClass];
+    [_vehicleClassOrObj createVehicleLocal[0,0,1000], _vehicleClassOrObj];
 };
 
 if !assert(_extract params[
@@ -267,7 +267,6 @@ GVAR(eachFrameEH_Debug) = addMissionEventHandler["EachFrame", {
         //       0(0,0;0,1;0,2)  A                  B        1(1,0;0,1;0,2)
 
         private _vehicle = _x;
-        private _direction = getDir _vehicle;
         private _bb = _vehicle getVariable QGVAR(bbRelative);
         private _lines = [];
         private _bounds = [];

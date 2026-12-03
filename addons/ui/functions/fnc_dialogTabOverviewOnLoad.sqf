@@ -57,8 +57,8 @@ if !assert(!isNull _tabHostCtrl) exitWith {};
     // Vehicle attribution
     private _info = [_config] call EFUNC(util,getClassModInfo);
     private _credit = [];
-
-    _credit = [parseText format["<t size='1.33'>%1&#160;</t>", LLSTRING(GarageDialog_PreviewCredit_Label)]];
+    
+    _credit pushBack parseText format["<t size='1.33'>%1&#160;</t>", LLSTRING(GarageDialog_PreviewCredit_Label)];
 
     if (isNil { _info get "logo" }) then {
         _controls get "previewVehiclePicture" ctrlShow false;

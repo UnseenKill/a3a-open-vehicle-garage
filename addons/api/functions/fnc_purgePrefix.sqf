@@ -36,6 +36,6 @@ private _prefix = param[0, nil, [""]];
 LOG_1("Purging garage data with prefix: %1.",RETDEF(_prefix,"N/A"));
 
 private _storage = [] call EFUNC(core,getStorage);
-_storage call["purge", [_prefix]];
+_storage call["purge", [RETNIL(_prefix)]];
 
 nil;
