@@ -1,0 +1,8 @@
+name = "macro-linkfuncmain"
+severity = "Help"
+message = "Callbacks not using linked function macro"
+help = "Use LINKFUNCMAIN() macro"
+label = "Callback code"
+
+[sqf.file]
+patterns = ["(?x) \\{ \\s* (?i)call(?-i) \\s* FUNCMAIN \\s* \\( \\s*\\w+\\s* \\) \\s* ;? \\s* \\}"]

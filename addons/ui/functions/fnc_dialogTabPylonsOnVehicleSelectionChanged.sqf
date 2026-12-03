@@ -98,7 +98,7 @@ private _controls = configProperties[_pylonsConfig >> "Pylons", "isClass _x"] ap
         };
     };
 
-    _combo ctrlAddEventHandler["LBSelChanged", { call FUNC(dialogTabPylonsOnMagazineSelect) }];
+    _combo ctrlAddEventHandler["LBSelChanged", LINKFUNC(dialogTabPylonsOnMagazineSelect)];
 
     [_combo, _mirroredIndex];
 };

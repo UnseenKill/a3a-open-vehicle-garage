@@ -32,13 +32,13 @@ private["_control"];
 // Preset selection handler. Outside everything else, because control isn't
 // dynamically created like the combos.
 _control = _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_COMBO_TAB_PYLONS_PRESETS;
-_control ctrlAddEventHandler["LBSelChanged", { call FUNC(dialogTabPylonsOnPresetSelect) }];
+_control ctrlAddEventHandler["LBSelChanged", LINKFUNC(dialogTabPylonsOnPresetSelect)];
 
 // Mirror checkbox handler; also outside everything else. Same reason as above.
 _control = _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_CHECKBOX_TAB_PYLONS_MIRROR;
-_control ctrlAddEventHandler["CheckedChanged", { call FUNC(dialogTabPylonsOnMirror) }];
+_control ctrlAddEventHandler["CheckedChanged", LINKFUNC(dialogTabPylonsOnMirror)];
 
 // Vehicle selection changed handler
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, { call FUNC(dialogTabPylonsOnVehicleSelectionChanged) }] call FUNC(subscribeToEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(dialogTabPylonsOnVehicleSelectionChanged)] call FUNC(subscribeToEvent);
 
 nil;

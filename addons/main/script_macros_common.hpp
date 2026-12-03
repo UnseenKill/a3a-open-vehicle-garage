@@ -4,9 +4,15 @@
 #undef PREP
 #undef PREPMAIN
 #ifdef DISABLE_COMPILE_CACHE
+    #define LINKEFUNC(component1,var1) { call EFUNC(component1,var1) }
+    #define LINKFUNC(var1) { call FUNC(var1) }
+    #define LINKFUNCMAIN(var1) { call FUNCMAIN(var1) }
     #define PREP(var1) TRIPLES(ADDON,fnc,var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_F,functions\DOUBLES(fnc,var1))'
     #define PREPMAIN(var1) TRIPLES(PREFIX,fnc,var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_F,functions\DOUBLES(fnc,var1))'
 #else
+    #define LINKEFUNC(component1,var1) EFUNC(component1,var1)
+    #define LINKFUNC(var1) FUNC(var1)
+    #define LINKFUNCMAIN(var1) FUNCMAIN(var1)
     #define PREP(var1) ['PATHTO_SYS(PREFIX,COMPONENT_F,functions\DOUBLES(fnc,var1))', 'TRIPLES(ADDON,fnc,var1)'] call SLX_XEH_COMPILE_NEW
     #define PREPMAIN(var1) ['PATHTO_SYS(PREFIX,COMPONENT_F,functions\DOUBLES(fnc,var1))', 'TRIPLES(PREFIX,fnc,var1)'] call SLX_XEH_COMPILE_NEW
 #endif

@@ -35,12 +35,10 @@ if !assert(!isNull _object) exitWith {};
 if (_object in GVAR(garageObjects)) exitWith {};
 
 _object setVariable[QGVAR(ehMPKilled), _object addMPEventHandler["MPKilled", {
-    if isServer exitWith { call FUNC(garageUnregisterObject) };
+    if isServer exitWith { /* dupe LINKFUNC lint */ call FUNC(garageUnregisterObject) };
 }]];
 
-_object setVariable[QGVAR(ehDeleted), _object addEventHandler["Deleted", {
-    call FUNC(garageUnregisterObject);
-}]];
+_object setVariable[QGVAR(ehDeleted), _object addEventHandler["Deleted", LINKFUNC(garageUnregisterObject)]];
 
 GVAR(garageObjects) pushBackUnique _object;
 publicVariable QGVAR(garageObjects);

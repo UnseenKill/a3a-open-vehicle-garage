@@ -358,7 +358,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabOverviewOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,LINKFUNC(dialogTabOverviewOnLoad))] call FUNC(dialogRegisterTabHostCtrl)));
 
                                     class Controls {
                                         class VehiclePicture: RscPictureKeepAspect {
@@ -425,7 +425,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabCustomizeOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,LINKFUNC(dialogTabCustomizeOnLoad))] call FUNC(dialogRegisterTabHostCtrl)));
 
                                     class Controls {
                                         class PipDisabledHint: RscText {
@@ -458,7 +458,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
                                     h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 2);
 
-                                    ONLOAD(QUOTE([ARR_2(_this select 0,{call FUNC(dialogTabPylonsOnLoad)})] call FUNC(dialogRegisterTabHostCtrl)));
+                                    ONLOAD(QUOTE([ARR_2(_this select 0,LINKFUNC(dialogTabPylonsOnLoad))] call FUNC(dialogRegisterTabHostCtrl)));
 
                                     class Controls {
                                         /*class BG: ctrlStaticBackground {
