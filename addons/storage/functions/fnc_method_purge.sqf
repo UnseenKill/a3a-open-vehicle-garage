@@ -23,7 +23,7 @@ METHOD_PREAMBLE(purge);
 A3OVG_VERIFY_SERVER();
 
 private _prefix = param[0, nil, [""]];
-private _keys = _self call["getSectionKeys", [SECTION_TOC, _self get "_storagePrefix"]];
+private _keys = _self call["getSectionKeys", [SECTION_TOC, RETDEF(_prefix,_self get "_storagePrefix")]];
 
 _keys apply {
     TRACE_1(QFUNC(method_purge),_x);

@@ -56,6 +56,9 @@ if (isNil { missionNamespace getVariable _responseKey }) exitWith {
 private _response = missionNamespace getVariable _responseKey;
 missionNamespace setVariable[_responseKey, nil];
 
+// `_thisArgs` is a promised variable in callback code; can ignore
+// "unusedness" here
+#pragma hemtt ignore_variables ["_thisArgs"]
 isNil {
     private _thisArgs = param[3, nil];
     [_response] call _callback;
