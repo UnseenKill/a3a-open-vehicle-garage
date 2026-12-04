@@ -5,8 +5,6 @@
 #define IDD_GARAGE_DIALOG 821601
 
 // Commonly used dimensions
-#define lineHeight (safeZoneH * 0.03)
-
 #define SCALE_FACTOR_X 1.25
 #define SCALE_FACTOR_Y 1.6667
 

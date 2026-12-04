@@ -68,7 +68,7 @@ private _controls = configProperties[_pylonsConfig >> "Pylons", "isClass _x"] ap
 
     private _mirroredIndex = getNumber(_x >> "mirroredMissilePos") - 1;
     private _combo = _display ctrlCreate["RscCombo", -1, _controlGroup];
-    _combo ctrlSetPosition[_posX, _posY, safeZoneW * 0.1, lineHeight];
+    _combo ctrlSetPosition[_posX, _posY, safeZoneW * 0.1, UI_LINE_HEIGHT];
     _combo ctrlCommit 0;
 
     _combo setVariable[QGVAR(index), _configIndex];

@@ -44,7 +44,7 @@ ctrlPosition _hostControl params[
 if (isNil "_vehicle") exitWith {
     _ctrl = _display ctrlCreate[QGVAR(RscText), -1, _hostControl];
     _ctrl ctrlSetTextColor[0.8,0,0,1];
-    _ctrl ctrlSetPosition[0, 0, _hostWidth, lineHeight];
+    _ctrl ctrlSetPosition[0, 0, _hostWidth, UI_LINE_HEIGHT];
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText format["Vehicle UUID %1 is still being loaded...", _uuid];
 };
@@ -135,14 +135,14 @@ _items apply {
     ];
 
     _ctrl = _display ctrlCreate[QGVAR(RscText), -1, _hostControl];
-    _ctrl ctrlSetPosition[0, _line * lineHeight, _hostWidth / 5, lineHeight];
-    _ctrl ctrlSetFontHeight lineHeight;
+    _ctrl ctrlSetPosition[0, _line * UI_LINE_HEIGHT, _hostWidth / 5, UI_LINE_HEIGHT];
+    _ctrl ctrlSetFontHeight UI_LINE_HEIGHT;
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText(_label + ":");
 
     _ctrl = _display ctrlCreate[[QGVAR(RscText),"RscEdit"] select _edit, -1, _hostControl];
-    _ctrl ctrlSetPosition[_hostWidth / 5, _line * lineHeight, _hostWidth / 5 * 4, lineHeight];
-    _ctrl ctrlSetFontHeight lineHeight;
+    _ctrl ctrlSetPosition[_hostWidth / 5, _line * UI_LINE_HEIGHT, _hostWidth / 5 * 4, UI_LINE_HEIGHT];
+    _ctrl ctrlSetFontHeight UI_LINE_HEIGHT;
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText _text;
 

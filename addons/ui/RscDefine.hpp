@@ -4,6 +4,7 @@
 #define UI_FULL_HEIGHT 1.5
 #define UI_GRID_W (0.025 * safeZoneW)
 #define UI_GRID_H (0.025 * safeZoneH)
+#define UI_LINE_HEIGHT (safeZoneH * 0.03)
 #define UI_PADDING_X (8 * pixelW)
 #define UI_PADDING_Y (8 * pixelH)
 

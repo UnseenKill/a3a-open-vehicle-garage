@@ -45,7 +45,7 @@ class GVAR(RscTextTitle): RscText {
 };
 
 class GVAR(RscTitleBar): RscText {
-    h = QUOTE(lineHeight);
+    h = QUOTE(UI_LINE_HEIGHT);
     w = QUOTE(2);
     sizeEx = QUOTE(UI_GRID_H);
     colorBackground[] = PRGB(GUI_BCG_RGB,1);
@@ -74,7 +74,7 @@ class GVAR(Dialog) {
 
                 class TitleControlHost: RscControlsGroup {
                     w = QUOTE(UI_FULL_WIDTH);
-                    h = QUOTE(lineHeight);
+                    h = QUOTE(UI_LINE_HEIGHT);
 
                     class Controls {
                         class Title: GVAR(RscTitleBar) {
@@ -95,29 +95,29 @@ class GVAR(Dialog) {
                 class MainControlHost: RscControlsGroup {
                     idc = IDC_RSCGARAGEDIALOG_GROUP_MAIN;
                     x = QUOTE(UI_PADDING_X);
-                    y = QUOTE(lineHeight + UI_PADDING_Y);
+                    y = QUOTE(UI_LINE_HEIGHT + UI_PADDING_Y);
                     w = QUOTE(UI_FULL_WIDTH - UI_PADDING_X * 2);
-                    h = QUOTE(UI_FULL_HEIGHT - lineHeight * 2 - UI_PADDING_Y * 2);
+                    h = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT * 2 - UI_PADDING_Y * 2);
 
                     class Controls {
                         class BG: GVAR(RscTextBackground) {
                             w = QUOTE(UI_FULL_WIDTH - UI_PADDING_X * 2);
-                            h = QUOTE(UI_FULL_HEIGHT - lineHeight * 2 - UI_PADDING_Y * 2);
+                            h = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT * 2 - UI_PADDING_Y * 2);
                         };
                     };
                 };
 
                 class StatusControlHost: RscControlsGroup {
                     x = 0;
-                    y = QUOTE(UI_FULL_HEIGHT - lineHeight);
+                    y = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT);
                     w = QUOTE(UI_FULL_WIDTH);
-                    h = QUOTE(lineHeight);
+                    h = QUOTE(UI_LINE_HEIGHT);
 
                     class Controls {
                         class StatusBar0: GVAR(RscTitleBar) {
                             idc = IDC_RSCGARAGEDIALOG_STATUSBAR0_TEXT;
                             w = QUOTE(UI_FULL_WIDTH - UI_GRID_W * 4 - UI_PADDING_X);
-                            h = QUOTE(lineHeight);
+                            h = QUOTE(UI_LINE_HEIGHT);
                         };
 
                         class StatusBar1: StatusBar0 {
@@ -130,7 +130,7 @@ class GVAR(Dialog) {
                             text = CSTRING(GarageDialog_BtnClose_Label);
                             x = QUOTE(UI_FULL_WIDTH - UI_GRID_W * 4);
                             w = QUOTE(UI_GRID_W * 4);
-                            h = QUOTE(lineHeight);
+                            h = QUOTE(UI_LINE_HEIGHT);
                             action = "closeDialog 0";
                         };
                     };
