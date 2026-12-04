@@ -49,6 +49,7 @@ private _eventMap = [
     [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],
     // General UI events
     [A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, LINKFUNC(dialogRenderTabButtons)],
+    [A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS, LINKFUNC(dialogOnEventRegisterMiniButtons)],
     // Map global event to local UI event
     [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }],
     // A3OVG_EVENT_UI_VEHICLE_DATACHANGED(Vehicle _vehicle)
@@ -88,7 +89,9 @@ _display setVariable[QGVAR(vehicles), createHashMap];
     };
 }, [_display]] call FUNC(subscribeToEvent);
 
-// Call sub-addons (ui_overview et al to register their tab controls)
+// Call sub-addons (ui_overview et al) to register their tab controls
 [_display] call FUNC(dialogRegisterTabControls);
+// Call sub-addons (ui_overview et al) to register their mini buttons
+[_display] call FUNC(dialogRegisterMiniButtons);
 
 nil;

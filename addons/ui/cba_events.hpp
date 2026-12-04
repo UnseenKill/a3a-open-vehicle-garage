@@ -49,6 +49,28 @@
 #define A3OVG_EVENT_UI_RENDER_TAB_BUTTONS QUOTE(TRIPLES(a3ovg_ui,event,renderTabButtons))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS
+        Triggered at dialog setup.
+
+        Subscribers should add their mini button info to the provided input
+        array of the event.
+
+        Mini button info array entries should be of this structure:
+            0: buttonIDC - Mini button IDC <NUMBER>
+            1: buttonPriority - Button priority (lower to high) <NUMBER>
+            2: buttonIcon - Button icon <STRING>
+            3: buttonTooltip - Button tooltip <STRING>
+            4: buttonCallback - On-click callback <CODE>
+
+    Parameters:
+        0: miniButtons - Mini button info array <ARRAY>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS QUOTE(TRIPLES(a3ovg_ui,event,setupRegisterMiniButtons))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_SETUP_REGISTER_TABS
         Triggered at dialog setup.
 

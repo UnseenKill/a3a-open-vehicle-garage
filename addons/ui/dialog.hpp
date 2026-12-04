@@ -129,31 +129,6 @@ class GVAR(Dialog) {
                                     y = QUOTE(UI_GRID_H + UI_PADDING_Y);
                                     w = QUOTE(8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
-
-                                    class Controls {
-                                        class BG: RscText {
-                                            w = QUOTE(8 * UI_GRID_W);
-                                            h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
-                                            colorBackground[] = {1,0,0,1};
-                                            deletable = 1;
-                                        };
-
-                                        /*class MiniButton1: GVAR(RscButtonMini) {
-                                            text = "\A3\Ui_f\data\GUI\Rsc\RscDisplayDynamicGroups\Lock.paa";
-                                        };
-
-                                        class MiniButton2: GVAR(RscButtonMini) {
-                                            x = QUOTE(UI_GRID_W);
-                                            tooltip = CSTRING(GarageDialog_BtnMiniRename_Label);
-                                            text = "\z\a3ovg\addons\ui\icons\action-edit.paa";
-                                        };
-
-                                        class MiniButton3: GVAR(RscButtonMini) {
-                                            x = QUOTE(2 * UI_GRID_W);
-                                            tooltip = CSTRING(GarageDialog_BtnMiniRearm_Label);
-                                            text = "\A3\Ui_F\data\IGUI\Cfg\Actions\reammo_ca.paa";
-                                        };*/
-                                    };
                                 };
 
                                 class VehicleList: RscTree {
