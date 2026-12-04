@@ -7,6 +7,7 @@
     #define FORWARD(x) import x
 #endif // __A3OVG_IS_3DEN__
 
+FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscButton);
 FORWARD(RscControlsGroup);
 FORWARD(RscText);
@@ -42,6 +43,15 @@ class GVAR(RscButtonDefault): GVAR(RscButton) {
     sizeEx = QUOTE(UI_FONT_SIZE_NORMAL);
 };
 
+class GVAR(RscButtonMini): RscActivePictureKeepAspect {
+    y = QUOTE(UI_PADDING_Y);
+    w = QUOTE(UI_GRID_H);
+    h = QUOTE(UI_GRID_H);
+    sizeEx = QUOTE(UI_GRID_H);
+    colorActive[] = PRGB(GUI_BCG_RGB,1);
+    FONT_DEFAULT;
+};
+
 class GVAR(RscTextBackground): RscText {
     colorBackground[] = {0,0,0,0.25};
     FONT_DEFAULT;
@@ -54,8 +64,8 @@ class GVAR(RscTextTitle): RscText {
 };
 
 class GVAR(RscTitleBar): RscText {
-    h = QUOTE(UI_LINE_HEIGHT);
     w = QUOTE(2);
+    h = QUOTE(UI_LINE_HEIGHT);
     sizeEx = QUOTE(UI_GRID_H);
     colorBackground[] = PRGB(GUI_BCG_RGB,1);
     FONT_DEFAULT;
@@ -132,6 +142,22 @@ class GVAR(Dialog) {
                                             colorBackground[] = {1,0,0,1};
                                             deletable = 1;
                                         };
+
+                                        /*class MiniButton1: GVAR(RscButtonMini) {
+                                            text = "\A3\Ui_f\data\GUI\Rsc\RscDisplayDynamicGroups\Lock.paa";
+                                        };
+
+                                        class MiniButton2: GVAR(RscButtonMini) {
+                                            x = QUOTE(UI_GRID_W);
+                                            tooltip = CSTRING(GarageDialog_BtnMiniRename_Label);
+                                            text = "\z\a3ovg\addons\ui\icons\action-edit.paa";
+                                        };
+
+                                        class MiniButton3: GVAR(RscButtonMini) {
+                                            x = QUOTE(2 * UI_GRID_W);
+                                            tooltip = CSTRING(GarageDialog_BtnMiniRearm_Label);
+                                            text = "\A3\Ui_F\data\IGUI\Cfg\Actions\reammo_ca.paa";
+                                        };*/
                                     };
                                 };
 
@@ -177,10 +203,21 @@ class GVAR(Dialog) {
                             h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
 
                             class Controls {
-                                class BG: RscText {
+                                /*class BG: RscText {
                                     w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
                                     h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
-                                    colorBackground[] = {0,1,0,1};
+                                    colorBackground[] = {0,0,0,0.4};
+                                };*/
+
+                                class TabButtonsControlHost: RscControlsGroup {
+                                    x = 0;
+                                    y = 0;
+                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                                    h = QUOTE(UI_GRID_H);
+
+                                    class Controls {
+                                        
+                                    };
                                 };
                             };
                         };
