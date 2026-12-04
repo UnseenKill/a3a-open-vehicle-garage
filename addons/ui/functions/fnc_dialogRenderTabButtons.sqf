@@ -30,7 +30,7 @@ private _maxButtons = UI_TAB_BUTTONS_MAX;
 
 lbClear _tabButtonsList;
 
-private _tabControls = _display getVariable QGVAR(tabControls) select {
+private _tabControls = _display getVariable QGVAR(tabHosts) select {
     !isNil { _x getVariable QGVAR(label) }
 };
 
@@ -50,5 +50,7 @@ if (_maxButtons != UI_TAB_BUTTONS_MAX) then {
     private _index = _tabButtonsList lbAdd ">>>";
     _tabButtonsList lbSetValue[_index, -1];
 };
+
+_tabButtonsList lbSetCurSel 0;
 
 nil;

@@ -68,10 +68,9 @@ allControls _hostCtrl select { ctrlType _x in[CT_ACTIVETEXT, CT_BUTTON] } apply 
 };
 
 // Tab selection buttons
-_hostCtrl = _controls get "hostGrpTabButtons";
+_hostCtrl = _controls get "listTabButtons";
 _isLocked = !_isUiAvailable || { !_haveSelection };
-
-APPLY_LOCK();
+_hostCtrl ctrlEnable !(_isLocked);
 
 #ifdef IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION
 _control = _hostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
