@@ -10,6 +10,7 @@
 FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscButton);
 FORWARD(RscControlsGroup);
+FORWARD(RscPictureKeepAspect);
 FORWARD(RscText);
 FORWARD(RscTree);
 #undef FORWARD
@@ -71,25 +72,12 @@ class GVAR(RscTitleBar): RscText {
     FONT_DEFAULT;
 };
 
-class GVAR(RscWaitTabHost): RscControlsGroup {
-    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-    h = QUOTE(10 * UI_GRID_H);
-
-    class Controls {
-        class BG: RscText {
-            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-            h = QUOTE(10 * UI_GRID_H);
-            colorBackground[] = {1,0,0,1};
-        };
-    };
-};
-
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
     movingEnable = 1;
 
-    //ONLOAD(QUOTE(call FUNC(dialogOnLoad)));
-    //ONUNLOAD(QUOTE(call FUNC(dialogOnUnload)));
+    ONLOAD(QUOTE(call FUNC(dialogOnLoad)));
+    ONUNLOAD(QUOTE(call FUNC(dialogOnUnload)));
 
     class Controls {
         class AllControls: RscControlsGroup {
@@ -232,15 +220,27 @@ class GVAR(Dialog) {
                                 };
 
                                 class TabHostControlHost: RscControlsGroup {
+                                    idc = IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
                                     y = QUOTE(UI_GRID_H + UI_PADDING_Y);
-                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - UI_GRID_H - 3 * UI_PADDING_Y);
+                                    w = QUOTE(UI_TABHOSTCTL_WIDTH);
+                                    h = QUOTE(UI_TABHOSTCTL_HEIGHT);
 
                                     class Controls {
-                                        class BG: RscText {
-                                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - UI_GRID_H - 3 * UI_PADDING_Y);
-                                            colorBackground[] = {0,0,0,0.4};
+                                        class TabWait: RscControlsGroup {
+                                            idc = IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT;
+                                            fade = 1;
+                                            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+                                            h = QUOTE(UI_TABHOSTCTL_HEIGHT);
+
+                                            class Controls {
+                                                class Hourglass: RscPictureKeepAspect {
+                                                    text = "\z\a3ovg\addons\ui\icons\wait-large-hourglass.paa";
+                                                    x = QUOTE(safeZoneW * 0.2);
+                                                    y = QUOTE(safeZoneH * 0.2);
+                                                    w = QUOTE(safeZoneW * 0.2);
+                                                    h = QUOTE(safeZoneH * 0.2);
+                                                };
+                                            };
                                         };
                                     };
                                 };
