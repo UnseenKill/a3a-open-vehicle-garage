@@ -1,7 +1,6 @@
 #include "RscDefine.hpp"
 
 FORWARD(RscControlsGroup);
-FORWARD(RscLine);
 FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscStructuredText);
@@ -12,62 +11,50 @@ class GVAR(TabControl): RscControlsGroup {
     h = QUOTE(UI_TABHOSTCTL_HEIGHT);
 
     class Controls {
-        class BG: RscText {
+        class BGTop: RscText {
             w = QUOTE(UI_TABHOSTCTL_WIDTH);
-            h = QUOTE(UI_TABHOSTCTL_HEIGHT);
-            colorBackground[] = {1,0,0,0.5};
-        };
-
-        class VehiclePicture: RscPictureKeepAspect {
-            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC;
-            text = "\A3\Soft_F\MRAP_01\Data\UI\MRAP_01_hmg_F_ca.paa";
-            x = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_GRID_W);
-            w = QUOTE(8 * UI_GRID_W);
-            h = QUOTE(8 * UI_GRID_H);
-        };
-
-        class VehicleName: RscStructuredText {
-            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_NAME;
-            text = "Hunter HMG";
-            x = 0;
-            y = 0;
-            w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-            h = QUOTE(lineHeight * 1.5);
-            sizeEx = QUOTE(safeZoneH * 0.04);
-        };
-
-        class VehicleAuthor: RscStructuredText {
-            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_AUTHOR;
-            text = "By: Red Hammer Studios";
-            x = 0;
-            y = QUOTE(lineHeight * 1.5);
-            w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-            h = QUOTE(lineHeight * 1.5);
-            sizeEx = QUOTE(safeZoneH * 0.03);
-        };
-
-        class S0: RscLine {
-            x = 0;
-            y = QUOTE(lineHeight * 3);
-            w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-            h = 0;
+            h = QUOTE(8 * UI_LINE_HEIGHT);
+            colorBackground[] = {0.475, 0.522, 0.506, 1};
         };
 
         class VehicleEditorPreview: RscPicture {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC_EDITORPREVIEW;
             text = "\A3\EditorPreviews_F\Data\CfgVehicles\B_MRAP_01_hmg_F.jpg";
-            x = QUOTE(safeZoneW * 0.42 - pixelW * 24);
-            y = QUOTE(3 * lineHeight + pixelH * 8);
-            w = QUOTE(safeZoneW * 0.18);
-            h = QUOTE(safeZoneH * 0.18);
+            x = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_GRID_W);
+            w = QUOTE(8 * UI_GRID_W);
+            h = QUOTE(8 * UI_GRID_H);
+        };
+
+        class VehicleAuthorLogo: RscPictureKeepAspect {
+            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC;
+            text = "\lxrf\data_rf\Logos\arma3_lxrf_logo_ca.paa";
+            x = QUOTE(UI_TABHOSTCTL_WIDTH - 2 * UI_GRID_W);
+            w = QUOTE(2 * UI_GRID_W);
+            h = QUOTE(2 * UI_GRID_H);
+        };
+
+        class VehicleName: RscStructuredText {
+            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_NAME;
+            text = "<t size='1.75'>Hunter HMG</t>";
+            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+            h = QUOTE(UI_LINE_HEIGHT * 1.5);
+            sizeEx = QUOTE(UI_LINE_HEIGHT * 1.5);
+        };
+
+        class VehicleAuthor: RscStructuredText {
+            idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_AUTHOR;
+            text = "By: Red Hammer Studios";
+            y = QUOTE(UI_LINE_HEIGHT * 1.5);
+            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+            h = QUOTE(UI_LINE_HEIGHT * 1.5);
+            sizeEx = QUOTE(UI_LINE_HEIGHT);
         };
 
         class VehicleDynamicText: RscControlsGroup {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST;
-            x = 0;
-            y = QUOTE(6 * lineHeight);
-            w = QUOTE(safeZoneW * 0.6 - pixelW * 24);
-            h = QUOTE(safeZoneH * 0.75 - pixelH * 48 - lineHeight * 8);
+            y = QUOTE(8 * UI_GRID_H + UI_PADDING_Y);
+            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_GRID_H - UI_PADDING_Y);
             sizeEx = QUOTE(safeZoneH * 0.02);
         };
     };
