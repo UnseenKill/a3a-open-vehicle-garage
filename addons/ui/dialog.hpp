@@ -1,4 +1,4 @@
-#include "\z\a3ovg\addons\ui\ui_define.hpp"
+#include "\z\a3ovg\addons\ui\RscDefine.hpp"
 
 // Forward declarations
 #ifndef __A3OVG_IS_3DEN__
@@ -7,18 +7,7 @@
     #define FORWARD(x) import x
 #endif // __A3OVG_IS_3DEN__
 
-FORWARD(RscActiveText);
-FORWARD(RscButton);
-FORWARD(RscCheckBox);
-FORWARD(RscCombo);
 FORWARD(RscControlsGroup);
-FORWARD(RscLine);
-FORWARD(RscPicture);
-FORWARD(RscPictureKeepAspect);
-FORWARD(RscProgress);
-FORWARD(RscStructuredText);
-FORWARD(RscText);
-FORWARD(RscTree);
 #undef FORWARD
 
 // Uncomment the define to suppress all onLoad and onUnload events; used for
@@ -32,71 +21,6 @@ FORWARD(RscTree);
     #define ONUNLOAD(fnc) __empty1__ = fnc
 #endif // __EVIL_BITCH_MONSTER_OF_DEATH__
 
-class GVAR(RscButton): RscButton {
-    sizeEx = QUOTE(safeZoneH * 0.025);
-};
-
-class GVAR(RscButtonDefault): GVAR(RscButton) {
-    colorBackground[] = PRGBA(GUI_BCG_RGB);
-    colorBackgroundActive[] = PRGBA(GUI_BCG_RGB);
-    colorBackgroundDisabled[] = PRGB(GUI_BCG_RGB,0.5);
-};
-
-class GVAR(RscControlsGroupNoVScroll): RscControlsGroup {
-    class VScrollbar {
-        autoScrollEnabled = 0;
-    };
-};
-
-class GVAR(RscMiniButton): RscActiveText {
-    style = ST_PICTURE;
-
-    color[] = {0.6,0.6,0.6,1};
-    colorActive[] = {1,1,1,1};
-    colorBackground[] = {0,0,1,0.75};
-
-    x = QUOTE(pixelW * 4);
-    y = QUOTE(pixelH * 4);
-    w = QUOTE(pixelW * 48);
-    h = QUOTE(pixelH * 48);
-};
-
-class GVAR(RscProgress): RscProgress {
-    colorBar[] = PRGB(GUI_BCG_RGB,0.75);
-    colorFrame[] = {1,1,1,1};
-    onLoad = "(_this # 0) progressSetPosition 0";
-};
-
-class GVAR(RscTabButton): GVAR(RscButton) {
-    y = 0;
-    w = QUOTE(safeZoneW * 0.1);
-    h = QUOTE(lineHeight);
-};
-
-class GVAR(RscText) : RscText {
-    x = 0;
-    y = 0;
-    h = QUOTE(lineHeight);
-    w = 0;
-    sizeEx = QUOTE(safeZoneH * 0.02);
-};
-
-class GVAR(RscTextBackground) : GVAR(RscText) {
-    colorBackground[] = {0,0,0,0.25};
-};
-
-class GVAR(RscTextTitle) : GVAR(RscText) {
-    colorBackground[] = PRGBA(GUI_BCG_RGB);
-};
-
-class GVAR(RscTitleBar) : RscText {
-    y = QUOTE(safeZoneY + 0.1 * safeZoneH);
-    h = QUOTE(safeZoneH * 0.03);
-    w = QUOTE(safeZoneW * 0.4);
-    sizeEx = QUOTE(safeZoneH * 0.025);
-    colorBackground[] = PRGBA(GUI_BCG_RGB);
-};
-
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
     movingEnable = 1;
@@ -105,6 +29,11 @@ class GVAR(Dialog) {
     ONUNLOAD(QUOTE(call FUNC(dialogOnUnload)));
 
     class Controls {
+        class AllControls: RscControlsGroup {
+
+        };
+
+        #ifdef __EVIL_BITCH_MONSTER_OF_DEATH__
         class Title: GVAR(RscTitleBar) {
             text = CSTRING(GarageDialog_TitleMain_Label);
             x = QUOTE(safeZoneX + safeZoneW * 0.1);
@@ -303,7 +232,6 @@ class GVAR(Dialog) {
                                     ONLOAD(QUOTE((_this select 0) setVariable[ARR_2(QQGVAR(idcTabHostCtrl),IDC_RSCGARAGEDIALOG_GROUP_TAB_PYLONS)]));
                                     x = QUOTE(safeZoneW * 0.2 + pixelW * 16);
                                 };
-#ifdef __A3OVG_UI_DEBUG_ACTION__
                                 class ButtonDebugAction: GVAR(RscTabButton) {
                                     idc = IDC_RSCGARAGEDIALOG_BTN_TAB_DEBUGACTION;
                                     text = CSTRING(GarageDialog_BtnTabDebugAction_Label);
@@ -311,7 +239,6 @@ class GVAR(Dialog) {
                                     // action function should be provided by script.sqf
                                     action = QUOTE([] call compile preprocessFileLineNumbers QQUOTE(3den_ui_debug_action.sqf));
                                 };
-#endif // __A3OVG_UI_DEBUG_ACTION__
                             };
                         };
 
@@ -637,5 +564,6 @@ class GVAR(Dialog) {
             h = QUOTE(lineHeight);
             action = "closeDialog 0";
         };
+        #endif // __EVIL_BITCH_MONSTER_OF_DEATH__
     };
 };
