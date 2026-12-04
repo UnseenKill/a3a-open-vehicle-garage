@@ -68,17 +68,24 @@ class GVAR(Dialog) {
                     colorBackground[] = {0,0,0,0.25};
                 };
 
-                class Title: GVAR(RscTitleBar) {
-                    text = CSTRING(GarageDialog_TitleMain_Label);
-                    moving = 1;
-                    FONT_DEFAULT_BOLD;
-                };
+                class TitleControlHost: RscControlsGroup {
+                    w = 2;
+                    h = QUOTE(lineHeight);
 
-                class Branding: GVAR(RscTitleBar) {
-                    text = CSTRING(GarageDialog_TitlePoweredBy_Label);
-                    x = 1;
-                    w = 1;
-                    style = QUOTE(ST_RIGHT);
+                    class Controls {
+                        class Title: GVAR(RscTitleBar) {
+                            text = CSTRING(GarageDialog_TitleMain_Label);
+                            moving = 1;
+                            FONT_DEFAULT_BOLD;
+                        };
+
+                        class Branding: GVAR(RscTitleBar) {
+                            text = CSTRING(GarageDialog_TitlePoweredBy_Label);
+                            x = 1;
+                            w = 1;
+                            style = QUOTE(ST_RIGHT);
+                        };
+                    };
                 };
 
                 class StatusControlHost: RscControlsGroup {
