@@ -29,10 +29,17 @@ class GVAR(RscButton): RscButton {
     FONT_DEFAULT;
 };
 
-class GVAR(RscButtonDefault): GVAR(RscButton) {
-    colorBackground[] = PRGBA(GUI_BCG_RGB);
+class GVAR(RscButtonClose): GVAR(RscButton) {
+    colorBackground[] = PRGB(GUI_BCG_RGB,1);
     colorBackgroundActive[] = PRGBA(IGUI_BCG_RGB);
     colorBackgroundDisabled[] = PRGB(IGUI_BCG_RGB,0.5);
+};
+
+class GVAR(RscButtonDefault): GVAR(RscButton) {
+    colorBackground[] = PRGBA(IGUI_BCG_RGB);
+    colorBackgroundActive[] = PRGBA(GUI_BCG_RGB);
+    colorBackgroundDisabled[] = PRGB(IGUI_BCG_RGB,0.5);
+    sizeEx = QUOTE(UI_FONT_SIZE_NORMAL);
 };
 
 class GVAR(RscTextBackground): RscText {
@@ -123,6 +130,7 @@ class GVAR(Dialog) {
                                             w = QUOTE(8 * UI_GRID_W);
                                             h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
                                             colorBackground[] = {1,0,0,1};
+                                            deletable = 1;
                                         };
                                     };
                                 };
@@ -197,7 +205,7 @@ class GVAR(Dialog) {
                             fade = 1;
                         };
 
-                        class BtnClose: GVAR(RscButtonDefault) {
+                        class BtnClose: GVAR(RscButtonClose) {
                             idc = IDC_RSCGARAGEDIALOG_BTN_CLOSE;
                             text = CSTRING(GarageDialog_BtnClose_Label);
                             x = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W);
