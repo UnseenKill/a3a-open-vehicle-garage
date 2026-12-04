@@ -1,0 +1,30 @@
+#include "..\script_component.hpp"
+/* ----------------------------------------------------------------------------
+Function: a3ovg_ui_overview_fnc_registerTabControl
+
+Description:
+    A3OVG_UI_EVENT_SETUP_REGISTER_TABS event handler
+
+Parameters:
+    0: _tabControls - Tab controls registration array <ARRAY>
+
+Optional:
+
+Example:
+
+Returns:
+    Nothing
+
+Environment:
+    Client, Unscheduled
+
+Author:
+    UnseenKill/gor3Splatter
+---------------------------------------------------------------------------- */
+TRACE_1(QFUNC(registerTabControl),_this);
+
+if !assert(params[
+    ["_tabControls", nil, [[]]]
+]) exitWith {};
+
+nil;
