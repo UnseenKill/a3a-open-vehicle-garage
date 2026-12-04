@@ -33,15 +33,8 @@ private _tabControls = [];
 
 LOG_1("%1 tab host controls registered",count _tabControls);
 
-private _info = _tabControls apply {
-    _x params["", "_priority"];
-    [_priority, _x];
-};
-
-_info sort true;
-
 private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
-private _tabHosts = _info apply { _x select -1 } apply {
+private _tabHosts = [_tabControls, 1, { _x }] call EFUNC(util,sortAndApply) apply {
     _x params["_idc","","_label","_className"];
 
     private _control = _display ctrlCreate[_className, _idc, _tabHostCtrl];
