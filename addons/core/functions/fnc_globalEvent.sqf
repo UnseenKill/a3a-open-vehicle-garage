@@ -28,7 +28,7 @@ Author:
 ---------------------------------------------------------------------------- */
 #ifndef __A3OVG_PRODUCTION__
 params [["_eventName", "", [""]]];
-"[EVENT] -----------------------------------------------------------------------" call CBA_fnc_log;
+LOG("[EVENT] -----------------------------------------------------------------------");
 LOG_3("%1(%2): %3 subscribers",QFUNC(globalEvent),_eventName,count(cba_events_eventNamespace getVariable[ARR_2(_eventName,[])]));
 #endif
 
