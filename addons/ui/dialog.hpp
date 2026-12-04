@@ -71,6 +71,19 @@ class GVAR(RscTitleBar): RscText {
     FONT_DEFAULT;
 };
 
+class GVAR(RscWaitTabHost): RscControlsGroup {
+    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+    h = QUOTE(10 * UI_GRID_H);
+
+    class Controls {
+        class BG: RscText {
+            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+            h = QUOTE(10 * UI_GRID_H);
+            colorBackground[] = {1,0,0,1};
+        };
+    };
+};
+
 class GVAR(Dialog) {
     idd = IDD_GARAGE_DIALOG;
     movingEnable = 1;
@@ -210,13 +223,25 @@ class GVAR(Dialog) {
                                 };*/
 
                                 class TabButtonsControlHost: RscControlsGroup {
-                                    x = 0;
-                                    y = 0;
                                     w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H);
 
                                     class Controls {
-                                        
+
+                                    };
+                                };
+
+                                class TabHostControlHost: RscControlsGroup {
+                                    y = QUOTE(UI_GRID_H + UI_PADDING_Y);
+                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - UI_GRID_H - 3 * UI_PADDING_Y);
+
+                                    class Controls {
+                                        class BG: RscText {
+                                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - UI_GRID_H - 3 * UI_PADDING_Y);
+                                            colorBackground[] = {0,0,0,0.4};
+                                        };
                                     };
                                 };
                             };
