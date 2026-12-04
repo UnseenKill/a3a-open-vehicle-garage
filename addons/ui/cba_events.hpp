@@ -25,6 +25,18 @@
 #define A3OVG_EVENT_UI_PUSHSTATUS QUOTE(TRIPLES(a3ovg_ui,event,pushStatus))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_RENDER_TAB_BUTTONS
+        Rebuild tab buttons toolbox.
+
+    Parameters:
+        0: tabIndex - (optional) Index of the first tab to render <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_RENDER_TAB_BUTTONS QUOTE(TRIPLES(a3ovg_ui,event,renderTabButtons))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_SETUP_REGISTER_TABS
         Triggered at dialog setup.
 

@@ -29,6 +29,8 @@ LOG("Garage Dialog setting up...");
 
 private _dialogControls = createHashMapFromArray[
     ["btnSelect", _display displayCtrl IDC_RSCGARAGEDIALOG_BTN_SPAWN],
+    ["hostGrpButtons", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_BUTTONS],
+    ["hostGrpMiniButtons", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST],
     ["mainGroup", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_MAIN],
     ["statusBar", [_display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0, _display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1]],
     ["tabHost", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST],
@@ -43,6 +45,8 @@ private _eventMap = [
     [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, LINKFUNC(dialogButtonSelectOnClicked)],
     // Status bar messages
     [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],
+    // General UI events
+    [A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, LINKFUNC(dialogRenderTabButtons)],
     // Map global event to local UI event
     [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }],
     // A3OVG_EVENT_UI_VEHICLE_DATACHANGED(Vehicle _vehicle)

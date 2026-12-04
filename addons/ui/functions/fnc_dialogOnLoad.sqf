@@ -35,5 +35,6 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
 };
 
 [_display] call FUNC(dialogSetup);
+[] call FUNC(dialogLoadUI);
 
 nil;

@@ -8,6 +8,7 @@ FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscStructuredText);
 FORWARD(RscText);
+FORWARD(RscToolbox);
 FORWARD(RscTree);
 
 // Uncomment the define to suppress all onLoad and onUnload events; used for
@@ -126,6 +127,7 @@ class GVAR(Dialog) {
                                 };
 
                                 class MiniButtons: RscControlsGroup {
+                                    idc = IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST;
                                     y = QUOTE(UI_GRID_H + UI_PADDING_Y);
                                     w = QUOTE(8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
@@ -165,6 +167,7 @@ class GVAR(Dialog) {
                                 };
 
                                 class Buttons: RscControlsGroup {
+                                    idc = IDC_RSCGARAGEDIALOG_GROUP_BUTTONS;
                                     y = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y - UI_GRID_H);
                                     w = QUOTE(8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H);
@@ -209,7 +212,15 @@ class GVAR(Dialog) {
                                     h = QUOTE(UI_GRID_H);
 
                                     class Controls {
-
+                                        class Tabs: RscToolbox {
+                                            idc = IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS;
+                                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                                            h = QUOTE(UI_GRID_H);
+                                            rows = 1;
+                                            columns = 6;
+                                            strings[] = {"100m","200m","500m"};
+                                            colorSelectedBg[] = PRGB(GUI_BCG_RGB,1);
+                                        };
                                     };
                                 };
 

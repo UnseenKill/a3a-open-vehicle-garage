@@ -38,15 +38,22 @@ private _info = _tabControls apply {
     [_priority, _x];
 };
 
-private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
-
 _info sort true;
-_info apply { _x select -1 } apply {
+
+private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
+private _tabHosts = _info apply { _x select -1 } apply {
     _x params["_idc","","_label","_className"];
 
     private _control = _display ctrlCreate[_className, _idc, _tabHostCtrl];
+
+    _control setVariable[QGVAR(label), _label];
     _control ctrlSetFade 1;
     _control ctrlCommit 0;
+    _control;
 };
+
+_display setVariable[QGVAR(tabHosts), [_display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT] + _tabHosts];
+
+[A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, []] call CBA_fnc_localEvent;
 
 nil;

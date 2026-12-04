@@ -37,12 +37,9 @@ if !assert(params[
 
 private _idcTabActivate = param[1, -1, [0]];
 
-private _controls = _display getVariable QGVAR(controls);
-private _tabHost = _controls get "tabHost";
-
 [!_isLoading, true] call FUNC(dialogUpdateUI);
 
-private _tabs = allControls _tabHost select { ctrlType _x isEqualTo CT_CONTROLS_GROUP };
+private _tabs = _display getVariable QGVAR(tabHosts);
 private _active = _tabs findIf { 
     if (_isLoading) then {
         _x getVariable[QGVAR(isActiveTab), false] isEqualTo true;

@@ -11,6 +11,7 @@ PREP(dialogOnUpdateTOC);
 PREP(dialogPopStatusMessage);
 PREP(dialogPushStatus);
 PREP(dialogRegisterTabControls);
+PREP(dialogRenderTabButtons);
 PREP(dialogSetLoading);
 PREP(dialogSetup);
 PREP(dialogTreeOnExpanded);
