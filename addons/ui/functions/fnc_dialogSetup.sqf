@@ -43,6 +43,7 @@ private _eventMap = [
     // A3OVG_EVENT_GARAGE_CHANGED_AFTER()
     [A3OVG_EVENT_GARAGE_CHANGED_AFTER, LINKFUNC(dialogOnEventGarageChanged)],
     // Buttons event handlers
+    [A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED, LINKFUNC(dialogButtonLockOnClicked)],
     [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, LINKFUNC(dialogButtonSelectOnClicked)],
     // Status bar messages
     [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],

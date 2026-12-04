@@ -1,5 +1,6 @@
 PREP(ctrlTieEventToEvent);
 PREP(dialogAwaitSync);
+PREP(dialogButtonLockOnClicked);
 PREP(dialogButtonSelectOnClicked);
 PREP(dialogFetchCategory);
 PREP(dialogLoadUI);

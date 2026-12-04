@@ -1,4 +1,16 @@
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED
+        When "Lock" button is clicked
+
+    Parameters:
+        0: control - lock button <CONTROL>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED QUOTE(TRIPLES(a3ovg_ui,event,buttonLockClicked))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED
         When "Select" button is clicked
 
