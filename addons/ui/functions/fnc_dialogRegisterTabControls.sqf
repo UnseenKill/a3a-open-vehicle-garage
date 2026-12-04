@@ -54,6 +54,17 @@ private _tabHosts = _info apply { _x select -1 } apply {
 
 _display setVariable[QGVAR(tabHosts), [_display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT] + _tabHosts];
 
+/*
+for "_n" from 0 to 10 do {
+    private _text = _display ctrlCreate["RscText", -1];
+    _text setVariable[QGVAR(label), format ["Text %1", _n]];
+    _text ctrlSetFade 1;
+    _text ctrlCommit 0;
+
+    _display getVariable QGVAR(tabHosts) pushBack _text;
+};
+*/
+
 [A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, []] call CBA_fnc_localEvent;
 
 nil;
