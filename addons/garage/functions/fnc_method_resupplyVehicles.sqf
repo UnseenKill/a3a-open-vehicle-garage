@@ -34,7 +34,7 @@ if !assert(params[
 ]) exitWith {[]};
 
 private _responseKey = [] call CBA_fnc_createUUID;
-private _timeout = diag_tickTime + 15; // 15 seconds timeout
+
 [_resupplyType, _vehicles apply {
     if (_x isEqualType objNull) then {
         _x;
@@ -43,12 +43,11 @@ private _timeout = diag_tickTime + 15; // 15 seconds timeout
     };
 }, _responseKey, clientOwner] remoteExecCall[QFUNC(resupplyVehicles), 2];
 
-waitUntil {
-    (!isNil { missionNamespace getVariable _responseKey }) ||
-    { diag_tickTime > _timeout }
-};
+private _result = waitUntil[{
+    !isNil { missionNamespace getVariable _responseKey }
+}, 15];
 
-if (isNil { missionNamespace getVariable _responseKey }) exitWith {
+if (isNil "_result") exitWith {
     WARNING_1("Resupply vehicles timed out for type %1",_resupplyType);
     [];
 };
