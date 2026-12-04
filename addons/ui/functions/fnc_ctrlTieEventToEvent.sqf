@@ -39,6 +39,7 @@ if (_idcOrControl isEqualType 0) then {
     _idcOrControl = uiNamespace getVariable QGVAR(dialog) displayCtrl _idcOrControl;
 };
 
+if !assert(!isNil "_idcOrControl") exitWith {};
 if !assert(!isNull _idcOrControl) exitWith {};
 
 private _events = _idcOrControl getVariable QGVAR(tiedEvents);

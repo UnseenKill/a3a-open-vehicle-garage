@@ -54,9 +54,6 @@ private _eventMap = [
     [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleChanged)]
 ];
 
-// Tie controls to CBA events
-[IDC_RSCGARAGEDIALOG_BTN_SPAWN, "ButtonClick", A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED] call FUNC(ctrlTieEventToEvent);
-
 // Set up UI namespace variables; keep those low and use the _display instead where applicable
 uiNamespace setVariable[QGVAR(dialog), _display];
 uiNamespace setVariable[QGVAR(events), _eventMap apply {
@@ -70,6 +67,10 @@ _display setVariable[QGVAR(garage), EGVAR(garage,garage)];
 _display setVariable[QGVAR(messageIndex), 0];
 _display setVariable[QGVAR(messageStack), []];
 _display setVariable[QGVAR(vehicles), createHashMap];
+
+// Tie controls to CBA events
+[IDC_RSCGARAGEDIALOG_BTN_LOCK, "ButtonClick", A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED] call FUNC(ctrlTieEventToEvent);
+[IDC_RSCGARAGEDIALOG_BTN_SPAWN, "ButtonClick", A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED] call FUNC(ctrlTieEventToEvent);
 
 // Lock button behavior
 [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
