@@ -96,13 +96,40 @@ class GVAR(Dialog) {
                     idc = IDC_RSCGARAGEDIALOG_GROUP_MAIN;
                     x = QUOTE(UI_PADDING_X);
                     y = QUOTE(UI_LINE_HEIGHT + UI_PADDING_Y);
-                    w = QUOTE(UI_FULL_WIDTH - UI_PADDING_X * 2);
-                    h = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT * 2 - UI_PADDING_Y * 2);
+                    w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);
+                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
 
                     class Controls {
                         class BG: GVAR(RscTextBackground) {
-                            w = QUOTE(UI_FULL_WIDTH - UI_PADDING_X * 2);
-                            h = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT * 2 - UI_PADDING_Y * 2);
+                            w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);
+                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+                        };
+
+                        class PanelLeft: RscControlsGroup {
+                            w = QUOTE(8 * UI_GRID_W);
+                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+
+                            class Controls {
+                                class BG: RscText {
+                                    w = QUOTE(8 * UI_GRID_W);
+                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+                                    colorBackground[] = {1,0,0,1};
+                                };
+                            };
+                        };
+
+                        class PanelMain: RscControlsGroup {
+                            x = QUOTE(8 * UI_GRID_W + UI_PADDING_X);
+                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+
+                            class Controls {
+                                class BG: RscText {
+                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+                                    colorBackground[] = {0,1,0,1};
+                                };
+                            };
                         };
                     };
                 };
@@ -116,7 +143,7 @@ class GVAR(Dialog) {
                     class Controls {
                         class StatusBar0: GVAR(RscTitleBar) {
                             idc = IDC_RSCGARAGEDIALOG_STATUSBAR0_TEXT;
-                            w = QUOTE(UI_FULL_WIDTH - UI_GRID_W * 4 - UI_PADDING_X);
+                            w = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W - UI_PADDING_X);
                             h = QUOTE(UI_LINE_HEIGHT);
                         };
 
@@ -128,8 +155,8 @@ class GVAR(Dialog) {
                         class BtnClose: GVAR(RscButtonDefault) {
                             idc = IDC_RSCGARAGEDIALOG_BTN_CLOSE;
                             text = CSTRING(GarageDialog_BtnClose_Label);
-                            x = QUOTE(UI_FULL_WIDTH - UI_GRID_W * 4);
-                            w = QUOTE(UI_GRID_W * 4);
+                            x = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W);
+                            w = QUOTE(4 * UI_GRID_W);
                             h = QUOTE(UI_LINE_HEIGHT);
                             action = "closeDialog 0";
                         };
