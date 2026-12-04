@@ -1,7 +1,10 @@
 PREP(ctrlTieEventToEvent);
+PREP(dialogButtonSelectOnClicked);
+PREP(dialogOnEventGarageChanged);
 PREP(dialogOnEventVehicleChanged);
 PREP(dialogOnLoad);
 PREP(dialogOnUnload);
+PREP(dialogPopStatusMessage);
 PREP(dialogPushStatus);
 PREP(dialogRegisterTabControls);
 PREP(dialogSetup);
@@ -10,6 +13,7 @@ PREP(dialogTreeOnLoad);
 PREP(dialogTreeOnSelChanged);
 PREP(dialogTreeOnUpdateTOC);
 PREP(dialogTreeUpdateVehicleEntry);
+PREP(dialogWaitUntilTrue);
 PREP(showHint);
 PREP(showHintSingle);
 PREP(subscribeToEvent);
