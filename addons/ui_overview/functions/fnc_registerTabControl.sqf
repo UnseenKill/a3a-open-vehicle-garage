@@ -3,7 +3,7 @@
 Function: a3ovg_ui_overview_fnc_registerTabControl
 
 Description:
-    A3OVG_UI_EVENT_SETUP_REGISTER_TABS event handler
+    A3OVG_EVENT_UI_SETUP_REGISTER_TABS event handler
 
 Parameters:
     0: _tabControls - Tab controls registration array <ARRAY>

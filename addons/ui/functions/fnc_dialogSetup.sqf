@@ -27,30 +27,61 @@ if !assert(params[
 
 LOG("Garage Dialog setting up...");
 
-private _tabControls = [];
+private _dialogControls = createHashMapFromArray[
+    ["btnSelect", _display displayCtrl IDC_RSCGARAGEDIALOG_BTN_SPAWN],
+    ["mainGroup", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_MAIN],
+    ["statusBar", [_display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0, _display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1]],
+    ["tabHost", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST],
+    ["treeView", _display displayCtrl IDC_RSCGARAGEDIALOG_LIST_VEHICLES],
+    ["waitTab", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT]
+];
 
-[A3OVG_UI_EVENT_SETUP_REGISTER_TABS, [_tabControls]] call CBA_fnc_localEvent;
-[_tabControls] call EFUNC(ui_overview,registerTabControl);
+private _eventMap = [
+    // A3OVG_EVENT_GARAGE_CHANGED_AFTER()
+    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, LINKFUNC(dialogOnEventGarageChanged)],
+    // Buttons event handlers
+    [A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED, LINKFUNC(dialogButtonSelectOnClicked)],
+    // Status bar messages
+    [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],
+    // Map global event to local UI event
+    [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }],
+    // A3OVG_EVENT_UI_VEHICLE_DATACHANGED(Vehicle _vehicle)
+    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleChanged)]
+];
 
-LOG_1("%1 tab host controls registered",count _tabControls);
+// Tie controls to CBA events
+[IDC_RSCGARAGEDIALOG_BTN_SPAWN, "ButtonClick", A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED] call FUNC(ctrlTieEventToEvent);
 
-private _info = _tabControls apply {
-    _x params["", "_priority"];
-    [_priority, _x];
-};
+// Set up UI namespace variables; keep those low and use the _display instead where applicable
+uiNamespace setVariable[QGVAR(dialog), _display];
+uiNamespace setVariable[QGVAR(events), _eventMap apply {
+    _x params["_event","_handler"];
+    [_event, [_event, _handler] call CBA_fnc_addEventHandler];
+}];
 
-private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
+// ...like so.
+_display setVariable[QGVAR(controls), _dialogControls];
+_display setVariable[QGVAR(garage), EGVAR(garage,garage)];
+_display setVariable[QGVAR(messageIndex), 0];
+_display setVariable[QGVAR(messageStack), []];
+_display setVariable[QGVAR(vehicles), createHashMap];
 
-_info sort true;
-_info apply { _x select -1 } apply {
-    _x params["_idc","","_label","_className"];
+// Lock button behavior
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
+    TRACE_1(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_this);
+    _thisArgs params[["_display", nil, [displayNull]]];
 
-    TRACE_3(QFUNC(dialogSetup),_idc,_label,_className);
-    private _control = _display ctrlCreate[_className, _idc, _tabHostCtrl];
-    TRACE_1(QFUNC(dialogSetup),_control);
+    // Call update UI
+    private _vehicle = _display getVariable QGVAR(vehicle);
 
-    _control ctrlSetFade 0;
-    _control ctrlCommit 0;
-};
+    if !(isNil "_vehicle") then {
+        [true] call FUNC(dialogUpdateUI);
+    } else {
+        [false, false] call FUNC(dialogUpdateUI);
+    };
+}, [_display]] call FUNC(subscribeToEvent);
+
+// Call sub-addons (ui_overview et al to register their tab controls)
+[_display] call FUNC(dialogRegisterTabControls);
 
 nil;

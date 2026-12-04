@@ -1,5 +1,31 @@
 /* -------------------------------------------
-    Event: A3OVG_UI_EVENT_SETUP_REGISTER_TABS
+    Event: A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED
+        When "Select" button is clicked
+
+    Parameters:
+        0: control - select button <CONTROL>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED QUOTE(TRIPLES(a3ovg_ui,event,buttonSelectClicked))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_PUSHSTATUS
+        Triggered to push a status message to status bar
+
+    Parameters:
+        0: message - Status message <STRING>
+        1: isError - (optional) whether the message is an error <BOOL>
+        2: duration - (optional) duration to display the message <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_PUSHSTATUS QUOTE(TRIPLES(a3ovg_ui,event,pushStatus))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_SETUP_REGISTER_TABS
         Triggered at dialog setup.
 
         Subscribers should add their tab control info to the provided input
@@ -14,13 +40,43 @@
     Parameters:
         0: tabControls - Tab control host info array <ARRAY>
 
-    Broadcast:
-        No
-
-    Sent by:
-        Client
-    
-    Recipients:
-        Client
+    Sender/Receiver:
+        Client-Client
 ------------------------------------------- */
-#define A3OVG_UI_EVENT_SETUP_REGISTER_TABS QUOTE(TRIPLES(a3ovg_ui,event,setupRegisterTabs))
+#define A3OVG_EVENT_UI_SETUP_REGISTER_TABS QUOTE(TRIPLES(a3ovg_ui,event,setupRegisterTabs))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_TOCUPDATE
+        Triggered when the table of contents (TOC) is updated.
+
+    Parameters:
+        0: toc - Updated TOC <HASHMAP>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_TOCUPDATE QUOTE(TRIPLES(a3ovg_ui,event,TOCUpdate))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_VEHICLE_DATACHANGED
+        Triggered when vehicle data is remotely updated
+
+    Parameters:
+        0: vehicle - Vehicle whose data changed <OBJECT>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_VEHICLE_DATACHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleDataChanged))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED
+        Triggered when a vehicle is selected from tree view.
+
+    Parameters:
+        None
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectionChanged))

@@ -1,0 +1,52 @@
+#include "..\script_component.hpp"
+/* ----------------------------------------------------------------------------
+Function: a3ovg_ui_fnc_dialogRegisterTabControls
+
+Description:
+    Register tab controls for the Garage Dialog.
+
+Parameters:
+    0: _display - The UI dialog display object <DISPLAY>
+
+Optional:
+
+Example:
+
+Returns:
+    Nothing
+
+Environment:
+    Client, Unscheduled
+
+Author:
+    UnseenKill/gor3Splatter
+---------------------------------------------------------------------------- */
+TRACE_1(QFUNC(dialogRegisterTabControls),_this);
+
+if !assert(params[
+    ["_display", nil, [displayNull]]
+]) exitWith {};
+if !assert(!isNull _display) exitWith {};
+
+private _tabControls = [];
+[A3OVG_EVENT_UI_SETUP_REGISTER_TABS, [_tabControls]] call CBA_fnc_localEvent;
+
+LOG_1("%1 tab host controls registered",count _tabControls);
+
+private _info = _tabControls apply {
+    _x params["", "_priority"];
+    [_priority, _x];
+};
+
+private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
+
+_info sort true;
+_info apply { _x select -1 } apply {
+    _x params["_idc","","_label","_className"];
+
+    private _control = _display ctrlCreate[_className, _idc, _tabHostCtrl];
+    _control ctrlSetFade 1;
+    _control ctrlCommit 0;
+};
+
+nil;

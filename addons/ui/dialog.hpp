@@ -173,8 +173,6 @@ class GVAR(Dialog) {
                                             text = CSTRING(GarageDialog_BtnSpawn_Label);
                                             w = QUOTE(4 * UI_GRID_W - 0.5 * UI_PADDING_X);
                                             h = QUOTE(UI_GRID_H);
-
-                                            GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED;
                                         };
 
                                         class ButtonLock: ButtonSpawn {
@@ -182,8 +180,6 @@ class GVAR(Dialog) {
                                             text = CSTRING(GarageDialog_BtnLock_Label);
                                             tooltip = CSTRING(GarageDialog_BtnLock_Tooltip);
                                             x = QUOTE(4 * UI_GRID_W + 0.5 * UI_PADDING_X);
-
-                                            GVAR(buttonClickEvent) = A3OVG_EVENT_UI_BUTTON_MINILOCK_CLICKED;
                                         };
                                     };
                                 };
