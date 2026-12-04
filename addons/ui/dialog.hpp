@@ -162,6 +162,7 @@ class GVAR(Dialog) {
                                     w = QUOTE(8 * UI_GRID_W);
                                     h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 7 * UI_PADDING_Y - 3 * UI_GRID_H);
                                     colorBackground[] = {0,0,0,0.4};
+                                    ONLOAD(QUOTE(call FUNC(dialogTreeOnLoad)));
                                 };
 
                                 class Buttons: RscControlsGroup {
