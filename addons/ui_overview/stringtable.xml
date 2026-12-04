@@ -5,5 +5,9 @@
             <English>A3OVG - UI Component (Overview)</English>
             <German>A3OVG - Benutzeroberfläche (Übersicht)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Tab_Label">
+            <English>Overview</English>
+            <German>Übersicht</German>
+        </Key>
     </Package>
 </Project>

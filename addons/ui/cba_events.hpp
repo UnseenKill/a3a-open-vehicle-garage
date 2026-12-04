@@ -23,4 +23,4 @@
     Recipients:
         Client
 ------------------------------------------- */
-#define A3OVG_UI_EVENT_SETUP_REGISTER_TABS QUOTE(TRIPLES(ADDON,event,setupRegisterTabs))
+#define A3OVG_UI_EVENT_SETUP_REGISTER_TABS QUOTE(TRIPLES(a3ovg_ui,event,setupRegisterTabs))

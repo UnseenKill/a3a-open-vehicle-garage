@@ -27,4 +27,9 @@ if !assert(params[
     ["_tabControls", nil, [[]]]
 ]) exitWith {};
 
+_tabControls pushBack[
+    IDC_RSCGARAGEDIALOG_GROUP_TAB_OVERVIEW, 10,
+    LLSTRING(Tab_Label), QGVAR(TabControl)
+];
+
 nil;

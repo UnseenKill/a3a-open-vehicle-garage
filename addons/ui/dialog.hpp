@@ -1,19 +1,11 @@
 #include "\z\a3ovg\addons\ui\RscDefine.hpp"
 
-// Forward declarations
-#ifndef __A3OVG_IS_3DEN__
-    #define FORWARD(x) class x
-#else
-    #define FORWARD(x) import x
-#endif // __A3OVG_IS_3DEN__
-
 FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscButton);
 FORWARD(RscControlsGroup);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscText);
 FORWARD(RscTree);
-#undef FORWARD
 
 // Uncomment the define to suppress all onLoad and onUnload events; used for
 // testing layouting of the dialog, only.
