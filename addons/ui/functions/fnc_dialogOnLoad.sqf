@@ -35,6 +35,9 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
 };
 
 [_display] call FUNC(dialogSetup);
+
+[A3OVG_EVENT_UI_DIALOG_LOAD, [_display]] call EFUNC(core,localEvent);
+
 [] call FUNC(dialogLoadUI);
 
 nil;

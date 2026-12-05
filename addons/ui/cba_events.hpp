@@ -23,6 +23,36 @@
 #define A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED QUOTE(TRIPLES(a3ovg_ui,event,buttonSelectClicked))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_DIALOG_LOAD
+        Triggered when the dialog is loaded.
+
+        Sub-addons should regard this like an onLoad event for their tab host
+        controls or the like.
+
+    Parameters:
+        0: display - The UI dialog display object <DISPLAY>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_DIALOG_LOAD QUOTE(TRIPLES(a3ovg_ui,event,dialogLoad))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_DIALOG_UNLOAD
+        Triggered when the dialog is unloaded.
+
+        Sub-addons should regard this like an onUnload event for their tab host
+        controls or the like.
+
+    Parameters:
+        0: display - The UI dialog display object <DISPLAY>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_DIALOG_UNLOAD QUOTE(TRIPLES(a3ovg_ui,event,dialogUnload))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_PUSHSTATUS
         Triggered to push a status message to status bar
 
