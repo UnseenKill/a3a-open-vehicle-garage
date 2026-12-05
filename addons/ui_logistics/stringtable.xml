@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Logistics">
+        <Key ID="STR_A3OVG_UI_Logistics_Component">
+            <English>A3OVG - UI Component (Logistics)</English>
+            <German>A3OVG - Benutzeroberfläche (Logistik)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRearm_Label">
+            <English>Rearm Vehicle</English>
+            <German>Fahrzeug nachladen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRefuel_Label">
+            <English>Refuel Vehicle</English>
+            <German>Fahrzeug betanken</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRepair_Label">
+            <English>Repair Vehicle</English>
+            <German>Fahrzeug reparieren</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_Tab_Label">
+            <English>Logistics</English>
+            <German>Logistik</German>
+        </Key>
+    </Package>
+</Project>

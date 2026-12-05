@@ -17,21 +17,9 @@
             <English>Prevent others from removing this vehicle from the garage.</English>
             <German>Verhindert, dass andere dieses Fahrzeug aus der Garage entfernen.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRearm_Label">
-            <English>Rearm Vehicle</English>
-            <German>Fahrzeug nachladen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRefuel_Label">
-            <English>Refuel Vehicle</English>
-            <German>Fahrzeug betanken</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRename_Label">
             <English>Rename Vehicle</English>
             <German>Fahrzeug umbenennen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRepair_Label">
-            <English>Repair Vehicle</English>
-            <German>Fahrzeug reparieren</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnSpawn_Label">
             <English>Select Vehicle</English>
