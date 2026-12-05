@@ -27,12 +27,12 @@ TRACE_1(QFUNC(onUpdateUI),_this);
 
 if !assert(params[
     ["_dialog", nil, [displayNull]],
-    ["_isLocked", nil, [false]]
+    ["_isLocked", nil, [true]]
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
-private _garage = _dialog getVariable QGVAR(garage);
-private _vehicle = _dialog getVariable QGVAR(vehicle);
+private _garage = _dialog getVariable QEGVAR(ui,garage);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 
 [IDC_RSCGARAGEDIALOG_BTN_MINI_REARM, IDC_RSCGARAGEDIALOG_BTN_MINI_REPAIR, IDC_RSCGARAGEDIALOG_BTN_MINI_REFUEL] apply {
     private _idc = _x;
