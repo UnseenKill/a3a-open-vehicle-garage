@@ -34,8 +34,6 @@ private _miniButtons = [];
 
 LOG_1("%1 mini buttons registered",count _miniButtons);
 
-reverse _miniButtons;
-
 private _width = UI_GRID_W;
 private _xPos = 8 * UI_GRID_W;
 private _controls = _display getVariable QGVAR(controls);
