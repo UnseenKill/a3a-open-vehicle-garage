@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Customize">
+        <Key ID="STR_A3OVG_UI_Customize_Component">
+            <English>A3OVG - UI Component (Customize)</English>
+            <German>A3OVG - Benutzeroberfläche (Anpassen)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Tab_Label">
+            <English>Customize</English>
+            <German>Anpassen</German>
+        </Key>
+    </Package>
+</Project>
