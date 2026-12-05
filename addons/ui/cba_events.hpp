@@ -53,6 +53,20 @@
 #define A3OVG_EVENT_UI_DIALOG_UNLOAD QUOTE(TRIPLES(a3ovg_ui,event,dialogUnload))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_DIALOG_UPDATE_UI
+        Triggered when dialog UI elements should be updated to reflect whether
+        they're locked, available, etc.
+
+    Parameters:
+        0: display - The UI dialog display object <DISPLAY>
+        1: isLocked - Whether the dialog UI is locked <BOOL>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_DIALOG_UPDATE_UI QUOTE(TRIPLES(a3ovg_ui,event,dialogUpdateUI))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_PUSHSTATUS
         Triggered to push a status message to status bar
 
