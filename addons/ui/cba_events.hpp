@@ -105,6 +105,8 @@
             2: buttonIcon - Button icon <STRING>
             3: buttonTooltip - Button tooltip <STRING>
             4: buttonCallback - On-click callback <CODE>
+            5: onCreateCallback - (optional) Callback to execute when the
+                button is created (signature: void callback(control, idc)) <CODE>
 
     Parameters:
         0: miniButtons - Mini button info array <ARRAY>

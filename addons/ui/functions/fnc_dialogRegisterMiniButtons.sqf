@@ -43,7 +43,7 @@ private _buttons = createHashMap;
 [_miniButtons, 1, { _x }] call EFUNC(util,sortAndApply) apply {
     SUB(_xPos,_width);
 
-    _x params["_idc","","_icon","_tooltip","_callback"];
+    _x params["_idc","","_icon","_tooltip","_callback",["_onCreateCallback", nil, [{}]]];
 
     private _control = _display ctrlCreate[QGVAR(RscButtonMini), _idc, _hostGrp];
 
@@ -58,6 +58,10 @@ private _buttons = createHashMap;
         params["_control"];
         call(_control getVariable QGVAR(callback));
     }];
+
+    if (!isNil "_onCreateCallback") then {
+        [_control, _idc] call _onCreateCallback;
+    };
 };
 
 _display setVariable[QGVAR(miniButtons), _buttons];
