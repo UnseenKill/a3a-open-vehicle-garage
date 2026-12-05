@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Pylons">
+        <Key ID="STR_A3OVG_UI_Pylons_Component">
+            <English>A3OVG - UI Component (Pylons)</English>
+            <German>A3OVG - Benutzeroberfläche (Aufhängungen)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Pylons_Tab_Label">
+            <English>Pylons</English>
+            <German>Aufhängungen</German>
+        </Key>
+    </Package>
+</Project>
