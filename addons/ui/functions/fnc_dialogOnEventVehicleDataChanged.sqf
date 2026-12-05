@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnEventVehicleChanged
+Function: A3OVG_ui_fnc_dialogOnEventVehicleDataChanged
 
 Description:
     CBA event handler function called when a vehicle properties changed.
@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventVehicleChanged),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventVehicleDataChanged),_display);
 
 if !assert(params[
     ["_vehicle", nil, [createHashMap]]
@@ -40,7 +40,7 @@ _vehicles set[_uuid, _vehicle];
 
 if ((!isNil { _display getVariable QGVAR(vehicle) }) && 
     { (_display getVariable QGVAR(vehicle) call["getUUID", []]) isEqualTo _uuid }) then {
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_display getVariable QGVAR(vehicle)]] call EFUNC(core,localEvent);
 };
 
 nil;

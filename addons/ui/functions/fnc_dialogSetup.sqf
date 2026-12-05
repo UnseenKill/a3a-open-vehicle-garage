@@ -50,10 +50,10 @@ private _eventMap = [
     // General UI events
     [A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, LINKFUNC(dialogRenderTabButtons)],
     [A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS, LINKFUNC(dialogOnEventRegisterMiniButtons)],
+    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleDataChanged)],
+    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(dialogOnEventVehicleSelectionChanged)],
     // Map global event to local UI event
-    [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }],
-    // A3OVG_EVENT_UI_VEHICLE_DATACHANGED(Vehicle _vehicle)
-    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleChanged)]
+    [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }]
 ];
 
 // Set up UI namespace variables; keep those low and use the _display instead where applicable
@@ -73,21 +73,6 @@ _display setVariable[QGVAR(vehicles), createHashMap];
 // Tie controls to CBA events
 [IDC_RSCGARAGEDIALOG_BTN_LOCK, "ButtonClick", A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED] call FUNC(ctrlTieEventToEvent);
 [IDC_RSCGARAGEDIALOG_BTN_SPAWN, "ButtonClick", A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED] call FUNC(ctrlTieEventToEvent);
-
-// Lock button behavior
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
-    TRACE_1(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_this);
-    _thisArgs params[["_display", nil, [displayNull]]];
-
-    // Call update UI
-    private _vehicle = _display getVariable QGVAR(vehicle);
-
-    if !(isNil "_vehicle") then {
-        [true] call FUNC(dialogUpdateUI);
-    } else {
-        [false, false] call FUNC(dialogUpdateUI);
-    };
-}, [_display]] call FUNC(subscribeToEvent);
 
 // Call sub-addons (ui_overview et al) to register their tab controls
 [_display] call FUNC(dialogRegisterTabControls);

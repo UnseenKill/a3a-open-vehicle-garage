@@ -22,7 +22,7 @@ Author:
 ---------------------------------------------------------------------------- */
 A3OVG_UI_FUNCTION_PREAMBLE(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_display);
 
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = param[0, nil];
 if (isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];

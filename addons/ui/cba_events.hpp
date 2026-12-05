@@ -168,7 +168,8 @@
         Triggered when a vehicle is selected from tree view.
 
     Parameters:
-        None
+        0: vehicle - (optional) Vehicle to which selection changed <OBJECT>
+            will be `nil` if selection removed
 
     Sender/Receiver:
         Client-Client

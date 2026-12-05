@@ -32,6 +32,7 @@ private _controls = _display getVariable QGVAR(controls);
 private _uuid = _treeView tvData _selectionPath;
 private _show = (count _selectionPath > 1) && { _uuid isNotEqualTo "" };
 
+// TODO: remove
 _controls get "previewVehiclePicture" ctrlShow _show;
 _controls get "previewVehicleName" ctrlShow _show;
 _controls get "previewVehicleCredit" ctrlShow _show;
@@ -48,7 +49,7 @@ private _vehicle = _display getVariable QGVAR(vehicles) get _uuid;
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
 _display setVariable[QGVAR(vehicle), _vehicle];
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_vehicle]] call EFUNC(core,localEvent);
 [true] call FUNC(dialogUpdateUI);
 
 nil;
