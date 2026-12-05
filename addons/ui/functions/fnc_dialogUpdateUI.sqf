@@ -11,6 +11,7 @@ Parameters:
 
 Optional:
     1: _hardLock - Lock the tree control, too <BOOL> Default: false
+    2: _queueUpdate - Whether the UI update can be delayed <BOOL> Default: true
 
 Returns:
     Nothing
@@ -33,7 +34,27 @@ if !assert(params[
     ["_isUiAvailable", nil, [false]]
 ]) exitWith {};
 
-private _hardLock = param[1, false, [true]];
+private _queueUpdate = param[2, true, [true]];
+
+if (_queueUpdate) exitWith {
+    if (isNil QGVAR(delayUpdateUI)) then {
+        [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
+    };
+
+    GVAR(delayUpdateUI) = [diag_frameNo + 3, _this];
+};
+
+GVAR(delayUpdateUI) params["_frame","_args"];
+if (_frame < diag_frameNo) exitWith {
+    [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
+};
+
+_isUiAvailable = _args select 0;
+private _hardLock = _args param[1, false, [true]];
+
+GVAR(delayUpdateUI) = nil;
+TRACE_1(QFUNC(dialogUpdateUI),[ARR_2(_isUiAvailable,_hardLock)]);
+
 private _controls = _display getVariable QGVAR(controls);
 private _vehicle = _display getVariable QGVAR(vehicle);
 private _haveSelection = !(isNil "_vehicle");
