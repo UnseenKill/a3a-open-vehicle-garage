@@ -29,7 +29,8 @@ if !assert(params[
 
 _tabControls pushBack[
     IDC_RSCGARAGEDIALOG_GROUP_TAB_OVERVIEW, 10,
-    LLSTRING(Tab_Label), QGVAR(TabControl)
+    LLSTRING(Tab_Label), QGVAR(TabControl),
+    LINKFUNC(onControlCreated)
 ];
 
 nil;

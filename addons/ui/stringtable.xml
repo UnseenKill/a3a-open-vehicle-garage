@@ -49,50 +49,6 @@
             <English>Available Vehicles</English>
             <German>Verfügbare Fahrzeuge</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewCredit_Label">
-            <English>By:</English>
-            <German>Von:</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Ammo_Label">
-            <English>Ammunition</English>
-            <German>Munition</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Condition_Label">
-            <English>Condition</English>
-            <German>Zustand</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Fuel_Label">
-            <English>Fuel</English>
-            <German>Kraftstoff</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_InventoryEmpty_Text">
-            <English>Empty</English>
-            <German>Leer</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_InventorySaved_Text">
-            <English>Saved</English>
-            <German>Gespeichert</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Inventory_Label">
-            <English>Inventory</English>
-            <German>Inventar</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Plate_Label">
-            <English>License Plate</English>
-            <German>Kennzeichen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RearmCapacity_Label">
-            <English>Rearm Capacity</English>
-            <German>Nachladekapazität</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RefuelCapacity_Label">
-            <English>Refuel Capacity</English>
-            <German>Treibstoffkapazität</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RepairCapacity_Label">
-            <English>Repair Capacity</English>
-            <German>Reparaturkapazität</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Ammo">
             <English>Ammunition</English>
             <German>Munition</German>

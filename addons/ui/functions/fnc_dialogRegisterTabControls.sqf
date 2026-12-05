@@ -35,9 +35,13 @@ LOG_1("%1 tab host controls registered",count _tabControls);
 
 private _tabHostCtrl = _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
 private _tabHosts = [_tabControls, 1, { _x }] call EFUNC(util,sortAndApply) apply {
-    _x params["_idc","","_label","_className"];
+    _x params["_idc","","_label","_className",["_onCreateCallback", nil, [{}]]];
 
     private _control = _display ctrlCreate[_className, _idc, _tabHostCtrl];
+
+    if !(isNil "_onCreateCallback") then {
+        [_onCreateCallback, [_display, _control, _idc]] call CBA_fnc_execNextFrame;
+    };
 
     _control setVariable[QGVAR(label), _label];
     _control ctrlSetFade 1;
