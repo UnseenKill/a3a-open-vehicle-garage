@@ -38,6 +38,7 @@ private _width = UI_GRID_W;
 private _xPos = 8 * UI_GRID_W;
 private _controls = _display getVariable QGVAR(controls);
 private _hostGrp = _controls get "hostGrpMiniButtons";
+private _buttons = createHashMap;
 
 [_miniButtons, 1, { _x }] call EFUNC(util,sortAndApply) apply {
     SUB(_xPos,_width);
@@ -46,6 +47,7 @@ private _hostGrp = _controls get "hostGrpMiniButtons";
 
     private _control = _display ctrlCreate[QGVAR(RscButtonMini), _idc, _hostGrp];
 
+    _buttons set[_idc, _control];
     _control setVariable [QGVAR(callback), _callback];
 
     _control ctrlSetPositionX _xPos;
@@ -57,5 +59,7 @@ private _hostGrp = _controls get "hostGrpMiniButtons";
         call(_control getVariable QGVAR(callback));
     }];
 };
+
+_display setVariable[QGVAR(miniButtons), _buttons];
 
 nil;
