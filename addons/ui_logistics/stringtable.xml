@@ -57,10 +57,6 @@
             <English>Garage contains at least one vehicle that has repair capability.</English>
             <German>Die Garage enthält mindestens ein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_Tab_Label">
-            <English>Logistics</English>
-            <German>Logistik</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Rearmed_Message">
             <English>Vehicle rearmed</English>
             <German>Fahrzeug nachgeladen</German>
