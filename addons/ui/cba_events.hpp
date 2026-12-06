@@ -154,7 +154,9 @@
             2: tabLabel - Tab label <STRING>
             3: tabControlHostClass - Tab control content class <CONTROL>
             4: onCreateCallback - (optional) Callback to execute when the tab
-                control is created (signature: void callback(control, idc)) <CODE>
+                control is created (signature: void callback(dialog, control, idc)) <CODE>
+            5: onActivateCallback - (optional) Callback to execute when the tab
+                control is activated (signature: void callback(display, control)) <CODE>
 
     Parameters:
         0: tabControls - Tab control host info array <ARRAY>

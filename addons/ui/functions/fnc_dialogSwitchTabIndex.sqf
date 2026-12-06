@@ -40,10 +40,15 @@ if !(isNil "_result") exitWith {
     LOG_1("Tab switch to #%1 prevented by event handler",_tabIndex);
 };
 
+if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
+    LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
+    [_display, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onActivateCallback));
+};
+
 _tabHosts apply {
     private _isActive = (_x isEqualTo _tabHostCtrl);
     _x setVariable[QGVAR(isActiveTab), _isActive];
-    _x ctrlSetFade(parseNumber(!_isActive));
+    _x ctrlSetFade parseNumber(!_isActive);
     _x ctrlCommit 0.25;
 
     if !(_isActive) then {

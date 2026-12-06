@@ -69,10 +69,6 @@
             <English>Waiting for server to send vehicle list...</English>
             <German>Warte darauf, dass der Server die Fahrzeugliste sendet...</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_TabCustomize_PipDisabledHint_Label">
-            <English>\n\n\n\nPicture-in-picture is disabled in settings.\nYou won't see a preview, but you can still customize your vehicle.</English>
-            <German>\n\n\n\nBild-in-Bild ist in den Einstellungen deaktiviert.\nDu wirst keine Vorschau sehen, kannst dein Fahrzeug aber trotzdem anpassen.</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TabPylons_Presets_Label">
             <English>Use Preset</English>
             <German>Vorgabe benutzen</German>

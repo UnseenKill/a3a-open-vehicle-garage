@@ -5,6 +5,10 @@
             <English>A3OVG - UI Component (Customize)</English>
             <German>A3OVG - Benutzeroberfläche (Anpassen)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Customize_PipDisabledHint_Label">
+            <English>\n\n\n\nPicture-in-picture is disabled in settings.\nYou won't see a preview, but you can still customize your vehicle.</English>
+            <German>\n\n\n\nBild-in-Bild ist in den Einstellungen deaktiviert.\nDu wirst keine Vorschau sehen, kannst dein Fahrzeug aber trotzdem anpassen.</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Customize_Tab_Label">
             <English>Customize</English>
             <German>Anpassen</German>

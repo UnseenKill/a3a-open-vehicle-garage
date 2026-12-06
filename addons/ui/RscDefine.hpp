@@ -13,6 +13,7 @@
 #define UI_DIALOG_POS_X -0.5
 #define UI_DIALOG_POS_Y -0.25
 #define UI_FONT_SIZE_NORMAL (UI_GRID_H * 0.8)
+#define UI_FONT_SIZE_LARGE (UI_GRID_H * 1.2)
 #define UI_FULL_WIDTH 2
 #define UI_FULL_HEIGHT 1.5
 #define UI_GRID_W (0.025 * safeZoneW)
