@@ -111,7 +111,6 @@ class GVAR(Dialog) {
                 };
 
                 class MainControlHost: RscControlsGroup {
-                    idc = IDC_RSCGARAGEDIALOG_GROUP_MAIN;
                     x = QUOTE(UI_PADDING_X);
                     y = QUOTE(UI_LINE_HEIGHT + UI_PADDING_Y);
                     w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);
