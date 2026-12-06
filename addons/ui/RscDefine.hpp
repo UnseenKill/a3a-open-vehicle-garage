@@ -24,8 +24,10 @@
 #define UI_TABHOSTCTL_WIDTH (UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W)
 #define UI_TABHOSTCTL_HEIGHT (UI_FULL_HEIGHT - 3 * UI_LINE_HEIGHT - UI_GRID_H - 3 * UI_PADDING_Y)
 
-#define FONT_DEFAULT font = "PuristaMedium"
-#define FONT_DEFAULT_BOLD font = "PuristaSemibold"
+#define FONT_NAME_DEFAULT "PuristaMedium"
+#define FONT_DEFAULT font = FONT_NAME_DEFAULT
+#define FONT_NAME_DEFAULT_BOLD "PuristaSemibold"
+#define FONT_DEFAULT_BOLD font = FONT_NAME_DEFAULT_BOLD
 
 // Color macros to get colors from profileNamespace
 #define PRGB(name,alpha) {\

@@ -17,6 +17,22 @@
             <English>Repair Vehicle</English>
             <German>Fahrzeug reparieren</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRearm_Label">
+            <English>Can rearm vehicles</English>
+            <German>Fz. nachladen möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRearm_Tooltip">
+            <English>Garage contains at least one vehicle that's an ammo source.</English>
+            <German>Die Garage enthält mindestens ein Fahrzeug, das eine Munitionsquelle ist.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRepair_Label">
+            <English>Can repair vehicles</English>
+            <German>Fz. reparieren möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRepair_Tooltip">
+            <English>Garage contains at least one vehicle that has repair capability.</English>
+            <German>Die Garage enthält mindestens ein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Logistics_Tab_Label">
             <English>Logistics</English>
             <German>Logistik</German>
