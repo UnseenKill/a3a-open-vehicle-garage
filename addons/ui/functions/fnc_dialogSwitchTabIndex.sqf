@@ -28,6 +28,10 @@ if !assert(params[
     ["_tabIndex", nil, [0]]
 ]) exitWith {};
 
+A3OVG_DUMP_TRACE();
+
+_display setVariable[QGVAR(currentTabIndex), _tabIndex];
+
 private _tabHosts = _display getVariable QGVAR(tabHosts);
 private _tabHostCtrl = _tabHosts select _tabIndex;
 private _disable = [];
@@ -53,6 +57,7 @@ waitUntil { ctrlCommitted _tabHostCtrl };
 
 _disable apply { _x ctrlEnable false };
 _tabHostCtrl ctrlEnable true;
+_tabHostCtrl ctrlShow true;
 
 [A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
 ctrlSetFocus _tabHostCtrl;
