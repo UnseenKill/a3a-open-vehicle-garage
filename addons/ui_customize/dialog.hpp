@@ -79,29 +79,35 @@ class GVAR(TabControl): RscControlsGroup {
             };
         };
 
-/*
-        class ComponentsFrame: GVAR(RscFrame) {
-            x = QUOTE(safeZoneW * 0.45 - pixelW * 16);
-            w = QUOTE(safeZoneW * 0.15 - pixelW * 16);
-            h = QUOTE(lineHeight * 15 + pixelH * 16);
-            text = CSTRING(GarageDialog_TabPreview_Components_Label);
-        };
-
-        class ComponentsControlGroup: RscControlsGroup {
-            x = QUOTE(safeZoneW * 0.45);
-            y = QUOTE(lineHeight);
-            w = QUOTE(safeZoneW * 0.15 - pixelW * 32);
-            h = QUOTE(lineHeight * 15);
+        class ComponentsGroup: RscControlsGroup {
+            idc = IDC_RSCGARAGEDIALOG_GROUP_COMPONENTS;
+            x = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W + UI_PADDING_X);
+            w = QUOTE(6 * UI_GRID_W - UI_PADDING_X);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
 
             class Controls {
-                class BG: RscText {
-                    w = QUOTE(safeZoneW * 0.15 - pixelW * 32);
-                    h = QUOTE(lineHeight);
-                    colorBackground[] = {1, 0, 0, 0.5};
-                    deletable = 1;
+                class ComponentsFrame: GVAR(RscFrame) {
+                    w = QUOTE(6 * UI_GRID_W - UI_PADDING_X);
+                    h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
+                    text = CSTRING(Components_Label);
+                };
+
+                class ComponentsControlGroup: RscControlsGroup {
+                    x = QUOTE(UI_PADDING_X);
+                    y = QUOTE(UI_GRID_H);
+                    w = QUOTE(6 * UI_GRID_W - 3 * UI_PADDING_X);
+                    h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_GRID_H - UI_PADDING_Y);
+
+                    class Controls {
+                        class BG: RscText {
+                            w = QUOTE(6 * UI_GRID_W - 3 * UI_PADDING_X);
+                            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_GRID_H - UI_PADDING_Y);
+                            colorBackground[] = {1, 0, 0, 0.5};
+                            deletable = 1;
+                        };
+                    };
                 };
             };
         };
-*/
     };
 };
