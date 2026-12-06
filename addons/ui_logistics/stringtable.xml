@@ -17,19 +17,35 @@
             <English>Repair Vehicle</English>
             <German>Fahrzeug reparieren</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRearm_Label">
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmImpossible_Label">
+            <English>Cannot rearm vehicles</English>
+            <German>Fz. nachladen nicht möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmImpossible_Tooltip">
+            <English>Garage contains no vehicle that's an ammo source.</English>
+            <German>Die Garage enthält kein Fahrzeug, das eine Munitionsquelle ist.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmPossible_Label">
             <English>Can rearm vehicles</English>
             <German>Fz. nachladen möglich</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRearm_Tooltip">
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmPossible_Tooltip">
             <English>Garage contains at least one vehicle that's an ammo source.</English>
             <German>Die Garage enthält mindestens ein Fahrzeug, das eine Munitionsquelle ist.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRepair_Label">
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairImpossible_Label">
+            <English>Cannot repair vehicles</English>
+            <German>Fz. reparieren nicht möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairImpossible_Tooltip">
+            <English>Garage contains no vehicle that has repair capability.</English>
+            <German>Die Garage enthält kein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairPossible_Label">
             <English>Can repair vehicles</English>
             <German>Fz. reparieren möglich</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_CanRepair_Tooltip">
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairPossible_Tooltip">
             <English>Garage contains at least one vehicle that has repair capability.</English>
             <German>Die Garage enthält mindestens ein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
         </Key>

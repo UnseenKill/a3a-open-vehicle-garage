@@ -32,37 +32,38 @@ if !assert(!isNull _dialog) exitWith {};
 
 private _garage = _dialog getVariable QEGVAR(ui,garage);
 private _tabHost = _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_RESOURCE;
+private _statusTexts = [];
+private _statusToolTips = [];
 
-private["_control","_text","_check"];
+[
+    [A3OVG_RESUPPLY_AMMO, [[LSTRING(ResourceBar_RearmImpossible_Label), LSTRING(ResourceBar_RearmImpossible_Tooltip)], [LSTRING(ResourceBar_RearmPossible_Label), LSTRING(ResourceBar_RearmPossible_Tooltip)]]],
+    [A3OVG_RESUPPLY_REPAIR, [[LSTRING(ResourceBar_RepairImpossible_Label), LSTRING(ResourceBar_RepairImpossible_Tooltip)], [LSTRING(ResourceBar_RepairPossible_Label), LSTRING(ResourceBar_RepairPossible_Tooltip)]]]
+] apply {
+    _x params["_resupplyType", "_labels"];
 
-// Rearm
-_control = _dialog ctrlCreate["RscStructuredText", -1, _tabHost];
-_text = [];
-_check = [QPATHTOEF(ui,icons\checks-red.paa), QPATHTOEF(ui,icons\checks-green.paa)] select(_garage call["canResupply", [A3OVG_RESUPPLY_AMMO]]);
+    _statusTexts pushBack parseText "&#160;&#160;&#160;";
 
-_text pushBack image _check;
-_text pushBack parseText "&#160;";
-_text pushBack parseText format[QUOTE(<t>%1</t>), LLSTRING(ResourceBar_CanRearm_Label)];
+    private _canResupply = _garage call["canResupply", [_resupplyType]];
+    private _check = [QPATHTOEF(ui,icons\checks-red.paa), QPATHTOEF(ui,icons\checks-green.paa)] select _canResupply;
+    private _statusLabels = _labels select _canResupply;
 
-_control ctrlSetPosition[0, 0, 6 * UI_GRID_W, UI_GRID_H];
+    _statusLabels params["_text", "_tooltip"];
+
+    _statusTexts pushBack image _check;
+    _statusTexts pushBack parseText "&#160;";
+    _statusTexts pushBack parseText format[QUOTE(<t>%1</t>), localize _text];
+    _statusToolTips pushBack localize _tooltip;
+};
+
+// Remove first padding
+_statusTexts deleteAt 0;
+
+// Create common control
+private _control = _dialog ctrlCreate["RscStructuredText", -1, _tabHost];
+_control ctrlSetPosition[0, 0, 12 * UI_GRID_W, UI_GRID_H];
 _control ctrlCommit 0;
 _control ctrlSetFont FONT_NAME_DEFAULT;
-_control ctrlSetStructuredText composeText _text;
-_control ctrlSetTooltip LLSTRING(ResourceBar_CanRearm_Tooltip);
-
-// Repair
-_control = _dialog ctrlCreate["RscStructuredText", -1, _tabHost];
-_text = [];
-_check = [QPATHTOEF(ui,icons\checks-red.paa), QPATHTOEF(ui,icons\checks-green.paa)] select(_garage call["canResupply", [A3OVG_RESUPPLY_REPAIR]]);
-
-_text pushBack image _check;
-_text pushBack parseText "&#160;";
-_text pushBack parseText format[QUOTE(<t>%1</t>), LLSTRING(ResourceBar_CanRepair_Label)];
-
-_control ctrlSetPosition[6 * UI_GRID_W, 0, 6 * UI_GRID_W, UI_GRID_H];
-_control ctrlCommit 0;
-_control ctrlSetFont FONT_NAME_DEFAULT;
-_control ctrlSetStructuredText composeText _text;
-_control ctrlSetTooltip LLSTRING(ResourceBar_CanRepair_Tooltip);
+_control ctrlSetStructuredText composeText _statusTexts;
+_control ctrlSetTooltip(_statusToolTips joinString endl);
 
 nil;
