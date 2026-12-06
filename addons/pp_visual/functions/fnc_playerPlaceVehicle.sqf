@@ -65,6 +65,7 @@ _vehicle enableSimulation false;
 _vehicle allowDamage false;
 _vehicle lockInventory true;
 _vehicle lock true;
+_vehicle setPhysicsCollisionFlag false;
 _vehicle setPosATL [0,0,1000];
 _vehicle setVectorUp [0,0,1];
 _vehicle setDir 0;
@@ -133,7 +134,10 @@ _events pushBack["KeyUp", _display displayAddEventHandler["KeyUp", {
 
 GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     if isNil(QGVAR(placeVehicle)) exitWith {
-        GVAR(collisions) apply { [_x, []] call EFUNC(util,setObjectColor) };
+        GVAR(collisions) apply {
+            [_x, []] call EFUNC(util,setObjectColor);
+            [_x, nil, true] call EFUNC(util,enableCollision);
+        };
     };
 
     GVAR(position) = screenToWorld[0.5, 0.5];
@@ -159,11 +163,18 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
     };
 
+    // keep vehicle PhysX sleeping while we're still in placement ui;
+    // should be automatically "awakened" by the engine when we enable simulation (or after some time)
+    _vehicle awake false;
+
     _vehicle setVariable[QGVAR(dir), getDir _vehicle];
     _vehicle setVariable[QGVAR(pos), getPosATL _vehicle];
     _vehicle setVariable[QGVAR(vdup), [vectorDir _vehicle, vectorUp _vehicle]];
 
-    GVAR(collisions) apply { [_x, []] call EFUNC(util,setObjectColor) };
+    GVAR(collisions) apply { 
+        [_x, []] call EFUNC(util,setObjectColor);
+        [_vehicle, _x, true] call EFUNC(util,enableCollision);
+    };
     GVAR(paintBBs) = GVAR(paintBBs) - GVAR(collisions);
     GVAR(collisions) = [];
 
@@ -232,6 +243,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
                 GVAR(collisions) pushBack _collider;
                 GVAR(paintBBs) pushBackUnique _collider;
                 [_collider, [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
+                [_vehicle, _collider, false] call EFUNC(util,enableCollision);
             };
         };
     };
@@ -241,8 +253,10 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
         if !GVAR(validPlacement) then {
             [GVAR(placeVehicle), [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
+            [_vehicle, nil, false] call EFUNC(util,enableCollision);
         } else {
             [GVAR(placeVehicle), []] call EFUNC(util,setObjectColor);
+            [_vehicle, nil, true] call EFUNC(util,enableCollision);
         };
     };
 }];

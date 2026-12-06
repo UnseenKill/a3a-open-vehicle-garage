@@ -1,6 +1,7 @@
 PREP(adjustDIK);
 PREP(bbCollides);
 PREP(broadcastEvent);
+PREP(enableCollision);
 PREP(getClassModInfo);
 PREP(getParentMethod);
 PREP(interpolateColor);
