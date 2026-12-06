@@ -55,6 +55,8 @@ if !assert(!(_uiEvent in _events)) exitWith {
 
 _events set[_uiEvent, _cbaEvent];
 
+TRACE_3(QFUNC(ctrlTieEventToEvent),_idcOrControl,_uiEvent,_cbaEvent);
+
 _idcOrControl ctrlAddEventHandler[_uiEvent, {
     params["_control"];
     private _events = _control getVariable QGVAR(tiedEvents);

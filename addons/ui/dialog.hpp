@@ -176,12 +176,6 @@ class GVAR(Dialog) {
                             h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
 
                             class Controls {
-                                /*class BG: RscText {
-                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
-                                    colorBackground[] = {0,0,0,0.4};
-                                };*/
-
                                 class TabButtonsControlHost: RscControlsGroup {
                                     w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H);
@@ -195,6 +189,7 @@ class GVAR(Dialog) {
                                             columns = UI_TAB_BUTTONS_MAX;
                                             strings[] = {};
                                             colorSelectedBg[] = PRGB(GUI_BCG_RGB,1);
+                                            FONT_DEFAULT;
                                         };
                                     };
                                 };

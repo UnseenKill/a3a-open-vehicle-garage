@@ -26,7 +26,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(dialogOnEventVehicleSelectionChanged),_this);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventVehicleSelectionChanged),_display);
 
 private _vehicle = param[0, nil];
 
@@ -34,6 +34,10 @@ if !(isNil "_vehicle") then {
     [true] call FUNC(dialogUpdateUI);
 } else {
     [false, false] call FUNC(dialogUpdateUI);
+};
+
+if (isNil { _display getVariable QGVAR(currentTabIndex) }) then {
+    [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [0]] call EFUNC(core,localEvent);
 };
 
 nil;

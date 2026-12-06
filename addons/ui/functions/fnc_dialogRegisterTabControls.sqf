@@ -49,7 +49,7 @@ private _tabHosts = [_tabControls, 1, { _x }] call EFUNC(util,sortAndApply) appl
     _control;
 };
 
-_display setVariable[QGVAR(tabHosts), [_display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT] + _tabHosts];
+_display setVariable[QGVAR(tabHosts), _tabHosts + [_display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT]];
 
 /*
 for "_n" from 0 to 10 do {

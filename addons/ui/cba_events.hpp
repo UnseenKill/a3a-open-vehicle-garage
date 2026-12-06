@@ -67,6 +67,19 @@
 #define A3OVG_EVENT_UI_DIALOG_UPDATE_UI QUOTE(TRIPLES(a3ovg_ui,event,dialogUpdateUI))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_LIST_TAB_BUTTONS_CHANGED
+        Triggered when the list tab buttons selection changes.
+
+    Parameters:
+        0: control - Tab selection toolbox control <CONTROL>
+        1: tabIndex - Index of the selected tab <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_LIST_TAB_BUTTONS_CHANGED QUOTE(TRIPLES(a3ovg_ui,event,listTabButtonsChanged))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_PUSHSTATUS
         Triggered to push a status message to status bar
 
@@ -91,6 +104,18 @@
         Client-Client
 ------------------------------------------- */
 #define A3OVG_EVENT_UI_RENDER_TAB_BUTTONS QUOTE(TRIPLES(a3ovg_ui,event,renderTabButtons))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_SELECT_TAB_INDEX
+        Triggered to select a specific tab index.
+
+    Parameters:
+        0: tabIndex - Index of the tab to select <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_SELECT_TAB_INDEX QUOTE(TRIPLES(a3ovg_ui,event,selectTabIndex))
 
 /* -------------------------------------------
     Event: A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS
@@ -138,6 +163,35 @@
         Client-Client
 ------------------------------------------- */
 #define A3OVG_EVENT_UI_SETUP_REGISTER_TABS QUOTE(TRIPLES(a3ovg_ui,event,setupRegisterTabs))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_TABCHANGED_AFTER
+        Triggered after the active tab has been switched.
+
+    Parameters:
+        0: tabHostCtrl - The tab host control that became active <CONTROL>
+        1: tabIndex - Index of the tab that became active <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_TABCHANGED_AFTER QUOTE(TRIPLES(a3ovg_ui,event,tabChangedAfter))
+
+/* -------------------------------------------
+    Event: A3OVG_EVENT_UI_TABCHANGED_BEFORE
+        Triggered before the active tab is switched.
+
+        Used as a "result event". Tabs will not be switched once the first
+        subscriber returns a non-nil value.
+
+    Parameters:
+        0: tabHostCtrl - The tab host control that became active <CONTROL>
+        1: tabIndex - Index of the tab that became active <NUMBER>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_TABCHANGED_BEFORE QUOTE(TRIPLES(a3ovg_ui,event,tabChangedBefore))
 
 /* -------------------------------------------
     Event: A3OVG_EVENT_UI_TOCUPDATE

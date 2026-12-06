@@ -18,6 +18,7 @@ PREP(dialogRegisterTabControls);
 PREP(dialogRenderTabButtons);
 PREP(dialogSetLoading);
 PREP(dialogSetup);
+PREP(dialogSwitchTabIndex);
 PREP(dialogTreeOnExpanded);
 PREP(dialogTreeOnLoad);
 PREP(dialogTreeOnSelChanged);
