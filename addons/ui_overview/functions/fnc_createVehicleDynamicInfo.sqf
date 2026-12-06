@@ -40,6 +40,13 @@ ctrlPosition _hostControl params[
     ["_hostHeight", nil, [0]]
 ];
 
+/*
+_ctrl = _display ctrlCreate["RscText", -1, _hostControl];
+_ctrl ctrlSetBackgroundColor[1, 1, 0, 0.5];
+_ctrl ctrlSetPosition[0, 0, _hostWidth, _hostHeight];
+_ctrl ctrlCommit 0;
+*/
+
 if (isNil "_vehicle") exitWith {
     _ctrl = _display ctrlCreate[QEGVAR(ui,RscText), -1, _hostControl];
     _ctrl ctrlSetTextColor[0.8,0,0,1];
@@ -139,7 +146,7 @@ _items apply {
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText(_label + ":");
 
-    _ctrl = _display ctrlCreate[[QEGVAR(ui,RscText),"RscEdit"] select _edit, -1, _hostControl];
+    _ctrl = _display ctrlCreate[[QEGVAR(ui,RscText),QGVAR(RscEdit)] select _edit, -1, _hostControl];
     _ctrl ctrlSetPosition[_hostWidth / 5, _line * UI_LINE_HEIGHT, _hostWidth / 5 * 4, UI_LINE_HEIGHT];
     _ctrl ctrlSetFontHeight UI_LINE_HEIGHT;
     _ctrl ctrlCommit 0;

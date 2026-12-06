@@ -1,10 +1,18 @@
 #include "RscDefine.hpp"
 
 FORWARD(RscControlsGroup);
+FORWARD(RscEdit);
 FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscStructuredText);
 FORWARD(RscText);
+
+class GVAR(RscEdit): RscEdit {
+    size = QUOTE(UI_GRID_H - UI_PADDING_Y);
+    sizeEx = QUOTE(UI_GRID_H - UI_PADDING_Y);
+    style = ST_NO_RECT;
+    font = "EtelkaMonospacePro";
+};
 
 class GVAR(TabControl): RscControlsGroup {
     w = QUOTE(UI_TABHOSTCTL_WIDTH);
@@ -52,9 +60,9 @@ class GVAR(TabControl): RscControlsGroup {
 
         class VehicleDynamicText: RscControlsGroup {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST;
-            y = QUOTE(8 * UI_GRID_H + UI_PADDING_Y);
+            y = QUOTE(8 * UI_LINE_HEIGHT + UI_PADDING_Y);
             w = QUOTE(UI_TABHOSTCTL_WIDTH);
-            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_GRID_H - UI_PADDING_Y);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_PADDING_Y);
             sizeEx = QUOTE(safeZoneH * 0.02);
         };
     };
