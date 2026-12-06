@@ -1,4 +1,8 @@
 class CfgSounds {
+    class GVAR(StatusBarNotification) {
+        sound[] = {QPATHTOF(sounds\00-status-notification.wss),0.5,1};
+        titles[] = {};
+    };
     class GVAR(Refuel) {
         sound[] = {"A3\Sounds_F\sfx\UI\vehicles\Vehicle_Refuel.wss",0.5,0.2};
         titles[] = {};

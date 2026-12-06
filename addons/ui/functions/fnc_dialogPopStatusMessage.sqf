@@ -58,6 +58,8 @@ if (_stack isEqualTo []) then {
 };
 #endif // __A3OVG_PRODUCTION__
 
+// TODO: CBA setting
+//playSound QGVAR(StatusBarNotification);
 _statusBar select _index ctrlSetText _message;
 
 if (_isError) then {
