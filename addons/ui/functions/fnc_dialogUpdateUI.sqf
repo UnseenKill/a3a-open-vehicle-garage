@@ -41,11 +41,11 @@ if (_queueUpdate) exitWith {
         [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
     };
 
-    GVAR(delayUpdateUI) = [diag_frameNo + 3, _this];
+    GVAR(delayUpdateUI) = [diag_frameNo + 5, _this];
 };
 
 GVAR(delayUpdateUI) params["_frame","_args"];
-if (_frame < diag_frameNo) exitWith {
+if (_frame > diag_frameNo) exitWith {
     [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
 };
 
