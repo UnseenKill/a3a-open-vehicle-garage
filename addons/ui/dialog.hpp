@@ -78,143 +78,138 @@ class GVAR(Dialog) {
     ONUNLOAD(QUOTE(call FUNC(dialogOnUnload)));
 
     class Controls {
-        class AllControls: RscControlsGroup {
-            x = -0.5;
-            y = -0.25;
+        class Background: GVAR(RscTextBackground) {
+            x = UI_DIALOG_POS_X;
+            y = UI_DIALOG_POS_Y;
             w = QUOTE(UI_FULL_WIDTH);
             h = QUOTE(UI_FULL_HEIGHT);
+        };
+
+        class TitleControlHost: RscControlsGroup {
+            x = UI_DIALOG_POS_X;
+            y = UI_DIALOG_POS_Y;
+            w = QUOTE(UI_FULL_WIDTH);
+            h = QUOTE(UI_LINE_HEIGHT);
 
             class Controls {
-                class Background: GVAR(RscTextBackground) {
-                    w = QUOTE(UI_FULL_WIDTH);
-                    h = QUOTE(UI_FULL_HEIGHT);
+                class Title: GVAR(RscTitleBar) {
+                    text = CSTRING(GarageDialog_TitleMain_Label);
+                    moving = 1;
+                    FONT_DEFAULT_BOLD;
                 };
 
-                class TitleControlHost: RscControlsGroup {
-                    w = QUOTE(UI_FULL_WIDTH);
-                    h = QUOTE(UI_LINE_HEIGHT);
+                class Branding: GVAR(RscTitleBar) {
+                    text = CSTRING(GarageDialog_TitlePoweredBy_Label);
+                    x = 1;
+                    w = 1;
+                    style = QUOTE(ST_RIGHT);
+                };
+            };
+        };
+
+        class MainControlHost: RscControlsGroup {
+            x = QUOTE(UI_DIALOG_POS_X + UI_PADDING_X);
+            y = QUOTE(UI_DIALOG_POS_Y + UI_LINE_HEIGHT + UI_PADDING_Y);
+            w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);
+            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+
+            class Controls {
+                class PanelLeft: RscControlsGroup {
+                    w = QUOTE(8 * UI_GRID_W);
+                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
 
                     class Controls {
-                        class Title: GVAR(RscTitleBar) {
-                            text = CSTRING(GarageDialog_TitleMain_Label);
-                            moving = 1;
-                            FONT_DEFAULT_BOLD;
+                        class PanelTitle: GVAR(RscTextTitle) {
+                            text = CSTRING(GarageDialog_PanelLeftTitle_Label);
+                            w = QUOTE(8 * UI_GRID_W);
+                            h = QUOTE(UI_GRID_H);
                         };
 
-                        class Branding: GVAR(RscTitleBar) {
-                            text = CSTRING(GarageDialog_TitlePoweredBy_Label);
-                            x = 1;
-                            w = 1;
-                            style = QUOTE(ST_RIGHT);
+                        class MiniButtons: RscControlsGroup {
+                            idc = IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST;
+                            y = QUOTE(UI_GRID_H + UI_PADDING_Y);
+                            w = QUOTE(8 * UI_GRID_W);
+                            h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
+                        };
+
+                        class VehicleList: RscTree {
+                            idc = IDC_RSCGARAGEDIALOG_LIST_VEHICLES;
+                            y = QUOTE(2 * UI_GRID_H + 4 * UI_PADDING_Y);
+                            w = QUOTE(8 * UI_GRID_W);
+                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 7 * UI_PADDING_Y - 3 * UI_GRID_H);
+                            colorBackground[] = {0,0,0,0.4};
+                            ONLOAD(QUOTE(call FUNC(dialogTreeOnLoad)));
+                        };
+
+                        class Buttons: RscControlsGroup {
+                            idc = IDC_RSCGARAGEDIALOG_GROUP_BUTTONS;
+                            y = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y - UI_GRID_H);
+                            w = QUOTE(8 * UI_GRID_W);
+                            h = QUOTE(UI_GRID_H);
+
+                            class Controls {
+                                class ButtonSpawn: GVAR(RscButtonDefault) {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_SPAWN;
+                                    text = CSTRING(GarageDialog_BtnSpawn_Label);
+                                    w = QUOTE(4 * UI_GRID_W - 0.5 * UI_PADDING_X);
+                                    h = QUOTE(UI_GRID_H);
+                                };
+
+                                class ButtonLock: ButtonSpawn {
+                                    idc = IDC_RSCGARAGEDIALOG_BTN_LOCK;
+                                    text = CSTRING(GarageDialog_BtnLock_Label);
+                                    tooltip = CSTRING(GarageDialog_BtnLock_Tooltip);
+                                    x = QUOTE(4 * UI_GRID_W + 0.5 * UI_PADDING_X);
+                                };
+                            };
                         };
                     };
                 };
 
-                class MainControlHost: RscControlsGroup {
-                    x = QUOTE(UI_PADDING_X);
-                    y = QUOTE(UI_LINE_HEIGHT + UI_PADDING_Y);
-                    w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);
+                class PanelMain: RscControlsGroup {
+                    x = QUOTE(8 * UI_GRID_W + UI_PADDING_X);
+                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
                     h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
 
                     class Controls {
-                        class PanelLeft: RscControlsGroup {
-                            w = QUOTE(8 * UI_GRID_W);
-                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+                        class TabButtonsControlHost: RscControlsGroup {
+                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
+                            h = QUOTE(UI_GRID_H);
 
                             class Controls {
-                                class PanelTitle: GVAR(RscTextTitle) {
-                                    text = CSTRING(GarageDialog_PanelLeftTitle_Label);
-                                    w = QUOTE(8 * UI_GRID_W);
+                                class Tabs: RscToolbox {
+                                    idc = IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS;
+                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
                                     h = QUOTE(UI_GRID_H);
-                                };
-
-                                class MiniButtons: RscControlsGroup {
-                                    idc = IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST;
-                                    y = QUOTE(UI_GRID_H + UI_PADDING_Y);
-                                    w = QUOTE(8 * UI_GRID_W);
-                                    h = QUOTE(UI_GRID_H + 2 * UI_PADDING_Y);
-                                };
-
-                                class VehicleList: RscTree {
-                                    idc = IDC_RSCGARAGEDIALOG_LIST_VEHICLES;
-                                    y = QUOTE(2 * UI_GRID_H + 4 * UI_PADDING_Y);
-                                    w = QUOTE(8 * UI_GRID_W);
-                                    h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 7 * UI_PADDING_Y - 3 * UI_GRID_H);
-                                    colorBackground[] = {0,0,0,0.4};
-                                    ONLOAD(QUOTE(call FUNC(dialogTreeOnLoad)));
-                                };
-
-                                class Buttons: RscControlsGroup {
-                                    idc = IDC_RSCGARAGEDIALOG_GROUP_BUTTONS;
-                                    y = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y - UI_GRID_H);
-                                    w = QUOTE(8 * UI_GRID_W);
-                                    h = QUOTE(UI_GRID_H);
-
-                                    class Controls {
-                                        class ButtonSpawn: GVAR(RscButtonDefault) {
-                                            idc = IDC_RSCGARAGEDIALOG_BTN_SPAWN;
-                                            text = CSTRING(GarageDialog_BtnSpawn_Label);
-                                            w = QUOTE(4 * UI_GRID_W - 0.5 * UI_PADDING_X);
-                                            h = QUOTE(UI_GRID_H);
-                                        };
-
-                                        class ButtonLock: ButtonSpawn {
-                                            idc = IDC_RSCGARAGEDIALOG_BTN_LOCK;
-                                            text = CSTRING(GarageDialog_BtnLock_Label);
-                                            tooltip = CSTRING(GarageDialog_BtnLock_Tooltip);
-                                            x = QUOTE(4 * UI_GRID_W + 0.5 * UI_PADDING_X);
-                                        };
-                                    };
+                                    rows = 1;
+                                    columns = UI_TAB_BUTTONS_MAX;
+                                    strings[] = {};
+                                    colorSelectedBg[] = PRGB(GUI_BCG_RGB,1);
+                                    FONT_DEFAULT;
                                 };
                             };
                         };
 
-                        class PanelMain: RscControlsGroup {
-                            x = QUOTE(8 * UI_GRID_W + UI_PADDING_X);
-                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                            h = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y);
+                        class TabHostControlHost: RscControlsGroup {
+                            idc = IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
+                            y = QUOTE(UI_GRID_H + UI_PADDING_Y);
+                            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+                            h = QUOTE(UI_TABHOSTCTL_HEIGHT);
 
                             class Controls {
-                                class TabButtonsControlHost: RscControlsGroup {
-                                    w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                                    h = QUOTE(UI_GRID_H);
-
-                                    class Controls {
-                                        class Tabs: RscToolbox {
-                                            idc = IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS;
-                                            w = QUOTE(UI_FULL_WIDTH - 3 * UI_PADDING_X - 8 * UI_GRID_W);
-                                            h = QUOTE(UI_GRID_H);
-                                            rows = 1;
-                                            columns = UI_TAB_BUTTONS_MAX;
-                                            strings[] = {};
-                                            colorSelectedBg[] = PRGB(GUI_BCG_RGB,1);
-                                            FONT_DEFAULT;
-                                        };
-                                    };
-                                };
-
-                                class TabHostControlHost: RscControlsGroup {
-                                    idc = IDC_RSCGARAGEDIALOG_GROUP_TABHOST;
-                                    y = QUOTE(UI_GRID_H + UI_PADDING_Y);
+                                class TabWait: RscControlsGroup {
+                                    idc = IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT;
+                                    fade = 1;
                                     w = QUOTE(UI_TABHOSTCTL_WIDTH);
                                     h = QUOTE(UI_TABHOSTCTL_HEIGHT);
 
                                     class Controls {
-                                        class TabWait: RscControlsGroup {
-                                            idc = IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT;
-                                            fade = 1;
-                                            w = QUOTE(UI_TABHOSTCTL_WIDTH);
-                                            h = QUOTE(UI_TABHOSTCTL_HEIGHT);
-
-                                            class Controls {
-                                                class Hourglass: RscPictureKeepAspect {
-                                                    text = "\z\a3ovg\addons\ui\icons\wait-large-hourglass.paa";
-                                                    x = QUOTE(safeZoneW * 0.2);
-                                                    y = QUOTE(safeZoneH * 0.2);
-                                                    w = QUOTE(safeZoneW * 0.2);
-                                                    h = QUOTE(safeZoneH * 0.2);
-                                                };
-                                            };
+                                        class Hourglass: RscPictureKeepAspect {
+                                            text = "\z\a3ovg\addons\ui\icons\wait-large-hourglass.paa";
+                                            x = QUOTE(safeZoneW * 0.2);
+                                            y = QUOTE(safeZoneH * 0.2);
+                                            w = QUOTE(safeZoneW * 0.2);
+                                            h = QUOTE(safeZoneH * 0.2);
                                         };
                                     };
                                 };
@@ -222,34 +217,34 @@ class GVAR(Dialog) {
                         };
                     };
                 };
+            };
+        };
 
-                class StatusControlHost: RscControlsGroup {
-                    x = 0;
-                    y = QUOTE(UI_FULL_HEIGHT - UI_LINE_HEIGHT);
-                    w = QUOTE(UI_FULL_WIDTH);
+        class StatusControlHost: RscControlsGroup {
+            x = UI_DIALOG_POS_X;
+            y = QUOTE(UI_DIALOG_POS_Y + UI_FULL_HEIGHT - UI_LINE_HEIGHT);
+            w = QUOTE(UI_FULL_WIDTH);
+            h = QUOTE(UI_LINE_HEIGHT);
+
+            class Controls {
+                class StatusBar0: GVAR(RscTitleBar) {
+                    idc = IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0;
+                    w = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W - UI_PADDING_X);
                     h = QUOTE(UI_LINE_HEIGHT);
+                };
 
-                    class Controls {
-                        class StatusBar0: GVAR(RscTitleBar) {
-                            idc = IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0;
-                            w = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W - UI_PADDING_X);
-                            h = QUOTE(UI_LINE_HEIGHT);
-                        };
+                class StatusBar1: StatusBar0 {
+                    idc = IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1;
+                    fade = 1;
+                };
 
-                        class StatusBar1: StatusBar0 {
-                            idc = IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1;
-                            fade = 1;
-                        };
-
-                        class BtnClose: GVAR(RscButtonClose) {
-                            idc = IDC_RSCGARAGEDIALOG_BTN_CLOSE;
-                            text = CSTRING(GarageDialog_BtnClose_Label);
-                            x = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W);
-                            w = QUOTE(4 * UI_GRID_W);
-                            h = QUOTE(UI_LINE_HEIGHT);
-                            action = "closeDialog 0";
-                        };
-                    };
+                class BtnClose: GVAR(RscButtonClose) {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_CLOSE;
+                    text = CSTRING(GarageDialog_BtnClose_Label);
+                    x = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W);
+                    w = QUOTE(4 * UI_GRID_W);
+                    h = QUOTE(UI_LINE_HEIGHT);
+                    action = "closeDialog 0";
                 };
             };
         };
