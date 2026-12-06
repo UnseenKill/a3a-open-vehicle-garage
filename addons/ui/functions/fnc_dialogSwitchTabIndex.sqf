@@ -57,7 +57,6 @@ waitUntil { ctrlCommitted _tabHostCtrl };
 
 _disable apply { _x ctrlEnable false };
 _tabHostCtrl ctrlEnable true;
-_tabHostCtrl ctrlShow true;
 
 [A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
 ctrlSetFocus _tabHostCtrl;
