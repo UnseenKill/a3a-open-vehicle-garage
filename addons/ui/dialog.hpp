@@ -184,6 +184,7 @@ class GVAR(Dialog) {
                                     h = QUOTE(UI_GRID_H);
                                     rows = 1;
                                     columns = UI_TAB_BUTTONS_MAX;
+                                    sizeEx = QUOTE(UI_FONT_SIZE_NORMAL);
                                     strings[] = {};
                                     colorSelectedBg[] = PRGB(GUI_BCG_RGB,1);
                                     FONT_DEFAULT;
