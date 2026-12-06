@@ -28,16 +28,8 @@ if !assert(params[
     ["_selectionPath", nil, [[]]]
 ]) exitWith {};
 
-private _controls = _display getVariable QGVAR(controls);
 private _uuid = _treeView tvData _selectionPath;
 private _show = (count _selectionPath > 1) && { _uuid isNotEqualTo "" };
-
-// TODO: remove
-_controls get "previewVehiclePicture" ctrlShow _show;
-_controls get "previewVehicleName" ctrlShow _show;
-_controls get "previewVehicleCredit" ctrlShow _show;
-_controls get "previewVehicleEditorPreview" ctrlShow _show;
-_controls get "previewVehicleTextHost" ctrlShow _show;
 
 if !(_show) exitWith {
     _display setVariable[QGVAR(vehicle), nil];
