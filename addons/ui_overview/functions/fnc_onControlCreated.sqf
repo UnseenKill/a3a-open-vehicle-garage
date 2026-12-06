@@ -45,7 +45,4 @@ createHashMapFromArray[
     _controls set[_x, _dialog displayCtrl _y];
 };
 
-diag_log text "-------------------------------------------------------";
-_controls apply { diag_log text format ["%1: %2", _x, _y] };
-
 nil;
