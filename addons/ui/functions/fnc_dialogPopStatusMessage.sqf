@@ -58,24 +58,34 @@ if (_stack isEqualTo []) then {
 };
 #endif // __A3OVG_PRODUCTION__
 
-// TODO: CBA setting
-//playSound QGVAR(StatusBarNotification);
-_statusBar select _index ctrlSetText _message;
+private _currentStatusBar = _statusBar select _index;
+private _backgroundColor = ctrlBackgroundColor _currentStatusBar;
+[_currentStatusBar, _backgroundColor] spawn {
+    params["_control","_backgroundColor"];
 
-if (_isError) then {
-    _statusBar select _index ctrlSetTextColor[1, 0.3, 0.15, 1];
-} else {
-    _statusBar select _index ctrlSetTextColor[1, 1, 1, 1];
+    _control ctrlSetBackgroundColor[1, 0.8, 0.8, 1];
+    uiSleep 0.25;
+    _control ctrlSetBackgroundColor _backgroundColor;
 };
 
-_statusBar select _index ctrlSetFade 0;
-_statusBar select _index ctrlCommit 0.15;
+// TODO: CBA setting
+//playSound QGVAR(StatusBarNotification);
+_currentStatusBar ctrlSetText _message;
+
+if (_isError) then {
+    _currentStatusBar ctrlSetTextColor[1, 0.3, 0.15, 1];
+} else {
+    _currentStatusBar ctrlSetTextColor[1, 1, 1, 1];
+};
+
+_currentStatusBar ctrlSetFade 0;
+_currentStatusBar ctrlCommit 0.15;
 _statusBar select (_display getVariable QGVAR(messageIndex)) ctrlSetFade 1;
 _statusBar select (_display getVariable QGVAR(messageIndex)) ctrlCommit 0.15;
 
 if (_displayTime > 0) exitWith {
     // Unshift next message or revert to default status after delay
-    [_displayTime, _statusBar select _index] spawn {
+    [_displayTime, _currentStatusBar] spawn {
         params["_displayTime","_control"];
 
         waitUntil { !(isNull _control) && { ctrlCommitted _control } };
