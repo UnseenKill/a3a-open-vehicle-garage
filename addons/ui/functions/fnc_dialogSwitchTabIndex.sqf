@@ -28,8 +28,6 @@ if !assert(params[
     ["_tabIndex", nil, [0]]
 ]) exitWith {};
 
-A3OVG_DUMP_TRACE();
-
 _display setVariable[QGVAR(currentTabIndex), _tabIndex];
 
 private _tabHosts = _display getVariable QGVAR(tabHosts);
