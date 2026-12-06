@@ -53,6 +53,8 @@ if (_vehicle isEqualType objNull) then {
     _vehicle setOwner 2;
 };
 
+TRACE_2(QFUNC(method_doResupply),_isRealVehicle,_vehicle);
+
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
         if (_isRealVehicle) then {
@@ -82,12 +84,12 @@ switch _type do {
 
         {
             _x params["_className","","_count"];
-            _magazines get _foreachIndex set[2, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
+            _magazines select _foreachIndex set[2, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
         } forEach _magazines;
 
         {
             _x params["","","","_className","_count"];
-            _pylons get _foreachIndex set[4, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
+            _pylons select _foreachIndex set[4, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
         } forEach _pylons;
 
         if (_isRealVehicle) then {
