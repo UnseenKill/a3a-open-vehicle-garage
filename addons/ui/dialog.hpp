@@ -216,6 +216,21 @@ class GVAR(Dialog) {
                                 };
                             };
                         };
+
+                        class ResourceControlHost: RscControlsGroup {
+                            idc = IDC_RSCGARAGEDIALOG_GROUP_RESOURCE;
+                            y = QUOTE(UI_FULL_HEIGHT - 2 * UI_LINE_HEIGHT - 2 * UI_PADDING_Y - UI_GRID_H);
+                            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+                            h = QUOTE(UI_GRID_H);
+
+                            class Controls {
+                                class BG: RscText {
+                                    w = QUOTE(UI_TABHOSTCTL_WIDTH);
+                                    h = QUOTE(UI_GRID_H);
+                                    colorBackground[] = {1,1,0,1};
+                                };
+                            };
+                        };
                     };
                 };
             };
