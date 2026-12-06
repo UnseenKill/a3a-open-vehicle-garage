@@ -40,9 +40,9 @@ if assert(_garage call["canResupply", [_resupplyType, _vehicle]]) then {
 
         // [sound,message]
         private _sounds = createHashMapFromArray[
-            [A3OVG_RESUPPLY_AMMO, [QEGVAR(ui,Rearm), LSTRING(Vehile_Rearmed_Message)]],
-            [A3OVG_RESUPPLY_FUEL, [QEGVAR(ui,Refuel), LSTRING(Vehile_Refueled_Message)]],
-            [A3OVG_RESUPPLY_REPAIR, [QEGVAR(ui,Repair), LSTRING(Vehile_Repaired_Message)]]
+            [A3OVG_RESUPPLY_AMMO, [QEGVAR(ui,Rearm), LSTRING(Vehicle_Rearmed_Message)]],
+            [A3OVG_RESUPPLY_FUEL, [QEGVAR(ui,Refuel), LSTRING(Vehicle_Refueled_Message)]],
+            [A3OVG_RESUPPLY_REPAIR, [QEGVAR(ui,Repair), LSTRING(Vehicle_Repaired_Message)]]
         ];
 
         _sounds get _resupplyType params["_sound","_message"];

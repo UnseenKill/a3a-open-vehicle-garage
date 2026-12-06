@@ -21,15 +21,15 @@
             <English>Logistics</English>
             <German>Logistik</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_Vehile_Rearmed_Message">
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Rearmed_Message">
             <English>Vehicle rearmed</English>
             <German>Fahrzeug nachgeladen</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_Vehile_Refueled_Message">
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Refueled_Message">
             <English>Vehicle refueled</English>
             <German>Fahrzeug betankt</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_Logistics_Vehile_Repaired_Message">
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Repaired_Message">
             <English>Vehicle repaired</English>
             <German>Fahrzeug repariert</German>
         </Key>
