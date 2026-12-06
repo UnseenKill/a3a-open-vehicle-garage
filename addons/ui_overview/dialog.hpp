@@ -8,8 +8,7 @@ FORWARD(RscStructuredText);
 FORWARD(RscText);
 
 class GVAR(RscEdit): RscEdit {
-    size = QUOTE(UI_GRID_H - UI_PADDING_Y);
-    sizeEx = QUOTE(UI_GRID_H - UI_PADDING_Y);
+    canModify = 0;
     style = ST_NO_RECT;
     font = "EtelkaMonospacePro";
 };
