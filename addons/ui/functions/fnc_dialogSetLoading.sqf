@@ -54,8 +54,8 @@ if (_isLoading) then {
     [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,localEvent);
 };
 
-(_tabs select 0) ctrlSetFade([1, 0] select _isLoading);
-(_tabs select 0) ctrlCommit 0.25;
+(_tabs select -1) ctrlSetFade([1, 0] select _isLoading);
+(_tabs select -1) ctrlCommit 0.25;
 
 if (_active != -1) then {
     (_tabs select _active) ctrlSetFade([0, 1] select _isLoading);
