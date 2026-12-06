@@ -25,22 +25,6 @@
             <English>Select Vehicle</English>
             <German>Fahrzeug auswählen</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabCustomize_Label">
-            <English>Customize</English>
-            <German>Anpassen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabDebugAction_Label">
-            <English>Debug</English>
-            <German>Debug</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabOverview_Label">
-            <English>Overview</English>
-            <German>Übersicht</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabPylons_Label">
-            <English>Pylons</English>
-            <German>Pylone</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnUnlock_Label">
             <English>Unlock Vehicle</English>
             <German>Fahrzeug entsperren</German>
@@ -48,34 +32,6 @@
         <Key ID="STR_A3OVG_UI_GarageDialog_PanelLeftTitle_Label">
             <English>Available Vehicles</English>
             <German>Verfügbare Fahrzeuge</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Ammo">
-            <English>Ammunition</English>
-            <German>Munition</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Fuel">
-            <English>Fuel</English>
-            <German>Kraftstoff</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Gauges">
-            <English>Resupply status:</English>
-            <German>Nachschubzustand:</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Repair">
-            <English>Repair</English>
-            <German>Reparatur</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoAmmoVehicles">
-            <English>No rearming vehicles in garage.</English>
-            <German>Keine Aufmunitionierungsfahrzeuge in der Garage.</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoFuelVehicles">
-            <English>No refueling vehicles in garage.</English>
-            <German>Keine Betankungsfahrzeuge in der Garage.</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoRepairVehicles">
-            <English>No repair vehicles in garage.</English>
-            <German>Keine Reparaturfahrzeuge in der Garage.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_CategoryLoading">
             <English>%1 (Loading from server...)</English>

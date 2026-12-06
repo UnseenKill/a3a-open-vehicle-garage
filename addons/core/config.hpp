@@ -54,7 +54,6 @@ class A3OVG_CONFIG_CLASS_BASE {
     class Strings {
         class UI {
             stringsUsed[] = {
-                ECSTRING(UI,GarageDialog_BtnTabDebugAction_Label), // Hidden behind #ifdef, hemtt doesn't pick it up
                 ECSTRING(UI,VehicleGarageDeniedAttachedToSomething),
                 ECSTRING(UI,VehicleGarageDeniedCrewed),
                 ECSTRING(UI,VehicleGarageDeniedDead),

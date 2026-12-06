@@ -30,6 +30,7 @@ if !assert(!isNull _dialog) exitWith {};
 
 [A3OVG_EVENT_UI_DIALOG_UPDATE_UI, LINKFUNC(onUpdateUI)] call EFUNC(ui,subscribeToEvent);
 
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _garage = _dialog getVariable QEGVAR(ui,garage);
 private _tabHost = _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_RESOURCE;
 private _statusTexts = [];
@@ -65,5 +66,41 @@ _control ctrlCommit 0;
 _control ctrlSetFont FONT_NAME_DEFAULT;
 _control ctrlSetStructuredText composeText _statusTexts;
 _control ctrlSetTooltip(_statusToolTips joinString endl);
+
+// Fuel gauge
+private _resupply = _garage call["getResupply", [A3OVG_RESUPPLY_FUEL]];
+private _fuelProgress = _dialog ctrlCreate[QGVAR(RscProgress), -1, _tabHost];
+private _fuelText = _dialog ctrlCreate[QGVAR(RscFuelStatusText), -1, _tabHost];
+
+_controls set["resourcesFuelProgress", _fuelProgress];
+_controls set["resourcesFuelStatusText", _fuelText];
+
+_fuelText ctrlSetPosition[UI_TABHOSTCTL_WIDTH - 8 * UI_GRID_W, 0, 8 * UI_GRID_W, UI_GRID_H];
+_fuelText ctrlSetText LLSTRING(ResourceBar_FuelingImpossible_Label);
+_fuelText ctrlCommit 0;
+
+_fuelProgress progressSetPosition 0.01;
+_fuelProgress ctrlSetPosition[UI_TABHOSTCTL_WIDTH - 8 * UI_GRID_W, 0, 8 * UI_GRID_W, UI_GRID_H];
+_fuelProgress ctrlCommit 0;
+
+if (_resupply get "vehicles" isNotEqualTo []) then {
+    TRACE_1(QFUNC(onDialogLoad),_resupply);
+
+    private _totalCurrent = _resupply get "current";
+    private _totalMax = _resupply get "max";
+    private _isVanilla = _resupply get "vanilla";
+
+    if (_totalMax >= 0) then {
+        _fuelProgress progressSetPosition(_totalCurrent / _totalMax);
+
+        if !(_isVanilla) then {
+            _fuelText ctrlSetTooltip format["%1 / %2l", _totalCurrent, _totalMax];
+        } else {
+            _fuelText ctrlSetText format["%1 (%2%3)", LLSTRING(ResourceBar_Fuel_Label), (100 * progressPosition _fuelProgress) toFixed 0, "%"];
+        };
+    };
+};
+
+_fuelProgress ctrlSetTextColor([progressPosition _fuelProgress, [1,0,0,1], [0,0.8,0,1]] call EFUNC(util,interpolateColor));
 
 nil;

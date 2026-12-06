@@ -14,4 +14,17 @@ class CfgPatches {
     };
 };
 
+FORWARD(RscProgress);
+FORWARD(EGVAR(ui,RscText));
+
+class GVAR(RscFuelStatusText): EGVAR(ui,RscText) {
+    style = ST_CENTER;
+};
+
+class GVAR(RscProgress): RscProgress {
+    colorBar[] = PRGB(GUI_BCG_RGB,0.75);
+    colorFrame[] = {1,1,1,1};
+    onLoad = "(_this # 0) progressSetPosition 0";
+};
+
 #include "CfgEventHandlers.hpp"

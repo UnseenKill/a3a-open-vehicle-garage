@@ -17,6 +17,14 @@
             <English>Repair Vehicle</English>
             <German>Fahrzeug reparieren</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_Fuel_Label">
+            <English>Fuel</English>
+            <German>Kraftstoff</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_FuelingImpossible_Label">
+            <English>Cannot refuel vehicles</English>
+            <German>Fz. betanken nicht möglich</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmImpossible_Label">
             <English>Cannot rearm vehicles</English>
             <German>Fz. nachladen nicht möglich</German>
