@@ -49,6 +49,7 @@ class GVAR(RscButtonMini): RscActivePictureKeepAspect {
 class GVAR(RscText) : RscText {
     h = QUOTE(UI_LINE_HEIGHT);
     sizeEx = QUOTE(UI_FONT_SIZE_NORMAL);
+    FONT_DEFAULT;
 };
 
 class GVAR(RscTextBackground): RscText {
