@@ -42,7 +42,7 @@ createHashMapFromArray[
     ["previewVehicleName", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_NAME],
     ["previewVehicleTextHost", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST]
 ] apply {
-    _controls set[_x, _dialog displayCtrl _idc];
+    _controls set[_x, _dialog displayCtrl _y];
 };
 
 diag_log text "-------------------------------------------------------";
