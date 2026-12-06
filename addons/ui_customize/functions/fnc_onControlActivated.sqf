@@ -55,5 +55,6 @@ private _camera = if !(isNil { uiNamespace getVariable QGVAR(cameraPiP) }) then 
 uiNamespace setVariable[QGVAR(cameraPiP), _camera];
 
 [] call FUNC(updatePreview);
+[_dialog, _tabHostCtrl] call FUNC(updateUI);
 
 nil;

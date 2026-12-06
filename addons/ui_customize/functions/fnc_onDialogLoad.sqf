@@ -29,5 +29,19 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith {};
 
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, LINKFUNC(onDialogUnload)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
+    params[["_vehicle", nil]];
+    _thisArgs params[["_display", nil, [displayNull]]];
+    private _controls = _display getVariable QEGVAR(ui,controls);
+    private _tabHostCtrl = _controls get "customizeTabHostCtrl";
+
+    if (_tabHostCtrl getVariable[QEGVAR(ui,isActiveTab), false]) then {
+        _tabHostCtrl ctrlSetFade parseNumber isNil "_vehicle";
+        _tabHostCtrl ctrlCommit 0;
+    };
+
+    if (isNil "_vehicle") exitWith {};
+    [_display, _tabHostCtrl] call FUNC(updateUI);
+}, [_dialog]] call EFUNC(ui,subscribeToEvent);
 
 nil;

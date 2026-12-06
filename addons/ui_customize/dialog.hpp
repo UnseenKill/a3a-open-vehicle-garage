@@ -1,9 +1,15 @@
 #include "RscDefine.hpp"
 
+FORWARD(EGVAR(ui,RscButtonDefault));
+FORWARD(RscCombo);
 FORWARD(RscControlsGroup);
 FORWARD(RscFrame);
 FORWARD(RscPicture);
 FORWARD(RscText);
+
+class GVAR(RscFrame): RscFrame {
+    sizeEx = QUOTE(0.75 * UI_LINE_HEIGHT);
+};
 
 class GVAR(TabControl): RscControlsGroup {
     w = QUOTE(UI_TABHOSTCTL_WIDTH);
@@ -24,13 +30,78 @@ class GVAR(TabControl): RscControlsGroup {
         class CamPlaceholder: RscPicture {
             idc = IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP;
             w = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W);
-            h = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_LINE_HEIGHT);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
             text = "#(rgb,8,8,3)color(0,0,0,1)";
         };
 
         class CamFrame: RscFrame {
             w = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W);
-            h = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_LINE_HEIGHT);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
         };
+
+        class ColorGroup: RscControlsGroup {
+            idc = IDC_RSCGARAGEDIALOG_GROUP_COLORS;
+            x = QUOTE(UI_PADDING_X);
+            y = QUOTE(UI_TABHOSTCTL_HEIGHT - 7 * UI_LINE_HEIGHT);
+            w = QUOTE(10 * UI_GRID_W);
+            h = QUOTE(3.5 * UI_LINE_HEIGHT);
+
+            class Controls {
+                class ColorFrame: GVAR(RscFrame) {
+                    text = CSTRING(Colors_Label);
+
+                    w = QUOTE(10 * UI_GRID_W);
+                    h = QUOTE(3.5 * UI_LINE_HEIGHT);
+                };
+
+                class ColorDropdown: RscCombo {
+                    idc = IDC_RSCGARAGEDIALOG_COMBO_TAB_PREVIEW_COLORS;
+                    x = QUOTE(2 * UI_PADDING_X);
+                    y = QUOTE(UI_LINE_HEIGHT);
+                    w = QUOTE(10 * UI_GRID_W - 4 * UI_PADDING_X);
+                    h = QUOTE(UI_LINE_HEIGHT);
+                };
+
+                class ColorPreviousBtn: EGVAR(ui,RscButtonDefault) {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_PREVIEW_PREV_COLOR;
+                    text = "<<<";
+                    x = QUOTE(2 * UI_PADDING_X);
+                    y = QUOTE(2 * UI_LINE_HEIGHT + UI_PADDING_Y);
+                    w = QUOTE(3 * UI_GRID_W);
+                    h = QUOTE(UI_LINE_HEIGHT);
+                };
+
+                class ColorNextBtn: ColorPreviousBtn {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_TAB_PREVIEW_NEXT_COLOR;
+                    text = ">>>";
+                    x = QUOTE(7 * UI_GRID_W - 2 * UI_PADDING_X);
+                };
+            };
+        };
+
+/*
+        class ComponentsFrame: GVAR(RscFrame) {
+            x = QUOTE(safeZoneW * 0.45 - pixelW * 16);
+            w = QUOTE(safeZoneW * 0.15 - pixelW * 16);
+            h = QUOTE(lineHeight * 15 + pixelH * 16);
+            text = CSTRING(GarageDialog_TabPreview_Components_Label);
+        };
+
+        class ComponentsControlGroup: RscControlsGroup {
+            x = QUOTE(safeZoneW * 0.45);
+            y = QUOTE(lineHeight);
+            w = QUOTE(safeZoneW * 0.15 - pixelW * 32);
+            h = QUOTE(lineHeight * 15);
+
+            class Controls {
+                class BG: RscText {
+                    w = QUOTE(safeZoneW * 0.15 - pixelW * 32);
+                    h = QUOTE(lineHeight);
+                    colorBackground[] = {1, 0, 0, 0.5};
+                    deletable = 1;
+                };
+            };
+        };
+*/
     };
 };
