@@ -22,7 +22,13 @@ Author:
 ---------------------------------------------------------------------------- */
 A3OVG_UI_FUNCTION_PREAMBLE(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_display);
 
+private _controls = _display getVariable QEGVAR(ui,controls);
 private _vehicle = param[0, nil];
+
+allControls(_controls get "previewTabHostCtrl") apply {
+    _x ctrlShow !(isNil "_vehicle");
+};
+
 if (isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];
@@ -34,8 +40,6 @@ private _class = _data get "class";
 private _config = configFile >> "CfgVehicles" >> _class;
 
 if !assert(isClass _config) exitWith {};
-
-private _controls = _display getVariable QEGVAR(ui,controls);
 
 // Vehicle display name
 private _displayName = [];

@@ -36,6 +36,7 @@ if !assert(!isNull _control) exitWith {};
 private _controls = _dialog getVariable QEGVAR(ui,controls);
 
 createHashMapFromArray[
+    ["previewTabHostCtrl", IDC_RSCGARAGEDIALOG_GROUP_TAB_OVERVIEW],
     ["previewVehicleAuthorLogo", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC],
     ["previewVehicleCredit", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_AUTHOR],
     ["previewVehicleEditorPreview", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC_EDITORPREVIEW],
@@ -44,5 +45,7 @@ createHashMapFromArray[
 ] apply {
     _controls set[_x, _dialog displayCtrl _y];
 };
+
+allControls(_controls get "previewTabHostCtrl") apply { _x ctrlShow false };
 
 nil;
