@@ -98,13 +98,15 @@ _control ctrlAddEventHandler["LBDblClick", {
     private _customization = _previewVehicle getVariable QGVAR(customization);
     private _bisCustomization = [_previewVehicle] call BIS_fnc_getVehicleCustomization;
 
-    if (_customization get _className) then {
+    if (_customization getOrDefault[_className, false]) then {
         _customization set[_className, false];
         _control lnbSetPicture[[_selectedIndex, 0], QPATHTOEF(ui,icons\checkbox-0.paa)];
     } else {
         _customization set[_className, true];
         _control lnbSetPicture[[_selectedIndex, 0], QPATHTOEF(ui,icons\checkbox-1.paa)];
     };
+
+    TRACE_3("LBDblClick",_this,_className,_customization);
 
     _bisCustomization = [_bisCustomization select 0, flatten(_customization apply {
         [_x, parseNumber _y];
