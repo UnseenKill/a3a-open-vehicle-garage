@@ -1,5 +1,6 @@
 #include "RscDefine.hpp"
 
+FORWARD(RscActivePictureKeepAspect);
 FORWARD(EGVAR(ui,RscButtonDefault));
 FORWARD(RscCombo);
 FORWARD(RscControlsGroup);
@@ -35,7 +36,7 @@ class GVAR(TabControl): RscControlsGroup {
             style = QUOTE(ST_MULTI + ST_CENTER);
             text = CSTRING(PipDisabledHint_Label);
             w = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W);
-            h = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_LINE_HEIGHT);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
             sizeEx = QUOTE(UI_FONT_SIZE_LARGE);
             colorBackground[] = {0,0,0,1};
             colorText[] = {1,1,1,1};
@@ -51,6 +52,45 @@ class GVAR(TabControl): RscControlsGroup {
         class CamFrame: RscFrame {
             w = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W);
             h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
+        };
+
+        class CameraButtonsGroup: RscControlsGroup {
+            w = QUOTE(UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
+
+            class Controls {
+                class RotateCCW: RscActivePictureKeepAspect {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_ROTATE_CCW;
+                    text = QPATHTOEF(ui,icons\rotate-ccw.paa);
+                    tooltip = CSTRING(Preview_RotateCCW);
+                    y = QUOTE(UI_TABHOSTCTL_HEIGHT - 10 * UI_LINE_HEIGHT);
+                    w = QUOTE(2 * UI_GRID_W);
+                    h = QUOTE(2 * UI_LINE_HEIGHT);
+                };
+
+                class RotateCW: RotateCCW {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_ROTATE_CW;
+                    text = QPATHTOEF(ui,icons\rotate-cw.paa);
+                    tooltip = CSTRING(Preview_RotateCW);
+                    x = QUOTE(UI_TABHOSTCTL_WIDTH - 8 * UI_GRID_W);
+                };
+
+                class PitchDown: RscActivePictureKeepAspect {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_ROTATE_PITCH_DOWN;
+                    text = QPATHTOEF(ui,icons\rotate-pitch-down.paa);
+                    tooltip = CSTRING(Preview_RotatePitchDown);
+                    x = QUOTE((UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W) / 2 - 2 * UI_GRID_W);
+                    w = QUOTE(2 * UI_GRID_W);
+                    h = QUOTE(2 * UI_LINE_HEIGHT);
+                };
+
+                class PitchUp: PitchDown {
+                    idc = IDC_RSCGARAGEDIALOG_BTN_ROTATE_PITCH_UP;
+                    text = QPATHTOEF(ui,icons\rotate-pitch-up.paa);
+                    tooltip = CSTRING(Preview_RotatePitchUp);
+                    x = QUOTE((UI_TABHOSTCTL_WIDTH - 6 * UI_GRID_W) / 2);
+                };
+            };
         };
 
         class ColorGroup: RscControlsGroup {
