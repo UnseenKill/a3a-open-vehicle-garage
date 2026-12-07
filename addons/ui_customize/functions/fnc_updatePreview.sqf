@@ -26,8 +26,6 @@ private _vehicle = _display getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 if (isNil { uiNamespace getVariable QGVAR(cameraPiP) }) exitWith {};
 
-private _camera = uiNamespace getVariable QGVAR(cameraPiP);
-private _controls = _display getVariable QEGVAR(ui,controls);
 private _previewVehicle = uiNamespace getVariable[QGVAR(previewVehicle), objNull];
 
 if !isNull(_previewVehicle) then {
@@ -48,19 +46,6 @@ _previewVehicle setVectorUp[0, 0, 1];
 
 uiNamespace setVariable[QGVAR(previewVehicle), _previewVehicle];
 
-_controls get "customizePicPip" getVariable QGVAR(camera) params[
-    ["_viewX", nil, [0]],
-    ["_viewY", nil, [0]],
-    ["_viewDist", nil, [0]]
-];
-
-private _bb = 0 boundingBoxReal _previewVehicle;
-private _pos = [[(_bb select 2) * _viewDist, 0, 0], _viewY, 1] call BIS_fnc_rotateVector3D;
-_pos = [_pos, _viewX] call BIS_fnc_rotateVector2D;
-_pos = _previewVehicle modelToWorldWorld _pos;
-
-_camera setPosWorld _pos;
-_camera camSetTarget getPos _previewVehicle;
-_camera camCommit 0;
+[A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, []] call CBA_fnc_localEvent;
 
 nil;

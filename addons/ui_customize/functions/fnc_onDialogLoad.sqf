@@ -28,6 +28,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
+[A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, LINKFUNC(updateCamera)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, LINKFUNC(onDialogUnload)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
     params[["_vehicle", nil]];

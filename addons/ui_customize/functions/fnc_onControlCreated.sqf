@@ -115,4 +115,21 @@ _control ctrlAddEventHandler["LBDblClick", {
     ([_previewVehicle] + _bisCustomization) call BIS_fnc_initVehicle;
 }];
 
+// Rotate buttons
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_ROTATE_CCW ctrlAddEventHandler["ButtonClick", {
+    [A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, [[22.5, 0, 0], 1]] call CBA_fnc_localEvent;
+}];
+
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_ROTATE_CW ctrlAddEventHandler["ButtonClick", {
+    [A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, [[-22.5, 0, 0], 1]] call CBA_fnc_localEvent;
+}];
+
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_ROTATE_PITCH_DOWN ctrlAddEventHandler["ButtonClick", {
+    [A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, [[0, 5, 0], 1]] call CBA_fnc_localEvent;
+}];
+
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_ROTATE_PITCH_UP ctrlAddEventHandler["ButtonClick", {
+    [A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, [[0, -5, 0], 1]] call CBA_fnc_localEvent;
+}];
+
 nil;
