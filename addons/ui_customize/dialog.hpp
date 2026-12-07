@@ -4,11 +4,25 @@ FORWARD(EGVAR(ui,RscButtonDefault));
 FORWARD(RscCombo);
 FORWARD(RscControlsGroup);
 FORWARD(RscFrame);
+FORWARD(RscListNBox);
 FORWARD(RscPicture);
 FORWARD(RscText);
 
 class GVAR(RscFrame): RscFrame {
     sizeEx = QUOTE(0.75 * UI_LINE_HEIGHT);
+    FONT_DEFAULT;
+};
+
+class GVAR(RscListNBox): RscListNBox {
+    sizeEx = QUOTE(0.75 * UI_LINE_HEIGHT);
+
+    columns[] = {QUOTE(UI_GRID_W + 2 * UI_PADDING_X)};
+    drawSideArrows = 0;
+    idcLeft = -2;
+    idcRight = -2;
+    tooltipPerColumn = 0;
+
+    FONT_DEFAULT;
 };
 
 class GVAR(TabControl): RscControlsGroup {
@@ -92,20 +106,12 @@ class GVAR(TabControl): RscControlsGroup {
                     text = CSTRING(Components_Label);
                 };
 
-                class ComponentsControlGroup: RscControlsGroup {
+                class ComponentsList: GVAR(RscListNBox) {
+                    idc = IDC_RSCGARAGEDIALOG_LIST_COMPONENTS;
                     x = QUOTE(UI_PADDING_X);
                     y = QUOTE(UI_GRID_H);
                     w = QUOTE(6 * UI_GRID_W - 3 * UI_PADDING_X);
                     h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_GRID_H - UI_PADDING_Y);
-
-                    class Controls {
-                        class BG: RscText {
-                            w = QUOTE(6 * UI_GRID_W - 3 * UI_PADDING_X);
-                            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_GRID_H - UI_PADDING_Y);
-                            colorBackground[] = {1, 0, 0, 0.5};
-                            deletable = 1;
-                        };
-                    };
                 };
             };
         };

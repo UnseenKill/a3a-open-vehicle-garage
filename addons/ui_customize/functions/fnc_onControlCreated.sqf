@@ -42,11 +42,15 @@ _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP ctrlShow 
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP setVariable[QGVAR(camera), [30, 20, 1.15]];
 
 _controls set["customizeGroupColors", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_GROUP_COLORS];
+_controls set["customizeGroupComponents", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_GROUP_COMPONENTS];
+_controls set["customizeListColors", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_COMBO_TAB_PREVIEW_COLORS];
+_controls set["customizeListComponents", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_LIST_COMPONENTS];
 _controls set["customizePicPip", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP];
 _controls set["customizeTabHostCtrl", _tabHostCtrl];
 
 private["_combo","_control"];
 
+// Color customization: listbox & browse buttons
 _combo = _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_COMBO_TAB_PREVIEW_COLORS;
 _combo ctrlAddEventHandler["LBSelChanged", {
     params["_control", "_selectedIndex"];
@@ -85,5 +89,30 @@ _control = _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_BTN_TAB_PREVIEW_NE
 _control setVariable[QGVAR(colorIndexDelta), 1];
 _control setVariable[QGVAR(combo), _combo];
 _control ctrlAddEventHandler["ButtonClick", _changeToColor];
+
+// Component customization: listbox
+_control = _controls get "customizeListComponents";
+_control ctrlAddEventHandler["LBDblClick", {
+    params["_control", "_selectedIndex"];
+
+    private _className = _control lnbData[_selectedIndex, 0];
+    private _previewVehicle = uiNamespace getVariable QGVAR(previewVehicle);
+    private _customization = _previewVehicle getVariable QGVAR(customization);
+    private _bisCustomization = [_previewVehicle] call BIS_fnc_getVehicleCustomization;
+
+    if (_customization get _className) then {
+        _customization set[_className, false];
+        _control lnbSetPicture[[_selectedIndex, 0], QPATHTOEF(ui,icons\checkbox-0.paa)];
+    } else {
+        _customization set[_className, true];
+        _control lnbSetPicture[[_selectedIndex, 0], QPATHTOEF(ui,icons\checkbox-1.paa)];
+    };
+
+    _bisCustomization = [_bisCustomization select 0, flatten(_customization apply {
+        [_x, parseNumber _y];
+    })];
+
+    ([_previewVehicle] + _bisCustomization) call BIS_fnc_initVehicle;
+}];
 
 nil;
