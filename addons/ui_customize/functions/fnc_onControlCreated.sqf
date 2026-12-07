@@ -35,8 +35,6 @@ if !assert(!isNull _tabHostCtrl) exitWith {};
 
 private _controls = _dialog getVariable QEGVAR(ui,controls);
 
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(updatePreview)] call EFUNC(ui,subscribeToEvent);
-
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TEXT_TAB_PREVIEW_PIPDISABLED ctrlShow !isPiPEnabled;
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP ctrlShow isPiPEnabled;
 _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP setVariable[QGVAR(camera), [30, 20, 1.15]];

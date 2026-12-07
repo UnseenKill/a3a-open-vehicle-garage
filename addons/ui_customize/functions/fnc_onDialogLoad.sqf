@@ -41,6 +41,8 @@ if !assert(!isNull _dialog) exitWith {};
     };
 
     if (isNil "_vehicle") exitWith {};
+
+    [] call FUNC(updatePreview);
     [_display, _tabHostCtrl] call FUNC(updateUI);
 }, [_dialog]] call EFUNC(ui,subscribeToEvent);
 
