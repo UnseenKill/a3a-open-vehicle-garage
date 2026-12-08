@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnLoad
+Function: a3ovg_ui_fnc_dialogOnLoad
 
 Description:
     Function called when the Garage Dialog is loaded. Sets up necessary data
@@ -35,6 +35,9 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
 };
 
 [_display] call FUNC(dialogSetup);
+
+[A3OVG_EVENT_UI_DIALOG_LOAD, [_display]] call EFUNC(core,localEvent);
+
 [] call FUNC(dialogLoadUI);
 
 nil;

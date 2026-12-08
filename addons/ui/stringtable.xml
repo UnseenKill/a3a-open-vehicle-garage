@@ -17,41 +17,13 @@
             <English>Prevent others from removing this vehicle from the garage.</English>
             <German>Verhindert, dass andere dieses Fahrzeug aus der Garage entfernen.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRearm_Label">
-            <English>Rearm Vehicle</English>
-            <German>Fahrzeug nachladen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRefuel_Label">
-            <English>Refuel Vehicle</English>
-            <German>Fahrzeug betanken</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRename_Label">
             <English>Rename Vehicle</English>
             <German>Fahrzeug umbenennen</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRepair_Label">
-            <English>Repair Vehicle</English>
-            <German>Fahrzeug reparieren</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnSpawn_Label">
             <English>Select Vehicle</English>
             <German>Fahrzeug auswählen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabCustomize_Label">
-            <English>Customize</English>
-            <German>Anpassen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabDebugAction_Label">
-            <English>Debug</English>
-            <German>Debug</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabOverview_Label">
-            <English>Overview</English>
-            <German>Übersicht</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnTabPylons_Label">
-            <English>Pylons</English>
-            <German>Pylone</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnUnlock_Label">
             <English>Unlock Vehicle</English>
@@ -60,78 +32,6 @@
         <Key ID="STR_A3OVG_UI_GarageDialog_PanelLeftTitle_Label">
             <English>Available Vehicles</English>
             <German>Verfügbare Fahrzeuge</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewCredit_Label">
-            <English>By:</English>
-            <German>Von:</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Ammo_Label">
-            <English>Ammunition</English>
-            <German>Munition</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Condition_Label">
-            <English>Condition</English>
-            <German>Zustand</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Fuel_Label">
-            <English>Fuel</English>
-            <German>Kraftstoff</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_InventoryEmpty_Text">
-            <English>Empty</English>
-            <German>Leer</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_InventorySaved_Text">
-            <English>Saved</English>
-            <German>Gespeichert</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Inventory_Label">
-            <English>Inventory</English>
-            <German>Inventar</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_Plate_Label">
-            <English>License Plate</English>
-            <German>Kennzeichen</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RearmCapacity_Label">
-            <English>Rearm Capacity</English>
-            <German>Nachladekapazität</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RefuelCapacity_Label">
-            <English>Refuel Capacity</English>
-            <German>Treibstoffkapazität</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_PreviewDynamic_RepairCapacity_Label">
-            <English>Repair Capacity</English>
-            <German>Reparaturkapazität</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Ammo">
-            <English>Ammunition</English>
-            <German>Munition</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Fuel">
-            <English>Fuel</English>
-            <German>Kraftstoff</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Gauges">
-            <English>Resupply status:</English>
-            <German>Nachschubzustand:</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Label_Repair">
-            <English>Repair</English>
-            <German>Reparatur</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoAmmoVehicles">
-            <English>No rearming vehicles in garage.</English>
-            <German>Keine Aufmunitionierungsfahrzeuge in der Garage.</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoFuelVehicles">
-            <English>No refueling vehicles in garage.</English>
-            <German>Keine Betankungsfahrzeuge in der Garage.</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_Resupply_Status_NoRepairVehicles">
-            <English>No repair vehicles in garage.</English>
-            <German>Keine Reparaturfahrzeuge in der Garage.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_CategoryLoading">
             <English>%1 (Loading from server...)</English>
@@ -168,14 +68,6 @@
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_WaitingForServerTOC">
             <English>Waiting for server to send vehicle list...</English>
             <German>Warte darauf, dass der Server die Fahrzeugliste sendet...</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_TabCustomize_PipDisabledHint_Label">
-            <English>\n\n\n\nPicture-in-picture is disabled in settings.\nYou won't see a preview, but you can still customize your vehicle.</English>
-            <German>\n\n\n\nBild-in-Bild ist in den Einstellungen deaktiviert.\nDu wirst keine Vorschau sehen, kannst dein Fahrzeug aber trotzdem anpassen.</German>
-        </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_TabPylons_Presets_Label">
-            <English>Use Preset</English>
-            <German>Vorgabe benutzen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TitleMain_Label">
             <English>Vehicle Garage</English>

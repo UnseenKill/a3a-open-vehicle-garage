@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Logistics">
+        <Key ID="STR_A3OVG_UI_Logistics_Component">
+            <English>A3OVG - UI Component (Logistics)</English>
+            <German>A3OVG - Benutzeroberfläche (Logistik)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRearm_Label">
+            <English>Rearm Vehicle</English>
+            <German>Fahrzeug nachladen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRefuel_Label">
+            <English>Refuel Vehicle</English>
+            <German>Fahrzeug betanken</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_GarageDialog_BtnMiniRepair_Label">
+            <English>Repair Vehicle</English>
+            <German>Fahrzeug reparieren</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_Fuel_Label">
+            <English>Fuel</English>
+            <German>Kraftstoff</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_FuelingImpossible_Label">
+            <English>Cannot refuel vehicles</English>
+            <German>Fz. betanken nicht möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmImpossible_Label">
+            <English>Cannot rearm vehicles</English>
+            <German>Fz. nachladen nicht möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmImpossible_Tooltip">
+            <English>Garage contains no vehicle that's an ammo source.</English>
+            <German>Die Garage enthält kein Fahrzeug, das eine Munitionsquelle ist.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmPossible_Label">
+            <English>Can rearm vehicles</English>
+            <German>Fz. nachladen möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RearmPossible_Tooltip">
+            <English>Garage contains at least one vehicle that's an ammo source.</English>
+            <German>Die Garage enthält mindestens ein Fahrzeug, das eine Munitionsquelle ist.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairImpossible_Label">
+            <English>Cannot repair vehicles</English>
+            <German>Fz. reparieren nicht möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairImpossible_Tooltip">
+            <English>Garage contains no vehicle that has repair capability.</English>
+            <German>Die Garage enthält kein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairPossible_Label">
+            <English>Can repair vehicles</English>
+            <German>Fz. reparieren möglich</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_ResourceBar_RepairPossible_Tooltip">
+            <English>Garage contains at least one vehicle that has repair capability.</English>
+            <German>Die Garage enthält mindestens ein Fahrzeug, das über Reparaturfähigkeit verfügt.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Rearmed_Message">
+            <English>Vehicle rearmed</English>
+            <German>Fahrzeug nachgeladen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Refueled_Message">
+            <English>Vehicle refueled</English>
+            <German>Fahrzeug betankt</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Logistics_Vehicle_Repaired_Message">
+            <English>Vehicle repaired</English>
+            <German>Fahrzeug repariert</German>
+        </Key>
+    </Package>
+</Project>

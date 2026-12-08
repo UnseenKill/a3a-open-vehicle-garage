@@ -37,12 +37,9 @@ if !assert(params[
 
 private _idcTabActivate = param[1, -1, [0]];
 
-private _controls = _display getVariable QGVAR(controls);
-private _tabHost = _controls get "tabHost";
-
 [!_isLoading, true] call FUNC(dialogUpdateUI);
 
-private _tabs = allControls _tabHost select { ctrlType _x isEqualTo CT_CONTROLS_GROUP };
+private _tabs = _display getVariable QGVAR(tabHosts);
 private _active = _tabs findIf { 
     if (_isLoading) then {
         _x getVariable[QGVAR(isActiveTab), false] isEqualTo true;
@@ -57,8 +54,8 @@ if (_isLoading) then {
     [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,localEvent);
 };
 
-(_tabs select 0) ctrlSetFade([1, 0] select _isLoading);
-(_tabs select 0) ctrlCommit 0.25;
+(_tabs select -1) ctrlSetFade([1, 0] select _isLoading);
+(_tabs select -1) ctrlCommit 0.25;
 
 if (_active != -1) then {
     (_tabs select _active) ctrlSetFade([0, 1] select _isLoading);

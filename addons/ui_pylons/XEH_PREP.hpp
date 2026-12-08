@@ -1,0 +1,9 @@
+PREP(onControlActivated);
+PREP(onControlBeforeActivated);
+PREP(onControlCreated);
+PREP(onDialogLoad);
+PREP(onEventMagazineSelect);
+PREP(onEventMirrorToggle);
+PREP(onEventPresetSelect);
+PREP(onEventVehicleSelectionChanged);
+PREP(registerTabControl);

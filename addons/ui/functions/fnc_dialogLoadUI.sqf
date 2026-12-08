@@ -40,6 +40,8 @@ private _garage = _display getVariable QGVAR(garage);
     [] call FUNC(dialogOnUpdateTOC);
     [false] call FUNC(dialogSetLoading);
 
+    [{ ctrlSetFocus _this }, _display getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;
+
 }, [_display, _garage]] spawn FUNC(dialogAwaitSync);
 
 nil;

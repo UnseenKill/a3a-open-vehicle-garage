@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_ADT">
+        <Key ID="STR_A3OVG_UI_ADT_Component">
+            <English>A3OVG - UI Component (ADT)</English>
+            <German>A3OVG - Benutzeroberfläche (ADT)</German>
+        </Key>
+    </Package>
+</Project>

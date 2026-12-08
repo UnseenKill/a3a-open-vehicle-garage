@@ -10,6 +10,7 @@ PREP(playerIsIncapacitated);
 PREP(registerClassDefinition);
 PREP(scourConfig);
 PREP(setObjectColor);
+PREP(sortAndApply);
 PREP(validateHashMap);
 PREP(vehicleCanShowPlates);
 PREP(vehicleCanTakeFuel);

@@ -28,15 +28,8 @@ if !assert(params[
     ["_selectionPath", nil, [[]]]
 ]) exitWith {};
 
-private _controls = _display getVariable QGVAR(controls);
 private _uuid = _treeView tvData _selectionPath;
 private _show = (count _selectionPath > 1) && { _uuid isNotEqualTo "" };
-
-_controls get "previewVehiclePicture" ctrlShow _show;
-_controls get "previewVehicleName" ctrlShow _show;
-_controls get "previewVehicleCredit" ctrlShow _show;
-_controls get "previewVehicleEditorPreview" ctrlShow _show;
-_controls get "previewVehicleTextHost" ctrlShow _show;
 
 if !(_show) exitWith {
     _display setVariable[QGVAR(vehicle), nil];
@@ -44,11 +37,17 @@ if !(_show) exitWith {
     [false, false] call FUNC(dialogUpdateUI);
 };
 
+private _previousVehicle = _display getVariable QGVAR(vehicle);
+
 private _vehicle = _display getVariable QGVAR(vehicles) get _uuid;
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
+if (!isNil "_previousVehicle" && { (_previousVehicle call["getUUID", []]) isEqualTo (_vehicle call["getUUID", []]) }) exitWith {
+    LOG_1("Vehicle selection unchanged: %1",_previousVehicle call["getUUID"]);
+};
+
 _display setVariable[QGVAR(vehicle), _vehicle];
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_vehicle]] call EFUNC(core,localEvent);
 [true] call FUNC(dialogUpdateUI);
 
 nil;

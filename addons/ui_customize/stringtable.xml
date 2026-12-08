@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Customize">
+        <Key ID="STR_A3OVG_UI_Customize_Colors_Label">
+            <English>Colors</English>
+            <German>Farben</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Component">
+            <English>A3OVG - UI Component (Customize)</English>
+            <German>A3OVG - Benutzeroberfläche (Anpassen)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Components_Label">
+            <English>Components</English>
+            <German>Komponenten</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_PipDisabledHint_Label">
+            <English>\n\n\n\nPicture-in-picture is disabled in settings.\nYou won't see a preview, but you can still customize your vehicle.</English>
+            <German>\n\n\n\nBild-in-Bild ist in den Einstellungen deaktiviert.\nDu wirst keine Vorschau sehen, kannst dein Fahrzeug aber trotzdem anpassen.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Preview_RotateCCW">
+            <English>Rotate Counter-Clockwise</English>
+            <German>Gegen den Uhrzeigersinn drehen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Preview_RotateCW">
+            <English>Rotate Clockwise</English>
+            <German>Im Uhrzeigersinn drehen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Preview_RotatePitchDown">
+            <English>Pitch Down</English>
+            <German>Neigung nach unten drehen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Preview_RotatePitchUp">
+            <English>Pitch Up</English>
+            <German>Neigung nach oben drehen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_Tab_Label">
+            <English>Customize</English>
+            <German>Anpassen</German>
+        </Key>
+    </Package>
+</Project>

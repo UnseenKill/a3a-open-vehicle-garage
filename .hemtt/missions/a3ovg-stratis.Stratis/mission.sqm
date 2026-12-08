@@ -12,7 +12,7 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=12;
+		nextID=14;
 	};
 	class Camera
 	{
@@ -1691,7 +1691,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={1717.5553,5.5014391,5198.4087};
+						position[]={1714.6859,5.5014391,5192.2202};
 						angles[]={0,4.712389,0};
 					};
 					side="West";
