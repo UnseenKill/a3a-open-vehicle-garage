@@ -28,17 +28,26 @@ if !assert(params[
     ["_tabIndex", nil, [0]]
 ]) exitWith {};
 
-_display setVariable[QGVAR(currentTabIndex), _tabIndex];
-
 private _tabHosts = _display getVariable QGVAR(tabHosts);
 private _tabHostCtrl = _tabHosts select _tabIndex;
+private _controls = _display getVariable QEGVAR(ui,controls);
 private _disable = [];
+private _toolbox = _controls get "listTabButtons";
 
 private _result = [A3OVG_EVENT_UI_TABCHANGED_BEFORE, [_tabHostCtrl, _tabIndex]] call EFUNC(core,resultEvent);
 
+if (isNil "_result" && { !isNil { _tabHostCtrl getVariable QGVAR(onBeforeActivateCallback) } }) then {
+    LOG_1("tab %1: onBeforeActivateCallback",_tabHostCtrl);
+    _result = [_display, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onBeforeActivateCallback));
+};
+
 if !(isNil "_result") exitWith {
     LOG_1("Tab switch to #%1 prevented by event handler",_tabIndex);
+    _toolbox lbSetCurSel(_display getVariable QGVAR(currentTabIndex));
 };
+
+_display setVariable[QGVAR(previousTabIndex), RETDEF(_display getVariable QGVAR(currentTabIndex),_tabIndex)];
+_display setVariable[QGVAR(currentTabIndex), _tabIndex];
 
 if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
     LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
