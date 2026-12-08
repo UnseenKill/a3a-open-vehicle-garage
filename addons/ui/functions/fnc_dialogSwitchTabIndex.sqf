@@ -21,8 +21,8 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSwitchTabIndex),_display);
 A3OVG_MAKE_SCHEDULED(FUNC(dialogSwitchTabIndex));
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSwitchTabIndex),_display);
 
 if !assert(params[
     ["_tabIndex", nil, [0]]
