@@ -33,4 +33,24 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith {};
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
+private _controls = _dialog getVariable QEGVAR(ui,controls);
+
+_controls set["pylonsAircraftPicture", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TAB_PYLONS_AIRCRAFT_PICTURE];
+_controls set["pylonsCheckMirror", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TAB_PYLONS_CHECKBOX_MIRROR];
+_controls set["pylonsComboPresets", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TAB_PYLONS_COMBO_PRESETS];
+_controls set["pylonsDynamicPylonsHostCtrl", _tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TAB_PYLONS_GROUP_DYNAMICPYLONSHOST];
+_controls set["pylonsTabHostCtrl", _tabHostCtrl];
+
+// Preset selection handler. Outside everything else, because control isn't
+// dynamically created like the combos.
+_controls get "pylonsComboPresets" ctrlAddEventHandler["LBSelChanged", LINKFUNC(onEventPresetSelect)];
+
+// Mirror checkbox handler; also outside everything else. Same reason as above.
+_controls get "pylonsCheckMirror" ctrlAddEventHandler["CheckedChanged", LINKFUNC(onEventMirrorToggle)];
+
+LOG_1("onControlCreated:%1",ctrlPosition(_controls get "pylonsCheckMirror"));
+
+// Vehicle selection changed handler
+[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(onEventVehicleSelectionChanged)] call EFUNC(ui,subscribeToEvent);
+
 nil;
