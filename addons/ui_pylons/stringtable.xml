@@ -5,6 +5,10 @@
             <English>A3OVG - UI Component (Pylons)</English>
             <German>A3OVG - Benutzeroberfläche (Aufhängungen)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Pylons_Presets_Label">
+            <English>Use Preset</English>
+            <German>Vorgabe benutzen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Pylons_Tab_Label">
             <English>Pylons</English>
             <German>Aufhängungen</German>

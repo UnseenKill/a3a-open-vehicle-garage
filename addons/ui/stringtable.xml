@@ -69,10 +69,6 @@
             <English>Waiting for server to send vehicle list...</English>
             <German>Warte darauf, dass der Server die Fahrzeugliste sendet...</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_TabPylons_Presets_Label">
-            <English>Use Preset</English>
-            <German>Vorgabe benutzen</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TitleMain_Label">
             <English>Vehicle Garage</English>
             <German>Fahrzeuggarage</German>
