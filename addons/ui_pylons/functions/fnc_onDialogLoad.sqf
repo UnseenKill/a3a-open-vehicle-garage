@@ -28,10 +28,4 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
-[A3OVG_EVENT_UI_TABCHANGED_BEFORE, {
-    TRACE_1(A3OVG_EVENT_UI_TABCHANGED_BEFORE,_this);
-
-    false;
-}] call EFUNC(ui,subscribeToEvent);
-
 nil;
