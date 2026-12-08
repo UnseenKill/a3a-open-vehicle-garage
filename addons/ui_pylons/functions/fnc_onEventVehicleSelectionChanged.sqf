@@ -63,15 +63,16 @@ private _pylonControls = configProperties[_pylonsConfig >> "Pylons", "isClass _x
 
     _uiPos params["_uiPosX","_uiPosY"];
 
-    private _posX = _pictureX + _uiPosX * _pictureW * SCALE_FACTOR_X;
-    private _posY = _pictureY + _uiPosY * _pictureH * SCALE_FACTOR_Y;
+    private _posX = _uiPosX * _pictureW * SCALE_FACTOR_X;
+    private _posY = _uiPosY * _pictureH * SCALE_FACTOR_Y;
 
     LOG_3("pylon #%1: %2 --> %3",_configIndex,_uiPos,[ARR_2(_posX,_posY)]);
 
     private _mirroredIndex = getNumber(_x >> "mirroredMissilePos") - 1;
     private _combo = _display ctrlCreate["RscCombo", -1, _controlGroup];
-    //_combo ctrlSetPosition[_posX, _posY, 6 * UI_GRID_W, UI_LINE_HEIGHT];
-    _combo ctrlSetPosition[_posX, _posY, 14 * pixelGrid * pixelW, 2.5 * pixelGrid * pixelH];
+
+    _combo ctrlSetPosition[_posX, _posY, GRID_W(82/3), GRID_H(3)];
+    _combo ctrlSetFontHeight GRID_H(3);
     _combo ctrlCommit 0;
 
     _combo setVariable[QGVAR(index), _configIndex];
