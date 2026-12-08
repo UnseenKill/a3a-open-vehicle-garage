@@ -157,6 +157,8 @@
                 control is created (signature: void callback(dialog, control, idc)) <CODE>
             5: onActivateCallback - (optional) Callback to execute when the tab
                 control is activated (signature: void callback(display, control)) <CODE>
+            6: onBeforeActivateCallback - (optional) Callback to execute before the tab
+                control is activated (signature: Any callback(display, control)) <CODE>
 
     Parameters:
         0: tabControls - Tab control host info array <ARRAY>
