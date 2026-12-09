@@ -6,7 +6,7 @@ Description:
     Handle cleanup when the customization dialog is unloaded
 
 Parameters:
-    0: _display - the display being unloaded <DISPLAY>
+    0: _dialog - the display being unloaded <DISPLAY>
 
 Optional:
 
@@ -24,9 +24,9 @@ Author:
 TRACE_1(QFUNC(onDialogUnload),_this);
 
 if !assert(params[
-    ["_display", nil, [displayNull]]
+    ["_dialog", nil, [displayNull]]
 ]) exitWith {};
-if !assert(!isNull _display) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
 
 private _camera = uiNamespace getVariable QGVAR(cameraPiP);
 if !(isNil "_camera") then {

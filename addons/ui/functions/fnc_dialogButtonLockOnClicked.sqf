@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogButtonLockOnClicked
+Function: a3ovg_ui_fnc_dialogButtonLockOnClicked
 
 Description:
     Function called when the Lock Button in the Garage Dialog is clicked. Toggles
@@ -20,14 +20,14 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonLockOnClicked),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonLockOnClicked),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]]
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _vehicle = _display getVariable QGVAR(vehicle);
+private _vehicle = _dialog getVariable QGVAR(vehicle);
 if !assert(!isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];

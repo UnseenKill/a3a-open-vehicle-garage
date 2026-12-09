@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(createVehicleDynamicInfo),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(createVehicleDynamicInfo),_dialog);
 
 if !assert(params[
     ["_hostControl", nil, [controlNull]],
@@ -31,7 +31,7 @@ if !assert(!isNull _hostControl) exitWith {};
 if !assert(_uuid isNotEqualTo "") exitWith {};
 
 private ["_ctrl"];
-private _vehicle = _display getVariable QEGVAR(ui,vehicles) get _uuid;
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicles) get _uuid;
 
 allControls _hostControl apply { ctrlDelete _x };
 ctrlPosition _hostControl params[
@@ -41,14 +41,14 @@ ctrlPosition _hostControl params[
 ];
 
 /*
-_ctrl = _display ctrlCreate["RscText", -1, _hostControl];
+_ctrl = _dialog ctrlCreate["RscText", -1, _hostControl];
 _ctrl ctrlSetBackgroundColor[1, 1, 0, 0.5];
 _ctrl ctrlSetPosition[0, 0, _hostWidth, _hostHeight];
 _ctrl ctrlCommit 0;
 */
 
 if (isNil "_vehicle") exitWith {
-    _ctrl = _display ctrlCreate[QEGVAR(ui,RscText), -1, _hostControl];
+    _ctrl = _dialog ctrlCreate[QEGVAR(ui,RscText), -1, _hostControl];
     _ctrl ctrlSetTextColor[0.8,0,0,1];
     _ctrl ctrlSetPosition[0, 0, _hostWidth, UI_LINE_HEIGHT];
     _ctrl ctrlCommit 0;
@@ -140,13 +140,13 @@ _items apply {
         ["_color", nil, [[]]]
     ];
 
-    _ctrl = _display ctrlCreate[QEGVAR(ui,RscText), -1, _hostControl];
+    _ctrl = _dialog ctrlCreate[QEGVAR(ui,RscText), -1, _hostControl];
     _ctrl ctrlSetPosition[0, _line * UI_LINE_HEIGHT, _hostWidth / 5, UI_LINE_HEIGHT];
     _ctrl ctrlSetFontHeight UI_LINE_HEIGHT;
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText(_label + ":");
 
-    _ctrl = _display ctrlCreate[[QEGVAR(ui,RscText),QGVAR(RscEdit)] select _edit, -1, _hostControl];
+    _ctrl = _dialog ctrlCreate[[QEGVAR(ui,RscText),QGVAR(RscEdit)] select _edit, -1, _hostControl];
     _ctrl ctrlSetPosition[_hostWidth / 5, _line * UI_LINE_HEIGHT, _hostWidth / 5 * 4, [UI_LINE_HEIGHT, UI_GRID_H] select _edit];
     _ctrl ctrlSetFontHeight([UI_LINE_HEIGHT, UI_GRID_H] select _edit);
     _ctrl ctrlCommit 0;

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnLoad
+Function: a3ovg_ui_fnc_dialogTreeOnLoad
 
 Description:
     Function called when the vehicle tree control in the Garage Dialog is loaded.
@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE_WAIT_FOR_DISPLAY(QFUNC(dialogTreeOnLoad),_display);
+A3OVG_UI_FUNCTION_PREAMBLE_WAIT_FOR_DISPLAY(QFUNC(dialogTreeOnLoad),_dialog);
 
 if !assert(params[
     ["_treeView", nil, [controlNull]]

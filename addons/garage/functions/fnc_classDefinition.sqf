@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_classDefinition
+Function: a3ovg_garage_fnc_classDefinition
 
 Description:
     Return garage OO class definition.

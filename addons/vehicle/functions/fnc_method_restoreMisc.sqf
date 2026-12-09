@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_restoreMisc
+Function: a3ovg_vehicle_fnc_method_restoreMisc
 
 Description:
     Restore vehicle miscellaneous data from serialized data.

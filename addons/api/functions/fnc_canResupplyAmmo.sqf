@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_canResupplyAmmo
+Function: a3ovg_fnc_canResupplyAmmo
 
 Description:
     Whether vehicles can be resupplied with ammunition from some garaged vehicle.

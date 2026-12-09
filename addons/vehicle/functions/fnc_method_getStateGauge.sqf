@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_getStateGauge
+Function: a3ovg_vehicle_fnc_method_getStateGauge
 
 Description:
     Get vehicle state gauge information (ammo/fuel/damage) [0-1].

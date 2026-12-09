@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_purgePrefix
+Function: a3ovg_fnc_purgePrefix
 
 Description:
     Delete saved data with a specific prefix from the garage storage.

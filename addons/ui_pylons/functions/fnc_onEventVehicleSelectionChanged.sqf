@@ -18,11 +18,11 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventVehicleSelectionChanged),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventVehicleSelectionChanged),_dialog);
 
 #define ICON_JETS "\a3\data_f_jets\logos\jets_logo_small_ca.paa"
 
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 
 private _aircraftPicture = _controls get "pylonsAircraftPicture";
 private _controlGroup = _controls get "pylonsDynamicPylonsHostCtrl";
@@ -33,9 +33,9 @@ allControls _controlGroup apply { ctrlDelete _x };
 lbClear _ctrlPresets;
 _aircraftPicture ctrlSetText "#(argb,8,8,3)color(0,0,0,0)";
 _controlGroup setVariable[QGVAR(controls), []];
-_display setVariable[QGVAR(pylonMagazines), nil];
+_dialog setVariable[QGVAR(pylonMagazines), nil];
 
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 
 private _aircraft = _vehicle get "_className";
@@ -47,7 +47,7 @@ private _currentMagazines = _vehicle get "_serialized" get "weaponry" get "pylon
 private _configIndex = -1;
 private _doMirror = cbChecked(_controls get "pylonsCheckMirror");
 
-_display setVariable[QGVAR(pylonMagazines), _currentMagazines];
+_dialog setVariable[QGVAR(pylonMagazines), _currentMagazines];
 
 ctrlPosition _aircraftPicture params["_pictureX", "_pictureY", "_pictureW", "_pictureH"];
 
@@ -69,7 +69,7 @@ private _pylonControls = configProperties[_pylonsConfig >> "Pylons", "isClass _x
     LOG_3("pylon #%1: %2 --> %3",_configIndex,_uiPos,[ARR_2(_posX,_posY)]);
 
     private _mirroredIndex = getNumber(_x >> "mirroredMissilePos") - 1;
-    private _combo = _display ctrlCreate["RscCombo", -1, _controlGroup];
+    private _combo = _dialog ctrlCreate["RscCombo", -1, _controlGroup];
 
     _combo ctrlSetPosition[_posX, _posY, GRID_W(82/3), GRID_H(3)];
     _combo ctrlSetFontHeight GRID_H(3);

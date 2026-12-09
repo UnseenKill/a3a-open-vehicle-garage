@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeUpdateVehicleEntry
+Function: a3ovg_ui_fnc_dialogTreeUpdateVehicleEntry
 
 Description:
     Update the vehicle entry in the tree view.
@@ -20,14 +20,14 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeUpdateVehicleEntry),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeUpdateVehicleEntry),_dialog);
 
 if !assert(params[
     ["_vehicle", nil, [createHashMap]]
 ]) exitWith {};
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
-private _controls = _display getVariable QGVAR(controls);
+private _controls = _dialog getVariable QGVAR(controls);
 private _treeView = _controls get "treeView";
 private _uuid = _vehicle call["getUUID", []];
 private _category = _vehicle call["getCategory", []];

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_commitChanges
+Function: a3ovg_fnc_commitChanges
 
 Description:
     Commits any pending changes to the garage storage.

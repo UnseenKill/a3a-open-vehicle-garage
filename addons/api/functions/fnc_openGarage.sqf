@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_openGarage
+Function: a3ovg_fnc_openGarage
 
 Description:
     Open garage

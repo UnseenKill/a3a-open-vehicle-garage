@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_initialize
+Function: a3ovg_storage_fnc_method_initialize
 
 Description:
     Initialize storage adapter object after construction.

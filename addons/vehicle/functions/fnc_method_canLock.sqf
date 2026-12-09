@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_canLock
+Function: a3ovg_vehicle_fnc_method_canLock
 
 Description:
     Check if the vehicle can be locked by a player.

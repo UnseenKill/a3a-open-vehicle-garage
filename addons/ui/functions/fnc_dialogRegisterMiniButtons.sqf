@@ -6,7 +6,7 @@ Description:
     Register mini buttons for the Garage Dialog
 
 Parameters:
-    0: _display - The UI dialog display object <DISPLAY>
+    0: _dialog - The UI dialog display object <DISPLAY>
 
 Optional:
 
@@ -25,9 +25,9 @@ Author:
 TRACE_1(QFUNC(dialogRegisterMiniButtons),_this);
 
 if !assert(params[
-    ["_display", nil, [displayNull]]
+    ["_dialog", nil, [displayNull]]
 ]) exitWith {};
-if !assert(!isNull _display) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
 
 private _miniButtons = [];
 [A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS, [_miniButtons]] call CBA_fnc_localEvent;
@@ -36,7 +36,7 @@ LOG_1("%1 mini buttons registered",count _miniButtons);
 
 private _width = UI_GRID_W;
 private _xPos = 8 * UI_GRID_W;
-private _controls = _display getVariable QGVAR(controls);
+private _controls = _dialog getVariable QGVAR(controls);
 private _hostGrp = _controls get "hostGrpMiniButtons";
 private _buttons = createHashMap;
 
@@ -45,7 +45,7 @@ private _buttons = createHashMap;
 
     _x params["_idc","","_icon","_tooltip","_callback",["_onCreateCallback", nil, [{}]]];
 
-    private _control = _display ctrlCreate[QGVAR(RscButtonMini), _idc, _hostGrp];
+    private _control = _dialog ctrlCreate[QGVAR(RscButtonMini), _idc, _hostGrp];
 
     _buttons set[_idc, _control];
     _control setVariable [QGVAR(callback), _callback];
@@ -64,6 +64,6 @@ private _buttons = createHashMap;
     };
 };
 
-_display setVariable[QGVAR(miniButtons), _buttons];
+_dialog setVariable[QGVAR(miniButtons), _buttons];
 
 nil;

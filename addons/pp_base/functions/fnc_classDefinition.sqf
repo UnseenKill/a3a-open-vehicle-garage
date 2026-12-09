@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_base_fnc_classDefinition
+Function: a3ovg_pp_base_fnc_classDefinition
 
 Description:
     Return class definition hash map for position provider base class.

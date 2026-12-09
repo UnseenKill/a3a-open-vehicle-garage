@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_resupplyVehicles
+Function: a3ovg_garage_fnc_resupplyVehicles
 
 Description:
     Server-side handler to resupply vehicles with given resupply type in the garage.

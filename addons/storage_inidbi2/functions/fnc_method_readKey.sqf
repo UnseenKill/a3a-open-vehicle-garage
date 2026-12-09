@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_method_readKey
+Function: a3ovg_storage_inidbi2_fnc_method_readKey
 
 Description:
     Read value from INIDBI2 storage backend.

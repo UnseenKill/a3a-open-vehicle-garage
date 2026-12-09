@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_setLocked
+Function: a3ovg_vehicle_fnc_method_setLocked
 
 Description:
     Sets the lock state of the vehicle.

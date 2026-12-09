@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_getResupplyGauge
+Function: a3ovg_vehicle_fnc_method_getResupplyGauge
 
 Description:
     Get resupply gauge information for a specific supply type.

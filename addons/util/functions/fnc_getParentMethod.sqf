@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_getParentMethod
+Function: a3ovg_util_fnc_getParentMethod
 
 Description:
     Retrieve parent method for hashmap object instance from class registry.

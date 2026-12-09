@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnUpdateTOC
+Function: a3ovg_ui_fnc_dialogOnUpdateTOC
 
 Description:
     Populate vehicle list after TOC update
@@ -19,9 +19,9 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_dialog);
 
-private _toc = _display getVariable QGVAR(toc);
+private _toc = _dialog getVariable QGVAR(toc);
 
 // TODO: implement in "ui_resupply" addon
 //[] call FUNC(dialogUpdateResupplyGauges);

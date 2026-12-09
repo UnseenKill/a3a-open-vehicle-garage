@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_registerClassDefinition
+Function: a3ovg_util_fnc_registerClassDefinition
 
 Description:
     Register a class definition in the class definition registry.

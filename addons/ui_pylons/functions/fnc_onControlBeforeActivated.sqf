@@ -22,7 +22,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onControlBeforeActivated),_display);
+TRACE_1(QFUNC(onControlBeforeActivated),_this);
 
 if !assert(params[
     ["_dialog", nil, [displayNull]],
@@ -31,7 +31,7 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith { false };
 if !assert(!isNull _tabHostCtrl) exitWith { false };
 
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith { false };
 
 private _aircraft = _vehicle get "_className";

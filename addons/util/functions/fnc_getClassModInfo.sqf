@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_getClassModInfo
+Function: a3ovg_util_fnc_getClassModInfo
 
 Description:
     Retrieve mod information from class config

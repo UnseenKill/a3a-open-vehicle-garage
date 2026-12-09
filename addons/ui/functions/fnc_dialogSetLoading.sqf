@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogSetLoading
+Function: a3ovg_ui_fnc_dialogSetLoading
 
 Description:
     Sets the loading state of the Garage Dialog, enabling or disabling UI elements
@@ -29,7 +29,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSetLoading),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSetLoading),_dialog);
 
 if !assert(params[
     ["_isLoading", nil, [false]]
@@ -39,7 +39,7 @@ private _idcTabActivate = param[1, -1, [0]];
 
 [!_isLoading, true] call FUNC(dialogUpdateUI);
 
-private _tabs = _display getVariable QGVAR(tabHosts);
+private _tabs = _dialog getVariable QGVAR(tabHosts);
 private _active = _tabs findIf { 
     if (_isLoading) then {
         _x getVariable[QGVAR(isActiveTab), false] isEqualTo true;

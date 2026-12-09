@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_userActionOpenGarageAdd
+Function: a3ovg_fnc_userActionOpenGarageAdd
 
 Description:
     Adds the "Garage vehicle" user action to a vehicle

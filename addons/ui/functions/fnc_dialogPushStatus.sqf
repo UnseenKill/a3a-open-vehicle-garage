@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogPushStatus
+Function: a3ovg_ui_fnc_dialogPushStatus
 
 Description:
     Set status bar message, revert after a delay
@@ -26,7 +26,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPushStatus),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPushStatus),_dialog);
 
 if !assert(params[
     ["_message", "", [""]]
@@ -35,9 +35,9 @@ if !assert(params[
 private _isError = param[1, false, [true]];
 private _displayTime = param[2, 5, [0]];
 
-_display getVariable QGVAR(messageStack) pushBack [_message, _isError, _displayTime];
+_dialog getVariable QGVAR(messageStack) pushBack [_message, _isError, _displayTime];
 
-if (isNil { _display getVariable QGVAR(messagePopping) }) then {
+if (isNil { _dialog getVariable QGVAR(messagePopping) }) then {
     [] call FUNC(dialogPopStatusMessage);
 };
 

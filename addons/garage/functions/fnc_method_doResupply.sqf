@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_doResupply
+Function: a3ovg_garage_fnc_method_doResupply
 
 Description:
     Perform resupply on the given vehicle.

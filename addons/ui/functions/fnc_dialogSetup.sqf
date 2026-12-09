@@ -1,12 +1,12 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogSetup
+Function: a3ovg_ui_fnc_dialogSetup
 
 Description:
     Set up event handlers and stuff for the Garage Dialog.
 
 Parameters:
-    0: _display - The UI dialog display object <DISPLAY>
+    0: _dialog - The UI dialog display object <DISPLAY>
 
 Optional:
 
@@ -22,20 +22,20 @@ Author:
 TRACE_1(QFUNC(dialogSetup),_this);
 
 if !assert(params[
-    ["_display", nil, [displayNull]]
+    ["_dialog", nil, [displayNull]]
 ]) exitWith {};
 
 LOG("Garage Dialog setting up...");
 
 private _dialogControls = createHashMapFromArray[
-    ["btnSelect", _display displayCtrl IDC_RSCGARAGEDIALOG_BTN_SPAWN],
-    ["hostGrpButtons", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_BUTTONS],
-    ["hostGrpMiniButtons", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST],
-    ["listTabButtons", _display displayCtrl IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS],
-    ["statusBar", [_display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0, _display displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1]],
-    ["tabHost", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST],
-    ["treeView", _display displayCtrl IDC_RSCGARAGEDIALOG_LIST_VEHICLES],
-    ["waitTab", _display displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT]
+    ["btnSelect", _dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_SPAWN],
+    ["hostGrpButtons", _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_BUTTONS],
+    ["hostGrpMiniButtons", _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_MINIBTNHOST],
+    ["listTabButtons", _dialog displayCtrl IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS],
+    ["statusBar", [_dialog displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR0, _dialog displayCtrl IDC_RSCGARAGEDIALOG_TEXT_STATUSBAR1]],
+    ["tabHost", _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TABHOST],
+    ["treeView", _dialog displayCtrl IDC_RSCGARAGEDIALOG_LIST_VEHICLES],
+    ["waitTab", _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_TAB_WAIT]
 ];
 
 private _eventMap = [
@@ -57,19 +57,19 @@ private _eventMap = [
     [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }]
 ];
 
-// Set up UI namespace variables; keep those low and use the _display instead where applicable
-uiNamespace setVariable[QGVAR(dialog), _display];
+// Set up UI namespace variables; keep those low and use the _dialog instead where applicable
+uiNamespace setVariable[QGVAR(dialog), _dialog];
 uiNamespace setVariable[QGVAR(events), _eventMap apply {
     _x params["_event","_handler"];
     [_event, [_event, _handler] call CBA_fnc_addEventHandler];
 }];
 
 // ...like so.
-_display setVariable[QGVAR(controls), _dialogControls];
-_display setVariable[QGVAR(garage), EGVAR(garage,garage)];
-_display setVariable[QGVAR(messageIndex), 0];
-_display setVariable[QGVAR(messageStack), []];
-_display setVariable[QGVAR(vehicles), createHashMap];
+_dialog setVariable[QGVAR(controls), _dialogControls];
+_dialog setVariable[QGVAR(garage), EGVAR(garage,garage)];
+_dialog setVariable[QGVAR(messageIndex), 0];
+_dialog setVariable[QGVAR(messageStack), []];
+_dialog setVariable[QGVAR(vehicles), createHashMap];
 
 // Tie controls to CBA events
 [IDC_RSCGARAGEDIALOG_BTN_LOCK, "ButtonClick", A3OVG_EVENT_UI_BUTTON_LOCK_CLICKED] call FUNC(ctrlTieEventToEvent);
@@ -77,8 +77,8 @@ _display setVariable[QGVAR(vehicles), createHashMap];
 [IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS, "ToolBoxSelChanged", A3OVG_EVENT_UI_LIST_TAB_BUTTONS_CHANGED] call FUNC(ctrlTieEventToEvent);
 
 // Call sub-addons (ui_overview et al) to register their tab controls
-[_display] call FUNC(dialogRegisterTabControls);
+[_dialog] call FUNC(dialogRegisterTabControls);
 // Call sub-addons (ui_overview et al) to register their mini buttons
-[_display] call FUNC(dialogRegisterMiniButtons);
+[_dialog] call FUNC(dialogRegisterMiniButtons);
 
 nil;

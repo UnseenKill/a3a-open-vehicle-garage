@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_userActionVehicleGarageRemove
+Function: a3ovg_fnc_userActionVehicleGarageRemove
 
 Description:
     Remove user action to open garage from object

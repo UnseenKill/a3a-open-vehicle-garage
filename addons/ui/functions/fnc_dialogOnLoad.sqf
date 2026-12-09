@@ -7,7 +7,7 @@ Description:
     and UI elements.
 
 Parameters:
-    0: _display - Dialog <DISPLAY>
+    0: _dialog - Dialog <DISPLAY>
 
 Optional:
 
@@ -23,9 +23,9 @@ Author:
 A3OVG_FUNCTION_PREAMBLE(QFUNC(dialogOnLoad));
 
 if !assert(params[
-    ["_display", nil, [displayNull]]
+    ["_dialog", nil, [displayNull]]
 ]) exitWith {};
-if !assert(!isNull _display) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
 
 A3OVG_UI_PUSH_CONTEXT();
 if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
@@ -34,9 +34,9 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
 };
 
-[_display] call FUNC(dialogSetup);
+[_dialog] call FUNC(dialogSetup);
 
-[A3OVG_EVENT_UI_DIALOG_LOAD, [_display]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_DIALOG_LOAD, [_dialog]] call EFUNC(core,localEvent);
 
 [] call FUNC(dialogLoadUI);
 

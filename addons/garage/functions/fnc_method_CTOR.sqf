@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_CTOR
+Function: a3ovg_garage_fnc_method_CTOR
 
 Description:
     Constructor method for garage object.

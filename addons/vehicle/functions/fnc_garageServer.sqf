@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_garageServer
+Function: a3ovg_vehicle_fnc_garageServer
 
 Description:
     Server-side handling of putting vehicle into garage.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_vehicleCanTakeRepairs
+Function: a3ovg_util_fnc_vehicleCanTakeRepairs
 
 Description:
     Determine if a vehicle can take repairs.

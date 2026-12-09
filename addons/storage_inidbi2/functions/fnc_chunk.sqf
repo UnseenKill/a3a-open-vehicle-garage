@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_chunk
+Function: a3ovg_storage_inidbi2_fnc_chunk
 
 Description:
     Chunk serialized string into smaller parts for storage in INIDBI2 backend.

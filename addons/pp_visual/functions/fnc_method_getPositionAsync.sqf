@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_visual_fnc_method_getPositionAsync
+Function: a3ovg_pp_visual_fnc_method_getPositionAsync
 
 Description:
     Asynchronously gets the position of the vehicle being placed and passes it

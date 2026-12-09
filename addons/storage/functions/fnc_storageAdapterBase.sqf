@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_storageAdapterBase
+Function: a3ovg_storage_fnc_storageAdapterBase
 
 Description:
     Return storage interface hashmap object description.

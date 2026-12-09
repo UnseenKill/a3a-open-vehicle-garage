@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventMagazineSelect),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventMagazineSelect),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]],
@@ -28,7 +28,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _tabHostCtrl = _controls get "pylonsDynamicPylonsHostCtrl";
 private _pylonIndex = _control getVariable QGVAR(index);
 private _pylonMagazine = _control lbData _selectedIndex;
@@ -36,7 +36,7 @@ private _previousIndex = _control getVariable[QGVAR(previousIndex), 0];
 _control setVariable [QGVAR(previousIndex), _selectedIndex];
 
 TRACE_3(QFUNC(onEventMagazineSelect),_pylonIndex,_pylonMagazine,_selectedIndex);
-_display getVariable QGVAR(pylonMagazines) set[_pylonIndex, _pylonMagazine];
+_dialog getVariable QGVAR(pylonMagazines) set[_pylonIndex, _pylonMagazine];
 
 // Don't do the whole selection spiel if it's a mirrored combo box
 if !(ctrlEnabled _control) exitWith {};

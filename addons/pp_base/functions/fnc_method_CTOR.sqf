@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_base_fnc_method_CTOR
+Function: a3ovg_pp_base_fnc_method_CTOR
 
 Description:
     Class constructor method.

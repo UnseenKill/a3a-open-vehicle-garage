@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_getCategory
+Function: a3ovg_vehicle_fnc_method_getCategory
 
 Description:
     Return vehicle category metadata.

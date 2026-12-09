@@ -6,7 +6,7 @@ Description:
     Handler function called when the Garage Dialog is unloaded/closed.
 
 Parameters:
-    0: _display - Dialog unloaded <DISPLAY>
+    0: _dialog - Dialog unloaded <DISPLAY>
     1: _exitCode - Closing code <NUMBER>
 
 Optional:
