@@ -31,8 +31,6 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith { false };
 if !assert(!isNull _tabHostCtrl) exitWith { false };
 
-_dialog setVariable[QGVAR(pylonMagazines), nil];
-
 private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith { false };
 
