@@ -26,13 +26,9 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-private _vehicleOO = _self call["getVehicle", []];
 private _request = _self call["getRequest", []];
+private _vehicleOO = _self call["getVehicle", []];
 
-private _serialized = _vehicleOO get "_serialized";
-_vehicleOO call["restoreCustomization", [_vehicle, _serialized get "custom"]];
-
-private _pylons = _request get "pylons";
-TRACE_1(QFUNC(hydrateVehicle),RETNIL(_pylons));
+_vehicleOO call["restore", [_vehicle, _request get "pylons"]];
 
 nil;
