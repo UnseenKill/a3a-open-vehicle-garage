@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_method_getStorage
+Function: a3ovg_storage_ns_fnc_method_getStorage
 
 Description:
     Get namespace storage backend hashmap.

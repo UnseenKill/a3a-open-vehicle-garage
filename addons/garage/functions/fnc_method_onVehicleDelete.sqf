@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_onVehicleDelete
+Function: a3ovg_garage_fnc_method_onVehicleDelete
 
 Description:
     Event handler for vehicle deletion from storage.
@@ -25,7 +25,7 @@ if !assert(params[
     ["_uuid", nil, [""]]
 ]) exitWith {};
 
-INFO_1("Vehicle %1 deleted; updating garage TOC",_uuid);
+LOG_1("Vehicle %1 deleted; updating garage TOC",_uuid);
 
 private _toc = _self get "_toc";
 _toc deleteAt _uuid;

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_method_writeKey
+Function: a3ovg_storage_ns_fnc_method_writeKey
 
 Description:
     Write value to namespace storage backend.

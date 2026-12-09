@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_sanitizeStoragePrefix
+Function: a3ovg_core_fnc_sanitizeStoragePrefix
 
 Description:
     Sanitize storage prefix by removing invalid characters.

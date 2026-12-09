@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "\z\a3ovg\addons\storage\script_macros.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_saveProperties
+Function: a3ovg_vehicle_fnc_saveProperties
 
 Description:
     Saves the vehicle properties to persistent storage.
@@ -34,7 +34,7 @@ if !assert(params[
 private _storage = [] call EFUNC(core,getStorage);
 private _key = [_uuid, "_properties"] joinString(_storage get "_prefixSeparator");
 
-INFO_2("Writing vehicle properties %1: %2",_key,_properties);
+LOG_2("Writing vehicle properties %1: %2",_key,_properties);
 _storage call["write", [SECTION_VEHICLE, _key, _properties]];
 
 nil;

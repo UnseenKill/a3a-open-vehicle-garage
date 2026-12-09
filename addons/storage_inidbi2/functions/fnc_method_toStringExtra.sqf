@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_method_toStringExtra
+Function: a3ovg_storage_inidbi2_fnc_method_toStringExtra
 
 Description:
     Provide extra details for stringification.

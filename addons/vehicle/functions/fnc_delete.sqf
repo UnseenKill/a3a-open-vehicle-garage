@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "\z\a3ovg\addons\storage\script_macros.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_delete
+Function: a3ovg_vehicle_fnc_delete
 
 Description:
     Delete the vehicle from storage.
@@ -27,7 +27,7 @@ if !assert(params[
     ["_uuid", "", [""]]
 ]) exitWith {};
 
-INFO_1("Deleting vehicle with UUID %1",_uuid);
+LOG_1("Deleting vehicle with UUID %1",_uuid);
 
 private _storage = [] call EFUNC(core,getStorage);
 

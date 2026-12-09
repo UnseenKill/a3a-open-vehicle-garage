@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_method_initialize
+Function: a3ovg_storage_ns_fnc_method_initialize
 
 Description:
     Initialize namespace storage backend.
@@ -33,7 +33,7 @@ if (!(isNil "_storage") && { !(_storage isEqualType createHashMap) }) then {
 };
 
 if (isNil "_storage") then {
-    INFO_1("profile namespace is uninitialized for storage_ns, creating new hashmap at %1",str _nsKey);
+    LOG_1("profile namespace is uninitialized for storage_ns, creating new hashmap at %1",str _nsKey);
     _storage = createHashMap;
     profileNamespace setVariable[_nsKey, _storage];
 };

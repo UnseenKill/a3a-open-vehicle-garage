@@ -1,5 +1,5 @@
 // COMPONENT should be defined in the script_component.hpp and included BEFORE this hpp
-#define PREFIX A3OVG
+#define PREFIX a3ovg
 
 #include "script_production.hpp"
 #include "script_version.hpp"
@@ -14,7 +14,8 @@
 
 // Define DEBUG_MODE_FULL for full debug mode when not in production
 #ifndef __A3OVG_PRODUCTION__
-    #define DEBUG_MODE_FULL
+    #define DEBUG_SYNCHRONOUS
+    //#define DEBUG_MODE_FULL
     //#define DEBUG_WITH_TRACE
 #endif
 

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_loadGarage
+Function: a3ovg_fnc_loadGarage
 
 Description:
     Load persistent garage data and initialize garage singleton.
@@ -27,10 +27,10 @@ A3OVG_FUNCTION_PREAMBLE(QFUNCMAIN(loadGarage));
 A3OVG_VERIFY_SERVER();
 A3OVG_MAKE_SCHEDULED(FUNCMAIN(loadGarage));
 
-INFO("Waiting for garage singleton to be created...");
+LOG("Waiting for garage singleton to be created...");
 waitUntil { !isNil QEGVAR(garage,garage) };
 
-INFO("Loading garage data...");
+LOG("Loading garage data...");
 EGVAR(garage,garage) call["load", []];
 EGVAR(garage,garage) call["sync", []];
 

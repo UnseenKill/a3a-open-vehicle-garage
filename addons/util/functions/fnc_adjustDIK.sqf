@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_adjustDIK
+Function: a3ovg_util_fnc_adjustDIK
 
 Description:
     Adjust DIK key code based on additional modifier keys.

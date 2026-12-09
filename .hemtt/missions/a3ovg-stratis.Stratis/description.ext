@@ -1,9 +1,15 @@
 #define __A3OVG_IS_3DEN__
 #define __A3OVG_UI_DEBUG_ACTION__
-//#define __A3OVG_USE_NS__
+//#define __A3OVG_USE_LOCAL_DIALOG__
+#define __A3OVG_USE_NS__
 #include "script_component.hpp"
-#include "dialog.hpp"
 
+#ifdef __A3OVG_USE_LOCAL_DIALOG__
+    #define __EVIL_BITCH_MONSTER_OF_DEATH__
+    #include "dialog.hpp"
+#endif // __A3OVG_USE_LOCAL_DIALOG__
+
+enableDebugConsole = 1;
 missionGroup = "A3OVG_MISSION_GROUP";
 
 import A3OVG_CONFIG_CLASS_BASE;

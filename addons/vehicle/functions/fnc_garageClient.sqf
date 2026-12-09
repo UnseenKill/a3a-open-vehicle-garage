@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_garageClient
+Function: a3ovg_vehicle_fnc_garageClient
 
 Description:
     Put vehicle into garage.
@@ -44,7 +44,7 @@ private _index = _attached findIf {
 };
 
 if (_index != -1) exitWith {
-    INFO_3("vehicle garaging of %1 denied by attached object %2 for %3",_vehicle,_attached select _index,player);
+    LOG_3("vehicle garaging of %1 denied by attached object %2 for %3",_vehicle,_attached select _index,player);
     [format[LELSTRING(UI,VehicleGarageDeniedAttached), A3OVG_VEH_NAME(_attached select _index)]] call EFUNC(ui,showHint);
 };
 

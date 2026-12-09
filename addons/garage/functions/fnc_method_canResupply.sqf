@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_canResupply
+Function: a3ovg_garage_fnc_method_canResupply
 
 Description:
     Determine if a garaged vehicle can resupply a given resupply type.
@@ -44,7 +44,7 @@ if !(_resupplyType in A3OVG_RESUPPLY_TYPES) exitWith {
 private _resupply = _self get "_resupply" get _resupplyType;
 
 if (_resupply get "vehicles" isEqualTo []) exitWith {
-    INFO_1("Resupply type %1 is not available in the garage.",_resupplyType);
+    LOG_1("Resupply type %1 is not available in the garage.",_resupplyType);
     false
 };
 

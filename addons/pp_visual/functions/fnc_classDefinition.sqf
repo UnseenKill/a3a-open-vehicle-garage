@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_visual_fnc_classDefinition
+Function: a3ovg_pp_visual_fnc_classDefinition
 
 Description:
     Return class definition hash map for simple position provider class.
@@ -35,5 +35,12 @@ createHashMapFromArray[
      * Call `callback` with vehicle position when available.
      * `callback` signature: `void callback(PositionProvider self, Position3D position, Vector vectorUp)`.
      */
-    METHOD_DEFINE(getPositionAsync)
+    METHOD_DEFINE(getPositionAsync),
+
+    /**
+     * hydrateVehicle(Object vehicle) -> Nothing
+     *
+     * Apply temporary customization or data to the vehicle object.
+     */
+    METHOD_DEFINE(hydrateVehicle)
 ];

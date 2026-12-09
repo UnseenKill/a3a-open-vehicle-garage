@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_resupplyVehicles
+Function: a3ovg_garage_fnc_resupplyVehicles
 
 Description:
     Server-side handler to resupply vehicles with given resupply type in the garage.
@@ -61,7 +61,7 @@ missionNamespace setVariable[_responseKey, _updates, _responseRecipient];
 
 _updates apply {
     _y call["write", [false]];
-    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, [_y]] call EFUNC(util,broadcastEvent);
+    [A3OVG_EVENT_VEHICLE_DATACHANGED, [_y]] call EFUNC(util,broadcastEvent);
 };
 
 nil;

@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_serializeMisc
+Function: a3ovg_vehicle_fnc_method_serializeMisc
 
 Description:
     Convert vehicle miscellaneous data to serializable data.

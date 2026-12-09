@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogPopStatusMessage
+Function: a3ovg_ui_fnc_dialogPopStatusMessage
 
 Description:
     Pop status bar message from stack and set it.
@@ -24,20 +24,20 @@ Author:
 // Don't bother spooling up the function in that case.
 if !(uiNamespace getVariable QGVAR(dialog) isEqualType displayNull) exitWith {};
 
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPopStatusMessage),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPopStatusMessage),_dialog);
 
-_display setVariable[QGVAR(messagePopping), true];
+_dialog setVariable[QGVAR(messagePopping), true];
 
-private _controls = _display getVariable QGVAR(controls);
-private _index = _display getVariable QGVAR(messageIndex);
+private _controls = _dialog getVariable QGVAR(controls);
+private _index = _dialog getVariable QGVAR(messageIndex);
 private _statusBar = _controls get "statusBar";
 
-_display setVariable[QGVAR(messageIndex), [1, 0] select _index];
+_dialog setVariable[QGVAR(messageIndex), [1, 0] select _index];
 
-private _item = if (_display getVariable QGVAR(messageStack) isEqualTo []) then {
+private _item = if (_dialog getVariable QGVAR(messageStack) isEqualTo []) then {
     [LLSTRING(GarageDialog_Status_Ready), false, 0];
 } else {
-    _display getVariable QGVAR(messageStack) deleteAt 0;
+    _dialog getVariable QGVAR(messageStack) deleteAt 0;
 };
 
 if !assert(_item params[
@@ -47,7 +47,7 @@ if !assert(_item params[
 ]) exitWith {};
 
 #ifndef __A3OVG_PRODUCTION__
-private _stack = _display getVariable QGVAR(messageStack);
+private _stack = _dialog getVariable QGVAR(messageStack);
 if (_stack isEqualTo []) then {
     TRACE_4(QFUNC(dialogPopStatusMessage),_message,_isError,_displayTime,_stack);
 } else {
@@ -58,22 +58,34 @@ if (_stack isEqualTo []) then {
 };
 #endif // __A3OVG_PRODUCTION__
 
-_statusBar select _index ctrlSetText _message;
+private _currentStatusBar = _statusBar select _index;
+private _backgroundColor = ctrlBackgroundColor _currentStatusBar;
+[_currentStatusBar, _backgroundColor] spawn {
+    params["_control","_backgroundColor"];
 
-if (_isError) then {
-    _statusBar select _index ctrlSetTextColor[1, 0.3, 0.15, 1];
-} else {
-    _statusBar select _index ctrlSetTextColor[1, 1, 1, 1];
+    _control ctrlSetBackgroundColor[1, 0.8, 0.8, 1];
+    uiSleep 0.25;
+    _control ctrlSetBackgroundColor _backgroundColor;
 };
 
-_statusBar select _index ctrlSetFade 0;
-_statusBar select _index ctrlCommit 0.15;
-_statusBar select (_display getVariable QGVAR(messageIndex)) ctrlSetFade 1;
-_statusBar select (_display getVariable QGVAR(messageIndex)) ctrlCommit 0.15;
+// TODO: CBA setting
+//playSound QGVAR(StatusBarNotification);
+_currentStatusBar ctrlSetText _message;
+
+if (_isError) then {
+    _currentStatusBar ctrlSetTextColor[1, 0.3, 0.15, 1];
+} else {
+    _currentStatusBar ctrlSetTextColor[1, 1, 1, 1];
+};
+
+_currentStatusBar ctrlSetFade 0;
+_currentStatusBar ctrlCommit 0.15;
+_statusBar select (_dialog getVariable QGVAR(messageIndex)) ctrlSetFade 1;
+_statusBar select (_dialog getVariable QGVAR(messageIndex)) ctrlCommit 0.15;
 
 if (_displayTime > 0) exitWith {
     // Unshift next message or revert to default status after delay
-    [_displayTime, _statusBar select _index] spawn {
+    [_displayTime, _currentStatusBar] spawn {
         params["_displayTime","_control"];
 
         waitUntil { !(isNull _control) && { ctrlCommitted _control } };
@@ -84,17 +96,17 @@ if (_displayTime > 0) exitWith {
     };
 };
 
-_display setVariable[QGVAR(messagePopping), nil];
+_dialog setVariable[QGVAR(messagePopping), nil];
 
-if (_display getVariable QGVAR(messageStack) isNotEqualTo []) then {
-    WARNING_2("%1: %2 messages still in stack, discarding.",QFUNC(dialogPopStatusMessage),count(_display getVariable QGVAR(messageStack)));
+if (_dialog getVariable QGVAR(messageStack) isNotEqualTo []) then {
+    WARNING_2("%1: %2 messages still in stack, discarding.",QFUNC(dialogPopStatusMessage),count(_dialog getVariable QGVAR(messageStack)));
 
-    while { _display getVariable QGVAR(messageStack) isNotEqualTo [] } do {
-        private _msg = _display getVariable QGVAR(messageStack) deleteAt 0;
+    while { _dialog getVariable QGVAR(messageStack) isNotEqualTo [] } do {
+        private _msg = _dialog getVariable QGVAR(messageStack) deleteAt 0;
         WARNING_2("%1: discard %2",QFUNC(dialogPopStatusMessage),_msg);
     };
 
-    _display setVariable[QGVAR(messageStack), []];
+    _dialog setVariable[QGVAR(messageStack), []];
 };
 
 nil;

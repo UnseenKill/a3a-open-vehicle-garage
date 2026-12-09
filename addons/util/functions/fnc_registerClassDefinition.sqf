@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_registerClassDefinition
+Function: a3ovg_util_fnc_registerClassDefinition
 
 Description:
     Register a class definition in the class definition registry.
@@ -51,7 +51,7 @@ if (_className in GVAR(classRegistry)) exitWith {
     ERROR_2("%1(): class definition already registered: %2",QFUNC(registerClassDefinition),str _className);
 };
 
-INFO_2("%1(): registering class definition for class %2",QFUNC(registerClassDefinition),str _className);
+LOG_2("%1(): registering class definition for class %2",QFUNC(registerClassDefinition),str _className);
 
 private _base = _definition get "#base";
 
@@ -61,7 +61,7 @@ if (!isNil "_base" && {_base isEqualType ""}) then {
     if (isNil "_baseDef") exitWith {
         ERROR_3("%1(): base class definition for %2 not found: %3",QFUNC(registerClassDefinition),str _className,str _base);
     };
-    INFO_3("%1(): resolved base class %2 for class %3",QFUNC(registerClassDefinition),str _base,str _className);
+    LOG_3("%1(): resolved base class %2 for class %3",QFUNC(registerClassDefinition),str _base,str _className);
     _definition set["#base", _baseDef];
 };
 

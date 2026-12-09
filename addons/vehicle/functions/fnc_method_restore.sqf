@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_restore
+Function: a3ovg_vehicle_fnc_method_restore
 
 Description:
     Restore the vehicle object from serialized data.
@@ -9,7 +9,7 @@ Parameters:
     0: _vehicle - Vehicle object to restore to <OBJECT>
 
 Optional:
-    1: _pylonMagazines - Array of pylon magazines to override <ARRAY> (default: [])
+    1: _pylonMagazines - Array of pylon magazines to override <ARRAY>
 
 Returns:
     Nothing
@@ -27,11 +27,11 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-private _pylonMagazines = param[1, [], [[]]];
+private _pylonMagazines = param[1, nil, [[]]];
 private _serialized = _self get "_serialized";
 private _weaponData = +(_serialized get "weaponry");
 
-if (_pylonMagazines isNotEqualTo []) then {
+if !(isNil "_pylonMagazines") then {
     if (count(_pylonMagazines) != count (_weaponData get "pylons")) then {
         ERROR_2("Pylon magazines count mismatch when restoring vehicle: expected %1, got %2",count(_weaponData get "pylons"),count _pylonMagazines);
     } else {

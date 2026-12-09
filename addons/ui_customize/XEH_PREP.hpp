@@ -1,0 +1,9 @@
+PREP(onControlActivated);
+PREP(onControlCreated);
+PREP(onDialogLoad);
+PREP(onDialogUnload);
+PREP(onEventVehicleSelectedPlacement);
+PREP(registerTabControl);
+PREP(updateCamera);
+PREP(updatePreview);
+PREP(updateUI);

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnLoad
+Function: a3ovg_ui_fnc_dialogTreeOnLoad
 
 Description:
     Function called when the vehicle tree control in the Garage Dialog is loaded.
@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE_WAIT_FOR_DISPLAY(QFUNC(dialogTreeOnLoad),_display);
+A3OVG_UI_FUNCTION_PREAMBLE_WAIT_FOR_DISPLAY(QFUNC(dialogTreeOnLoad),_dialog);
 
 if !assert(params[
     ["_treeView", nil, [controlNull]]
@@ -32,9 +32,9 @@ _treeView setVariable[QGVAR(loading), createHashMap];
 // Keeps track of categories already loaded
 _treeView setVariable[QGVAR(loaded), createHashMap];
 
-_treeView ctrlAddEventHandler["TreeExpanded", { call FUNC(dialogTreeOnExpanded) }];
-_treeView ctrlAddEventHandler["TreeSelChanged", { call FUNC(dialogTreeOnSelChanged) }];
+_treeView ctrlAddEventHandler["TreeExpanded", LINKFUNC(dialogTreeOnExpanded)];
+_treeView ctrlAddEventHandler["TreeSelChanged", LINKFUNC(dialogTreeOnSelChanged)];
 
-[A3OVG_EVENT_UI_TOCUPDATE, { call FUNC(dialogTreeOnUpdateTOC) }, [_treeView]] call FUNC(subscribeToEvent);
+[A3OVG_EVENT_UI_TOCUPDATE, LINKFUNC(dialogTreeOnUpdateTOC), [_treeView]] call FUNC(subscribeToEvent);
 
 nil;

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_vehicleSelect
+Function: a3ovg_core_fnc_vehicleSelect
 
 Description:
     Ungarage vehicle.
@@ -31,7 +31,6 @@ if !assert(params[
 
 if !assert([_request, [
     ["_pp", QUOTE(DOUBLES(PREFIX,pp_simple)), [""]],
-    ["_pylons", [], [[]]],
     ["_vehicle", nil, [createHashMap]]
 ]] call EFUNC(util,validateHashMap)) exitWith {};
 
@@ -49,7 +48,7 @@ private _provider = [_pp, [_request, _vehicle]] call EFUNC(util,new);
 if !assert(VALIDATE_OBJECT(_provider,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
 
 try {
-    _provider call["getPositionAsync", [{ call FUNC(vehiclePositionClient) }]];
+    _provider call["getPositionAsync", [LINKFUNC(vehiclePositionClient)]];
 } catch {
     ERROR_1("Error trying to get vehicle position from provider: %1",_exception);
     [_uuid, objNull] remoteExecCall[QFUNC(setMutex), 2];

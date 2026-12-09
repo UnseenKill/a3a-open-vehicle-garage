@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_purge
+Function: a3ovg_storage_fnc_method_purge
 
 Description:
     Purges items from storage based on defined criteria.
@@ -23,7 +23,7 @@ METHOD_PREAMBLE(purge);
 A3OVG_VERIFY_SERVER();
 
 private _prefix = param[0, nil, [""]];
-private _keys = _self call["getSectionKeys", [SECTION_TOC, _self get "_storagePrefix"]];
+private _keys = _self call["getSectionKeys", [SECTION_TOC, RETDEF(_prefix,_self get "_storagePrefix")]];
 
 _keys apply {
     TRACE_1(QFUNC(method_purge),_x);

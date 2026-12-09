@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_globalEvent
+Function: a3ovg_core_fnc_globalEvent
 
 Description:
     Wrapper for CBA_fnc_globalEvent.
@@ -28,7 +28,7 @@ Author:
 ---------------------------------------------------------------------------- */
 #ifndef __A3OVG_PRODUCTION__
 params [["_eventName", "", [""]]];
-"[EVENT] -----------------------------------------------------------------------" call CBA_fnc_log;
+LOG("[EVENT] -----------------------------------------------------------------------");
 LOG_3("%1(%2): %3 subscribers",QFUNC(globalEvent),_eventName,count(cba_events_eventNamespace getVariable[ARR_2(_eventName,[])]));
 #endif
 

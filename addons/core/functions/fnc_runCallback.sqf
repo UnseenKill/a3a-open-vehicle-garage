@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_api_fnc_runCallback
+Function: a3ovg_api_fnc_runCallback
 
 Description:
     Run callback code from config

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_playerIsIncapacitated
+Function: a3ovg_util_fnc_playerIsIncapacitated
 
 Description:
     Determines whether a player is incapacitated

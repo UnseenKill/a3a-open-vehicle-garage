@@ -1,0 +1,8 @@
+name = "this-call"
+severity = "Help"
+message = "Redundant _this argument in call"
+help = "Reduce `_this call foo` to `call foo`"
+label = "_this is redundant"
+
+[sqf.file]
+patterns = ["(?ix) \\b _this \\s+ call \\b"]

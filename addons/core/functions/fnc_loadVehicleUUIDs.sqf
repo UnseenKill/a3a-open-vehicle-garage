@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_loadVehicleUUIDs
+Function: a3ovg_core_fnc_loadVehicleUUIDs
 
 Description:
     Function to load vehicle data from the server for a list of vehicle UUIDs.
@@ -34,7 +34,7 @@ if !assert(params[
 private _payload = _vehicleUUIDs apply { [_x] call EFUNC(vehicle,load) }
     select { !isNil "_x" };
 
-INFO_2("sending vehicle data payload response for %1 to player ID %2",_uuid,_requestor);
+LOG_2("sending vehicle data payload response for %1 to player ID %2",_uuid,_requestor);
 
 missionNamespace setVariable[_uuid, _payload, _requestor];
 

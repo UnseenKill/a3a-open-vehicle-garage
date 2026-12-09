@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_write
+Function: a3ovg_storage_fnc_method_write
 
 Description:
     Save serialized data to storage backend.

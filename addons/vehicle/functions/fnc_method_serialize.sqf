@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_serialize
+Function: a3ovg_vehicle_fnc_method_serialize
 
 Description:
     Convert vehicle to serializable data.

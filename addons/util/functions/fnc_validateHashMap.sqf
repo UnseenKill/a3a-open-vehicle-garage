@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_validateHashMap
+Function: a3ovg_util_fnc_validateHashMap
 
 Description:
     Validate keys and values of a hash map like `params` does for arrays.
