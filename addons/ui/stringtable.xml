@@ -2,187 +2,187 @@
 <Project name="A3OVG">
     <Package name="UI">
         <Key ID="STR_A3OVG_UI_Component">
-            <English>A3OVG - UI Component</English>
+            <Original>A3OVG - UI Component</Original>
             <German>A3OVG - Benutzeroberfläche</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnClose_Label">
-            <English>Close</English>
+            <Original>Close</Original>
             <German>Schließen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnLock_Label">
-            <English>Lock Vehicle</English>
+            <Original>Lock Vehicle</Original>
             <German>Fahrzeug sperren</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnLock_Tooltip">
-            <English>Prevent others from removing this vehicle from the garage.</English>
+            <Original>Prevent others from removing this vehicle from the garage.</Original>
             <German>Verhindert, dass andere dieses Fahrzeug aus der Garage entfernen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRename_Label">
-            <English>Rename Vehicle</English>
+            <Original>Rename Vehicle</Original>
             <German>Fahrzeug umbenennen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnSpawn_Label">
-            <English>Select Vehicle</English>
+            <Original>Select Vehicle</Original>
             <German>Fahrzeug auswählen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnUnlock_Label">
-            <English>Unlock Vehicle</English>
+            <Original>Unlock Vehicle</Original>
             <German>Fahrzeug entsperren</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_PanelLeftTitle_Label">
-            <English>Available Vehicles</English>
+            <Original>Available Vehicles</Original>
             <German>Verfügbare Fahrzeuge</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_CategoryLoading">
-            <English>%1 (Loading from server...)</English>
+            <Original>%1 (Loading from server...)</Original>
             <German>%1 (Lade vom Server...)</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_Loading">
-            <English>Loading stuff...</English>
+            <Original>Loading stuff...</Original>
             <German>Lade Sachen...</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_NoVehiclesInGarage">
-            <English>You have no vehicles in your garage.</English>
+            <Original>You have no vehicles in your garage.</Original>
             <German>Du hast keine Fahrzeuge in deiner Garage.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_OperationTimedOut">
-            <English>Operation timed out after %1 seconds. Please try again.</English>
+            <Original>Operation timed out after %1 seconds. Please try again.</Original>
             <German>Die Operation wurde nach %1 Sekunden abgebrochen. Bitte versuche es erneut.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_Ready">
-            <English>Ready.</English>
+            <Original>Ready.</Original>
             <German>Bereit.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_ServerCategoryTimeout">
-            <English>Failed to load vehicle data from server: request timed out.</English>
+            <Original>Failed to load vehicle data from server: request timed out.</Original>
             <German>Fehler beim Laden der Fahrzeugdaten vom Server: Zeitüberschreitung der Anfrage.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_ServerTOCTimeout">
-            <English>Server did not respond in time. Please try again later.</English>
+            <Original>Server did not respond in time. Please try again later.</Original>
             <German>Der Server hat nicht rechtzeitig geantwortet. Bitte versuche es später erneut.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_VehicleClassUnknown">
-            <English>Unknown vehicle class "%1".</English>
+            <Original>Unknown vehicle class "%1".</Original>
             <German>Unbekannte Fahrzeugklasse "%1".</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_Status_WaitingForServerTOC">
-            <English>Waiting for server to send vehicle list...</English>
+            <Original>Waiting for server to send vehicle list...</Original>
             <German>Warte darauf, dass der Server die Fahrzeugliste sendet...</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TitleMain_Label">
-            <English>Vehicle Garage</English>
+            <Original>Vehicle Garage</Original>
             <German>Fahrzeuggarage</German>
         </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_TitlePoweredBy_Label">
-            <English>Powered by A3OVG</English>
+            <Original>Powered by A3OVG</Original>
             <German>Bereitgestellt von A3OVG</German>
         </Key>
         <Key ID="STR_A3OVG_UI_OpenGarageDenied">
-            <English>You are not allowed to open the garage.</English>
+            <Original>You are not allowed to open the garage.</Original>
             <German>Du darfst die Garage nicht öffnen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_OpenGarageUA">
-            <English>Open Garage</English>
+            <Original>Open Garage</Original>
             <German>Garage öffnen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryCar">
-            <English>Cars</English>
+            <Original>Cars</Original>
             <German>Autos</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryDefault">
-            <English>Default</English>
+            <Original>Default</Original>
             <German>Standard</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryHelicopter">
-            <English>Helicopters</English>
+            <Original>Helicopters</Original>
             <German>Hubschrauber</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryPlane">
-            <English>Planes</English>
+            <Original>Planes</Original>
             <German>Flugzeuge</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryShip">
-            <English>Ships</English>
+            <Original>Ships</Original>
             <German>Schiffe</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryTank">
-            <English>Armored vehicles</English>
+            <Original>Armored vehicles</Original>
             <German>Gepanzerte Fahrzeuge</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDenied">
-            <English>You are not allowed to garage this vehicle.</English>
+            <Original>You are not allowed to garage this vehicle.</Original>
             <German>Du darfst dieses Fahrzeug nicht abstellen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedAttached">
-            <English>Other vehicle "%1" attached to this vehicle cannot be garaged.</English>
+            <Original>Other vehicle "%1" attached to this vehicle cannot be garaged.</Original>
             <German>Ein anderes Fahrzeug "%1", das an dieses Fahrzeug befestigt ist, kann nicht abgestellt werden.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedAttachedToSomething">
-            <English>You cannot garage a vehicle that is attached to something.</English>
+            <Original>You cannot garage a vehicle that is attached to something.</Original>
             <German>Du kannst kein Fahrzeug abstellen, das an etwas befestigt ist.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedCrewed">
-            <English>You cannot garage a crewed vehicle.</English>
+            <Original>You cannot garage a crewed vehicle.</Original>
             <German>Du kannst kein besetztes Fahrzeug abstellen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedDead">
-            <English>You cannot garage a destroyed vehicle.</English>
+            <Original>You cannot garage a destroyed vehicle.</Original>
             <German>Du kannst kein Fahrzeug abstellen, das zerstört ist.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedLocked">
-            <English>You cannot garage a locked vehicle.</English>
+            <Original>You cannot garage a locked vehicle.</Original>
             <German>Du kannst kein abgeschlossenes Fahrzeug abstellen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedNotAVehicle">
-            <English>The object is not a vehicle.</English>
+            <Original>The object is not a vehicle.</Original>
             <German>Das Objekt ist kein Fahrzeug.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageDeniedTooFarFromVehicle">
-            <English>You are too far from the vehicle to garage it.</English>
+            <Original>You are too far from the vehicle to garage it.</Original>
             <German>Du bist zu weit vom Fahrzeug entfernt, um es abzustellen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageFailure">
-            <English>Failed to garage %1.</English>
+            <Original>Failed to garage %1.</Original>
             <German>Abstellen von %1 fehlgeschlagen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageSuccess">
-            <English>%1 has been garaged successfully.</English>
+            <Original>%1 has been garaged successfully.</Original>
             <German>%1 wurde erfolgreich abgestellt.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageUA">
-            <English>Garage vehicle</English>
+            <Original>Garage vehicle</Original>
             <German>Fahrzeug abstellen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleGarageUALong">
-            <English>Garage %1</English>
+            <Original>Garage %1</Original>
             <German>Fahrzeug %1 abstellen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleLockDeniedOwner">
-            <English>You are not the owner of this vehicle.</English>
+            <Original>You are not the owner of this vehicle.</Original>
             <German>Du bist nicht der Besitzer dieses Fahrzeugs.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleLockSuccess">
-            <English>%1 has been locked successfully.</English>
+            <Original>%1 has been locked successfully.</Original>
             <German>%1 wurde erfolgreich gesperrt.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleSelectAwaitMutex">
-            <English>Waiting for server to acknowledge reservation...</English>
+            <Original>Waiting for server to acknowledge reservation...</Original>
             <German>Warte darauf, dass der Server die Reservierung bestätigt...</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleSelectDeniedMutex">
-            <English>Another selection for this vehicle is in progress. Please wait a moment and try again.</English>
+            <Original>Another selection for this vehicle is in progress. Please wait a moment and try again.</Original>
             <German>Eine andere Fahrzeugauswahl ist im Gange. Bitte warte einen Moment und versuche es erneut.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleToggleLockDenied">
-            <English>You are not allowed to lock/unlock this vehicle.</English>
+            <Original>You are not allowed to lock/unlock this vehicle.</Original>
             <German>Du darfst dieses Fahrzeug nicht sperren/entsperren.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleUnlockDeniedOwner">
-            <English>You are not the owner of this vehicle.</English>
+            <Original>You are not the owner of this vehicle.</Original>
             <German>Du bist nicht der Besitzer dieses Fahrzeugs.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleUnlockSuccess">
-            <English>%1 has been unlocked successfully.</English>
+            <Original>%1 has been unlocked successfully.</Original>
             <German>%1 wurde erfolgreich entsperrt.</German>
         </Key>
     </Package>

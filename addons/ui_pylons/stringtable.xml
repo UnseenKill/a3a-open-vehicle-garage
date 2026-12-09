@@ -2,15 +2,15 @@
 <Project name="A3OVG">
     <Package name="UI_Pylons">
         <Key ID="STR_A3OVG_UI_Pylons_Component">
-            <English>A3OVG - UI Component (Pylons)</English>
+            <Original>A3OVG - UI Component (Pylons)</Original>
             <German>A3OVG - Benutzeroberfläche (Aufhängungen)</German>
         </Key>
         <Key ID="STR_A3OVG_UI_Pylons_Presets_Label">
-            <English>Use Preset</English>
+            <Original>Use Preset</Original>
             <German>Vorgabe benutzen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_Pylons_Tab_Label">
-            <English>Pylons</English>
+            <Original>Pylons</Original>
             <German>Aufhängungen</German>
         </Key>
     </Package>
