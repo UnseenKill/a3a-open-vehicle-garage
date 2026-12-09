@@ -42,8 +42,7 @@ private _vehicleClass = _self get "_vehicle" get "_className";
         params["_vehicle","_params"];
         _params params["_self"];
 
-        private _serialized = _self get "_vehicle" get "_serialized";
-        _self get "_vehicle" call["restoreCustomization", [_vehicle, _serialized get "custom"]];
+        _self call["hydrateVehicle", [_vehicle]];
     }, [_self]]],
     ["callbackPlaced", [{
         TRACE_1(QFUNC(pp_visual_getPositionAsync_placed),_this);

@@ -7,7 +7,10 @@ Description:
 
 Parameters:
     0: _vehicleClass - Vehicle class name <STRING>
-    0: _vehicleClass - Vehicle object <OBJECT>
+    1: _parameters - Vehicle placement parameters <HASHMAP>
+        - "_callbackAbort" : Callback when aborting placement <CODE> [void code(String vehicleClass)]
+        - "_callbackStart" : Callback when vehicle object created <CODE> [void code(Object vehicle)]
+        - "_callbackPlaced" : Callback when placement is completed <CODE> [void code(Object vehicle, Array position, Array vectorDirAndUp)]
 
 Optional:
 

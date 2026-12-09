@@ -81,5 +81,12 @@ createHashMapFromArray[
      *
      * Get vehicle hashmap object.
      */
-    METHOD_DEFINE_BODY(getVehicle,_self get "_vehicle")
+    METHOD_DEFINE_BODY(getVehicle,_self get "_vehicle"),
+
+    /**
+     * hydrateVehicle(Object vehicle) -> Nothing
+     *
+     * Apply temporary customization or data to the vehicle object.
+     */
+    METHOD_ABSTRACT(hydrateVehicle)
 ];
