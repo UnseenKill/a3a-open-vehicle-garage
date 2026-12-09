@@ -64,6 +64,10 @@ _vehicle setVariable["BIS_enableRandomization", false];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
 
+if assert(_parameters get "callbackStart" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
+    [_vehicle, _callbackParams] call _callbackCode;
+};
+
 _vehicle enableSimulation false;
 _vehicle allowDamage false;
 _vehicle lockInventory true;
@@ -72,10 +76,6 @@ _vehicle setPosATL [0,0,1000];
 _vehicle setVectorUp [0,0,1];
 _vehicle setDir 0;
 _vehicle setVariable[QGVAR(bbRelative), 0 boundingBoxReal _vehicle];
-
-if assert(_parameters get "callbackStart" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
-    [_vehicle, _callbackParams] call _callbackCode;
-};
 
 uiSleep 0.1;
 
