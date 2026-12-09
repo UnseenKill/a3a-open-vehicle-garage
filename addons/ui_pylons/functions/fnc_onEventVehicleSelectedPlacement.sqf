@@ -22,7 +22,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventVehicleSelectedPlacement),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventVehicleSelectedPlacement),_dialog);
 
 if !assert(params[
     ["_vehicle", nil, [createHashMap]],
@@ -31,8 +31,8 @@ if !assert(params[
 
 _request deleteAt "pylons";
 
-if !(isNil { _display getVariable QGVAR(pylonMagazines) }) then {
-    _request set["pylons", _display getVariable QGVAR(pylonMagazines)];
+if !(isNil { _dialog getVariable QGVAR(pylonMagazines) }) then {
+    _request set["pylons", _dialog getVariable QGVAR(pylonMagazines)];
 };
 
 nil;
