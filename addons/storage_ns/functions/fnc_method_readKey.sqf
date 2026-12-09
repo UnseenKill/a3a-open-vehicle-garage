@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_method_readKey
+Function: a3ovg_storage_ns_fnc_method_readKey
 
 Description:
     Read value from namespace storage backend.

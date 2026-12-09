@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_saveProperties
+Function: a3ovg_vehicle_fnc_method_saveProperties
 
 Description:
     Saves the current properties of the vehicle to the vehicle's data store.

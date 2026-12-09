@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogUpdateUI
+Function: a3ovg_ui_fnc_dialogUpdateUI
 
 Description:
     Updates the vehicle dialog UI elements based on the current state.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_interpolateColor
+Function: a3ovg_util_fnc_interpolateColor
 
 Description:
     Interpolates between two colors based on a value between 0 and 1

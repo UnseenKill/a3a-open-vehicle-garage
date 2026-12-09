@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_toString
+Function: a3ovg_vehicle_fnc_method_toString
 
 Description:
     Convert vehicle object to string representation.

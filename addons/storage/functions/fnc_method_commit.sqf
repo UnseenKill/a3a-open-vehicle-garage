@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_commit
+Function: a3ovg_storage_fnc_method_commit
 
 Description:
     Commit any pending changes to storage backend.

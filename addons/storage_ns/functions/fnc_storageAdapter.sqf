@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_storageAdapter
+Function: a3ovg_storage_ns_fnc_storageAdapter
 
 Description:
     Storage adapter implementation for namespace storage backend.

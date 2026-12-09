@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnExpanded
+Function: a3ovg_ui_fnc_dialogTreeOnExpanded
 
 Description:
     Event handler function called when a node in the vehicle tree view is

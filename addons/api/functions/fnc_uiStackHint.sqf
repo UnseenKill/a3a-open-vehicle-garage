@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_uiStackHint
+Function: a3ovg_fnc_uiStackHint
 
 Description:
     Add a hint to the current UI hint context

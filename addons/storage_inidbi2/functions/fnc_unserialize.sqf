@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_unserialize
+Function: a3ovg_storage_fnc_unserialize
 
 Description:
     Unserialize data previously serialized with A3OVG_storage_fnc_serialize.

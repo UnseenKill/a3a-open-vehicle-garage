@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogWaitUntilTrue
+Function: a3ovg_ui_fnc_dialogWaitUntilTrue
 
 Description:
     Waits until a given condition is true, showing a message while waiting.

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnUpdateTOC
+Function: a3ovg_ui_fnc_dialogOnUpdateTOC
 
 Description:
     Populate vehicle list after TOC update

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "\z\a3ovg\addons\storage\script_macros.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_delete
+Function: a3ovg_vehicle_fnc_delete
 
 Description:
     Delete the vehicle from storage.

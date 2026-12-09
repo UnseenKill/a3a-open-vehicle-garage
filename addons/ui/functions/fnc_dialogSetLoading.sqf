@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogSetLoading
+Function: a3ovg_ui_fnc_dialogSetLoading
 
 Description:
     Sets the loading state of the Garage Dialog, enabling or disabling UI elements

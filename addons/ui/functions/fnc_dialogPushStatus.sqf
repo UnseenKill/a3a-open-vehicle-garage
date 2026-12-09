@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogPushStatus
+Function: a3ovg_ui_fnc_dialogPushStatus
 
 Description:
     Set status bar message, revert after a delay

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnLoad
+Function: a3ovg_ui_fnc_dialogTreeOnLoad
 
 Description:
     Function called when the vehicle tree control in the Garage Dialog is loaded.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_getStorage
+Function: a3ovg_core_fnc_getStorage
 
 Description:
     Get storage interface singleton object.

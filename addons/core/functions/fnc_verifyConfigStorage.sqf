@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_verifyConfigStorage
+Function: a3ovg_core_fnc_verifyConfigStorage
 
 Description:
     Verify storage adapter configuration

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_triggerServerLoadUUIDs
+Function: a3ovg_ui_fnc_triggerServerLoadUUIDs
 
 Description:
     Function to request vehicle data from the server for a list of vehicle UUIDs.

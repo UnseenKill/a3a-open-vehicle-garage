@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_verifyConfigServer
+Function: a3ovg_core_fnc_verifyConfigServer
 
 Description:
     Verify server-specific configuration.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_sortTOC
+Function: a3ovg_vehicle_fnc_sortTOC
 
 Description:
     Sorts the vehicle Table of Contents (TOC) into a specific order for display

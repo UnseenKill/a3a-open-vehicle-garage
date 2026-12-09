@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_localEvent
+Function: a3ovg_core_fnc_localEvent
 
 Description:
     Wrapper for CBA_fnc_localEvent.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogPopStatusMessage
+Function: a3ovg_ui_fnc_dialogPopStatusMessage
 
 Description:
     Pop status bar message from stack and set it.

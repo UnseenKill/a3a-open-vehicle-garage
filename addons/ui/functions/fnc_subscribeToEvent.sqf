@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_subscribeToEvent
+Function: a3ovg_ui_fnc_subscribeToEvent
 
 Description:
     Subscribe to CBA; store event handler ID in internal array for cleanup.

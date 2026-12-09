@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogSetup
+Function: a3ovg_ui_fnc_dialogSetup
 
 Description:
     Set up event handlers and stuff for the Garage Dialog.

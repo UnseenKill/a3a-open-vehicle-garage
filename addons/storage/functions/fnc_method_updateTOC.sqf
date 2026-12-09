@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_updateTOC
+Function: a3ovg_storage_fnc_method_updateTOC
 
 Description:
     Update the Table of Contents (TOC) for vehicle storage.

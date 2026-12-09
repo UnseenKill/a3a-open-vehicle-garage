@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogAwaitSync
+Function: a3ovg_ui_fnc_dialogAwaitSync
 
 Description:
     Wait until client garage singleton is synchronized with server.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_storageAdapter
+Function: a3ovg_storage_inidbi2_fnc_storageAdapter
 
 Description:
     Storage adapter implementation for INIDBI2 storage backend.

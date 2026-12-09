@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogButtonLockOnClicked
+Function: a3ovg_ui_fnc_dialogButtonLockOnClicked
 
 Description:
     Function called when the Lock Button in the Garage Dialog is clicked. Toggles

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_getVehicleTOC
+Function: a3ovg_storage_fnc_method_getVehicleTOC
 
 Description:
     Retrieves the Table of Contents (TOC) for vehicles.

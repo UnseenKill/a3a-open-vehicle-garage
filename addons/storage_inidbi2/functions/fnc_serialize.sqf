@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_serialize
+Function: a3ovg_storage_inidbi2_fnc_serialize
 
 Description:
     Serialize value for storage in INIDBI2 backend.

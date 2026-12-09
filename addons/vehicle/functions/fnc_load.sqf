@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_load
+Function: a3ovg_vehicle_fnc_load
 
 Description:
     Instantiate vehicle object from saved data.

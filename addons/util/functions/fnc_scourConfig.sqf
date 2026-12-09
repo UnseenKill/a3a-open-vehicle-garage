@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_scourConfig
+Function: a3ovg_util_fnc_scourConfig
 
 Description:
     Recursively searches through a config structure for classes that meet a

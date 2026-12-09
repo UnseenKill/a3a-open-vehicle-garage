@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_method_deleteKey
+Function: a3ovg_storage_inidbi2_fnc_method_deleteKey
 
 Description:
     Delete all entries associated with given key from INIDBI2 storage backend.

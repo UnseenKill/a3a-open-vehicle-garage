@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_save
+Function: a3ovg_garage_fnc_method_save
 
 Description:
     Save garage data to storage.

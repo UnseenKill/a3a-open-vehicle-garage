@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnSelChanged
+Function: a3ovg_ui_fnc_dialogTreeOnSelChanged
 
 Description:
     Event handler function called when the selection in the vehicle tree view

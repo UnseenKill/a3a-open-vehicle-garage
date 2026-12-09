@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogFetchCategory
+Function: a3ovg_ui_fnc_dialogFetchCategory
 
 Description:
     Function to fetch vehicle data for all vehicles in a given category from

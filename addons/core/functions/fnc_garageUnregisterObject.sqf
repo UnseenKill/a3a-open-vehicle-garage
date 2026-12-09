@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_garageUnregisterObject
+Function: a3ovg_core_fnc_garageUnregisterObject
 
 Description:
     Unregister an object as an interactable garage

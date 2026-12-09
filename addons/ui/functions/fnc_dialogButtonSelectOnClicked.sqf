@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogButtonSelectOnClicked
+Function: a3ovg_ui_fnc_dialogButtonSelectOnClicked
 
 Description:
     Handler for when the "Select" button is clicked in the dialog.

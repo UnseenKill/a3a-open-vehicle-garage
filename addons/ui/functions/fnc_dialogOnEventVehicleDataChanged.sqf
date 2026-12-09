@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnEventVehicleDataChanged
+Function: a3ovg_ui_fnc_dialogOnEventVehicleDataChanged
 
 Description:
     CBA event handler function called when a vehicle properties changed.

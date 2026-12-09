@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_canResupplyFuel
+Function: a3ovg_fnc_canResupplyFuel
 
 Description:
     Whether vehicles can be resupplied with fuel from some garaged vehicle.

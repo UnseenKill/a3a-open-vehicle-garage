@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_new
+Function: a3ovg_vehicle_fnc_new
 
 Description:
     Creates a new vehicle object from a given vehicle object.

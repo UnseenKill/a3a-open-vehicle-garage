@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnEventGarageChanged
+Function: a3ovg_ui_fnc_dialogOnEventGarageChanged
 
 Description:
     Function called when the Garage data has changed. Updates the UI to reflect

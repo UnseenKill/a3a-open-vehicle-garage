@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_hasResupplyCapability
+Function: a3ovg_vehicle_fnc_method_hasResupplyCapability
 
 Description:
     Check if the vehicle has a certain resupply capability.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_setObjectColor
+Function: a3ovg_util_fnc_setObjectColor
 
 Description:
     Changes all hidden selection textures of an object to a specified color.

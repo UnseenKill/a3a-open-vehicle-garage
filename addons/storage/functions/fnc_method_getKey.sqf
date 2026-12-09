@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_getKey
+Function: a3ovg_storage_fnc_method_getKey
 
 Description:
     Retrieve storage key for given UUID.

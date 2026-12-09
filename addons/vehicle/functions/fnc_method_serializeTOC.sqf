@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_serializeTOC
+Function: a3ovg_vehicle_fnc_method_serializeTOC
 
 Description:
     Serialize vehicle Table of Contents data.

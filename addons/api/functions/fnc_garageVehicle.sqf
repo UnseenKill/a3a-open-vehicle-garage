@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_garageVehicle
+Function: a3ovg_fnc_garageVehicle
 
 Description:
     Put a vehicle into the garage
