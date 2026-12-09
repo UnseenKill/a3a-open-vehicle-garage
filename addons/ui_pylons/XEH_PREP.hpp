@@ -5,5 +5,6 @@ PREP(onDialogLoad);
 PREP(onEventMagazineSelect);
 PREP(onEventMirrorToggle);
 PREP(onEventPresetSelect);
+PREP(onEventVehicleSelectedPlacement);
 PREP(onEventVehicleSelectionChanged);
 PREP(registerTabControl);
