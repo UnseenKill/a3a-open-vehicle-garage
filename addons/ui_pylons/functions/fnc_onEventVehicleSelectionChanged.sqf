@@ -40,6 +40,8 @@ if (isNil "_vehicle") exitWith {};
 
 private _aircraft = _vehicle get "_className";
 
+if !(_aircraft isKindOf "Air") exitWith {};
+
 private _config = configFile >> "CfgVehicles" >> _aircraft;
 private _pylonsConfig = _config >> "Components" >> "TransportPylonsComponent";
 private _cfgMagazines = configFile >> "CfgMagazines";

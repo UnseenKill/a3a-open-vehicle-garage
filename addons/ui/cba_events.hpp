@@ -222,6 +222,19 @@
 #define A3OVG_EVENT_UI_VEHICLE_DATACHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleDataChanged))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT
+        Triggered when a vehicle is selected for placement.
+
+    Parameters:
+        0: vehicle - Vehicle selected for placement <HASHMAP>
+        1: request - Request data for vehicle placement provider <HASHMAP>
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectedPlacement))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED
         Triggered when a vehicle is selected from tree view.
 

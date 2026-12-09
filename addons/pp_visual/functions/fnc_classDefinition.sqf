@@ -35,5 +35,12 @@ createHashMapFromArray[
      * Call `callback` with vehicle position when available.
      * `callback` signature: `void callback(PositionProvider self, Position3D position, Vector vectorUp)`.
      */
-    METHOD_DEFINE(getPositionAsync)
+    METHOD_DEFINE(getPositionAsync),
+
+    /**
+     * hydrateVehicle(Object vehicle) -> Nothing
+     *
+     * Apply temporary customization or data to the vehicle object.
+     */
+    METHOD_DEFINE(hydrateVehicle)
 ];

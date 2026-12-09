@@ -37,8 +37,6 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
 
 [_uuid, player] remoteExecCall[QEFUNC(core,setMutex), 2];
 
-private _pylons = _dialog getVariable QGVAR(pylonMagazines);
-
 [
     LLSTRING(VehicleSelectAwaitMutex),
     {
@@ -48,17 +46,19 @@ private _pylons = _dialog getVariable QGVAR(pylonMagazines);
     },
     {
         TRACE_1(QFUNC(dialogButtonSelectOnClicked),_this);
-        params["_uuid","_vehicle","_pylons"];
+        params["_uuid","_vehicle"];
+
+        private _request = createHashMapFromArray[
+            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
+            ["_vehicle", _vehicle]
+        ];
+
+        [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,localEvent);
 
         while { dialog } do { closeDialog 0 };
-
-        [createHashMapFromArray[
-            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
-            ["_pylons", _pylons],
-            ["_vehicle", _vehicle]
-        ]] call EFUNC(core,vehicleSelect);
+        [_request] call EFUNC(core,vehicleSelect);
     },
-    [_uuid, _vehicle, +RETDEF(_pylons,[])]
+    [_uuid, _vehicle]
 ] call FUNC(dialogWaitUntilTrue);
 
 nil;

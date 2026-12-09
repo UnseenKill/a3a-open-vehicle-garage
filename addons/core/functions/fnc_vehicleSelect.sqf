@@ -31,7 +31,6 @@ if !assert(params[
 
 if !assert([_request, [
     ["_pp", QUOTE(DOUBLES(PREFIX,pp_simple)), [""]],
-    ["_pylons", [], [[]]],
     ["_vehicle", nil, [createHashMap]]
 ]] call EFUNC(util,validateHashMap)) exitWith {};
 
