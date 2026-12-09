@@ -24,7 +24,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(triggerServerLoadUUIDs),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(triggerServerLoadUUIDs),_dialog);
 A3OVG_MAKE_SCHEDULED(FUNC(triggerServerLoadUUIDs));
 
 if !assert(params[
@@ -67,7 +67,7 @@ if (isNil "_result") exitWith {
 LOG_2("response to request %1 received from server after %2 seconds.",_waitUUID,diag_tickTime - _stamp);
 
 private _data = missionNamespace getVariable _waitUUID;
-private _vehicles = _display getVariable QGVAR(vehicles);
+private _vehicles = _dialog getVariable QGVAR(vehicles);
 
 _data apply {
     if assert(VALIDATE_OBJECT(_x,QUOTE(DOUBLES(PREFIX,vehicle)))) then {

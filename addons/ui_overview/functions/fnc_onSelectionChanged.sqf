@@ -20,9 +20,9 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_display);
+A3OVG_UI_FUNCTION_PREAMBLE(A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED,_dialog);
 
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _vehicle = param[0, nil];
 
 allControls(_controls get "previewTabHostCtrl") apply {
@@ -32,7 +32,7 @@ allControls(_controls get "previewTabHostCtrl") apply {
 if (isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];
-private _data = _display getVariable QEGVAR(ui,toc) get _uuid;
+private _data = _dialog getVariable QEGVAR(ui,toc) get _uuid;
 
 if !assert(!isNil "_data") exitWith {};
 

@@ -20,14 +20,14 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventVehicleDataChanged),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventVehicleDataChanged),_dialog);
 
 if !assert(params[
     ["_vehicle", nil, [createHashMap]]
 ]) exitWith {};
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
-private _vehicles = _display getVariable QGVAR(vehicles);
+private _vehicles = _dialog getVariable QGVAR(vehicles);
 private _uuid = _vehicle call["getUUID", []];
 
 if !(_uuid in _vehicles) then {
@@ -38,9 +38,9 @@ _vehicles set[_uuid, _vehicle];
 
 [_vehicle] call FUNC(dialogTreeUpdateVehicleEntry);
 
-if ((!isNil { _display getVariable QGVAR(vehicle) }) && 
-    { (_display getVariable QGVAR(vehicle) call["getUUID", []]) isEqualTo _uuid }) then {
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_display getVariable QGVAR(vehicle)]] call EFUNC(core,localEvent);
+if ((!isNil { _dialog getVariable QGVAR(vehicle) }) && 
+    { (_dialog getVariable QGVAR(vehicle) call["getUUID", []]) isEqualTo _uuid }) then {
+    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_dialog getVariable QGVAR(vehicle)]] call EFUNC(core,localEvent);
 };
 
 nil;

@@ -23,14 +23,14 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(dialogRenderTabButtons),_this);
 
-private _display = uiNamespace getVariable QGVAR(dialog);
+private _dialog = uiNamespace getVariable QGVAR(dialog);
 private _tabIndex = param[0, 0, [0]];
-private _tabButtonsList = _display displayCtrl IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS;
+private _tabButtonsList = _dialog displayCtrl IDC_RSCGARAGEDIALOG_LIST_TAB_BUTTONS;
 private _maxButtons = UI_TAB_BUTTONS_MAX;
 
 lbClear _tabButtonsList;
 
-private _tabControls = _display getVariable QGVAR(tabHosts) select {
+private _tabControls = _dialog getVariable QGVAR(tabHosts) select {
     !isNil { _x getVariable QGVAR(label) }
 };
 

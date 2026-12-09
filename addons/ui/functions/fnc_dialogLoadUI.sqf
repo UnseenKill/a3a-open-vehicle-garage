@@ -18,17 +18,17 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogLoadUI),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogLoadUI),_dialog);
 
-private _garage = _display getVariable QGVAR(garage);
+private _garage = _dialog getVariable QGVAR(garage);
 
 // Set dialog to "loading" and trigger loading of TOC from server
 [true] call FUNC(dialogSetLoading);
 [{
-    params["_display","_garage"];
+    params["_dialog","_garage"];
 
     private _toc = _garage call["getVehicleTOC", []];
-    _display setVariable[QGVAR(toc), _toc];
+    _dialog setVariable[QGVAR(toc), _toc];
 
     TRACE_1(QFUNC(dialogOnLoad),_toc);
 
@@ -40,8 +40,8 @@ private _garage = _display getVariable QGVAR(garage);
     [] call FUNC(dialogOnUpdateTOC);
     [false] call FUNC(dialogSetLoading);
 
-    [{ ctrlSetFocus _this }, _display getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;
+    [{ ctrlSetFocus _this }, _dialog getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;
 
-}, [_display, _garage]] spawn FUNC(dialogAwaitSync);
+}, [_dialog, _garage]] spawn FUNC(dialogAwaitSync);
 
 nil;

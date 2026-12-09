@@ -26,7 +26,7 @@ Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 A3OVG_MAKE_SCHEDULED(FUNC(dialogWaitUntilTrue));
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogWaitUntilTrue),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogWaitUntilTrue),_dialog);
 
 if !assert(params[
     ["_message", nil, [""]],
@@ -46,7 +46,7 @@ private _abort = false;
 while { !(_abort || { _params call _condition }) } do {
     uiSleep 0.1;
 
-    if (!dialog || { isNull _display }) then {
+    if (!dialog || { isNull _dialog }) then {
         WARNING("Dialog closed while waiting.");
         _abort = true;
         break;

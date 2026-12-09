@@ -22,10 +22,10 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(updateCamera),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(updateCamera),_dialog);
 
 private _camera = uiNamespace getVariable QGVAR(cameraPiP);
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _camViewParams = _controls get "customizePicPip" getVariable QGVAR(camera);
 private _camDelta = param[0, [0,0,0], [[]]];
 private _camCommit = param[1, 0, [0]];

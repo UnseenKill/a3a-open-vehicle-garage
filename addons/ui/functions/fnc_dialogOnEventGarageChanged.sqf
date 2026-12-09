@@ -19,7 +19,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventGarageChanged),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventGarageChanged),_dialog);
 
 [] call FUNC(dialogLoadUI);
 

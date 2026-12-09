@@ -21,7 +21,7 @@ Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 #pragma hemtt ignore_variables ["_thisArgs"]
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeOnUpdateTOC),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeOnUpdateTOC),_dialog);
 
 if !assert(params[
     ["_toc", nil, [createHashMap]]

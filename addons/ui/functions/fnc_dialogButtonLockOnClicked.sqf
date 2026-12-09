@@ -20,14 +20,14 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonLockOnClicked),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonLockOnClicked),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]]
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _vehicle = _display getVariable QGVAR(vehicle);
+private _vehicle = _dialog getVariable QGVAR(vehicle);
 if !assert(!isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];

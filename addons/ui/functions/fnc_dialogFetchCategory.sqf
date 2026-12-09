@@ -22,7 +22,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogFetchCategory),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogFetchCategory),_dialog);
 
 if !assert(params[
     ["_treeView", nil, [controlNull]],

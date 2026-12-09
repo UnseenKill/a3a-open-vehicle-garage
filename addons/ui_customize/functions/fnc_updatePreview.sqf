@@ -20,9 +20,9 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTabCustomizeUpdatePreview),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTabCustomizeUpdatePreview),_dialog);
 
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 if (isNil { uiNamespace getVariable QGVAR(cameraPiP) }) exitWith {};
 

@@ -6,7 +6,7 @@ Description:
     Update color selection, model customization
 
 Parameters:
-    0: _display - Dialog display <DISPLAY>
+    0: _dialog - Dialog display <DISPLAY>
     1: _tabHostCtrl - Tab host control <CONTROL>
 
 Optional:
@@ -25,18 +25,18 @@ Author:
 TRACE_1(QFUNC(updateUI),_this);
 
 if !assert(params[
-    ["_display", nil, [displayNull]],
+    ["_dialog", nil, [displayNull]],
     ["_tabHostCtrl", nil, [controlNull]]
 ]) exitWith {};
 
-if !assert(!isNull _display) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 
 if (isNil "_vehicle") exitWith {};
 
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _data = _vehicle get "_serialized";
 private _vehicleClass = _data get "class";
 private _customization = _data get "custom";

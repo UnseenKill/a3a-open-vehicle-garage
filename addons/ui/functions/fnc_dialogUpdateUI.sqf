@@ -22,7 +22,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogUpdateUI),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogUpdateUI),_dialog);
 
 #define APPLY_LOCK() if true then { \
     allControls _hostCtrl select { ctrlType _x in[CT_ACTIVETEXT, CT_BUTTON] } apply { \
@@ -55,8 +55,8 @@ private _hardLock = _args param[1, false, [true]];
 GVAR(delayUpdateUI) = nil;
 TRACE_1(QFUNC(dialogUpdateUI),[ARR_2(_isUiAvailable,_hardLock)]);
 
-private _controls = _display getVariable QGVAR(controls);
-private _vehicle = _display getVariable QGVAR(vehicle);
+private _controls = _dialog getVariable QGVAR(controls);
+private _vehicle = _dialog getVariable QGVAR(vehicle);
 private _haveSelection = !(isNil "_vehicle");
 private ["_control","_hostCtrl","_isLocked"];
 
@@ -76,7 +76,7 @@ if (!_isLocked && { _vehicle call["isLocked", []] }) then {
 _isLocked = !_isUiAvailable || { !_haveSelection };
 
 [IDC_RSCGARAGEDIALOG_BTN_MINI_LOCK, IDC_RSCGARAGEDIALOG_BTN_MINI_RENAME] apply {
-    private _button = _display displayCtrl _x;
+    private _button = _dialog displayCtrl _x;
     _button ctrlEnable !(_isLocked);
 };
 
@@ -103,9 +103,9 @@ private _label = [LSTRING(GarageDialog_BtnLock_Label), LSTRING(GarageDialog_BtnU
     !(isNil "_vehicle") && { _vehicle call["isLocked", []] }
 );
 
-_display displayCtrl IDC_RSCGARAGEDIALOG_BTN_LOCK ctrlSetText localize _label;
-_display displayCtrl IDC_RSCGARAGEDIALOG_BTN_MINI_LOCK ctrlSetTooltip localize _label;
+_dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_LOCK ctrlSetText localize _label;
+_dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_MINI_LOCK ctrlSetTooltip localize _label;
 
-[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_display, !_isUiAvailable || _hardLock]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_dialog, !_isUiAvailable || _hardLock]] call EFUNC(core,localEvent);
 
 nil;

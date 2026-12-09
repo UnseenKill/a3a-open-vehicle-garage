@@ -21,16 +21,16 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onMiniButtonClicked),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onMiniButtonClicked),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]]
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _garage = _display getVariable QEGVAR(ui,garage);
+private _garage = _dialog getVariable QEGVAR(ui,garage);
 private _resupplyType = _control getVariable QGVAR(resupplyType);
-private _vehicle = _display getVariable QEGVAR(ui,vehicle);
+private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 
 if assert(_garage call["canResupply", [_resupplyType, _vehicle]]) then {
     _control ctrlEnable false;

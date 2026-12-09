@@ -32,8 +32,8 @@ if !assert(!isNull _dialog) exitWith {};
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, LINKFUNC(onDialogUnload)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
     params[["_vehicle", nil]];
-    _thisArgs params[["_display", nil, [displayNull]]];
-    private _controls = _display getVariable QEGVAR(ui,controls);
+    _thisArgs params[["_dialog", nil, [displayNull]]];
+    private _controls = _dialog getVariable QEGVAR(ui,controls);
     private _tabHostCtrl = _controls get "customizeTabHostCtrl";
 
     if (_tabHostCtrl getVariable[QEGVAR(ui,isActiveTab), false]) then {
@@ -44,7 +44,7 @@ if !assert(!isNull _dialog) exitWith {};
     if (isNil "_vehicle") exitWith {};
 
     [] call FUNC(updatePreview);
-    [_display, _tabHostCtrl] call FUNC(updateUI);
+    [_dialog, _tabHostCtrl] call FUNC(updateUI);
 }, [_dialog]] call EFUNC(ui,subscribeToEvent);
 
 nil;

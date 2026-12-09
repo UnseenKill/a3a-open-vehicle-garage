@@ -20,7 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventMirrorToggle),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(onEventMirrorToggle),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]],
@@ -28,7 +28,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _controls = _display getVariable QEGVAR(ui,controls);
+private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _tabHostCtrl = _controls get "pylonsDynamicPylonsHostCtrl";
 private _pylonControls = _tabHostCtrl getVariable QGVAR(controls);
 
