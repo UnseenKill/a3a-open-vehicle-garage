@@ -29,6 +29,9 @@ if !assert(!isNull _vehicle) exitWith {};
 private _request = _self call["getRequest", []];
 private _vehicleOO = _self call["getVehicle", []];
 
+private _serialized = _vehicleOO get "_serialized";
+_serialized set["custom", _request get "customization"];
+
 _vehicleOO call["restore", [_vehicle, _request get "pylons"]];
 
 nil;

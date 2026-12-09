@@ -59,6 +59,9 @@ _combo ctrlAddEventHandler["LBSelChanged", {
     private _customization = [_previewVehicle] call BIS_fnc_getVehicleCustomization;
     _customization select 0 set[0, _control lbData _selectedIndex];
     ([_previewVehicle] + _customization) call BIS_fnc_initVehicle;
+
+    private _dialog = ctrlParent _control;
+    _dialog setVariable[QGVAR(customization), _customization];
 }];
 
 private _changeToColor = {
@@ -94,6 +97,7 @@ _control ctrlAddEventHandler["LBDblClick", {
     params["_control", "_selectedIndex"];
 
     private _className = _control lnbData[_selectedIndex, 0];
+    private _dialog = ctrlParent _control;
     private _previewVehicle = uiNamespace getVariable QGVAR(previewVehicle);
     private _customization = _previewVehicle getVariable QGVAR(customization);
     private _bisCustomization = [_previewVehicle] call BIS_fnc_getVehicleCustomization;
@@ -113,6 +117,7 @@ _control ctrlAddEventHandler["LBDblClick", {
     })];
 
     ([_previewVehicle] + _bisCustomization) call BIS_fnc_initVehicle;
+    _dialog setVariable[QGVAR(customization), _bisCustomization];
 }];
 
 #define CAM_COMMIT_DELAY 0.5
