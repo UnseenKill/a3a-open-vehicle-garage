@@ -146,7 +146,7 @@ _items apply {
     _ctrl ctrlCommit 0;
     _ctrl ctrlSetText(_label + ":");
 
-    _ctrl = _dialog ctrlCreate[[QEGVAR(ui,RscText),QGVAR(RscEdit)] select _edit, -1, _hostControl];
+    _ctrl = _dialog ctrlCreate[[QGVAR(RscText),QGVAR(RscEdit)] select _edit, -1, _hostControl];
     _ctrl ctrlSetPosition[_hostWidth / 5, _line * UI_LINE_HEIGHT, _hostWidth / 5 * 4, [UI_LINE_HEIGHT, UI_GRID_H] select _edit];
     _ctrl ctrlSetFontHeight([UI_LINE_HEIGHT, UI_GRID_H] select _edit);
     _ctrl ctrlCommit 0;

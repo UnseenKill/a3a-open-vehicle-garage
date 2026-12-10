@@ -6,11 +6,17 @@ FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscStructuredText);
 FORWARD(RscText);
+FORWARD(EGVAR(ui,RscText));
 
 class GVAR(RscEdit): RscEdit {
     canModify = 0;
+    shadow = 2;
     style = ST_NO_RECT;
     font = "EtelkaMonospacePro";
+};
+
+class GVAR(RscText): EGVAR(ui,RscText) {
+    shadow = 2;
 };
 
 class GVAR(TabControl): RscControlsGroup {
