@@ -24,6 +24,13 @@ class GVAR(TabControl): RscControlsGroup {
             colorBackground[] = {0.475, 0.522, 0.506, 1};
         };
 
+        class BGGradient: RscPicture {
+            w = QUOTE(UI_TABHOSTCTL_WIDTH);
+            y = QUOTE(8 * UI_LINE_HEIGHT);
+            h = QUOTE(8 * UI_LINE_HEIGHT);
+            text = QPATHTOEF(ui,icons\overview-bg.paa);
+        };
+
         class VehicleEditorPreview: RscPicture {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC_EDITORPREVIEW;
             text = "\A3\EditorPreviews_F\Data\CfgVehicles\B_MRAP_01_hmg_F.jpg";
@@ -59,9 +66,9 @@ class GVAR(TabControl): RscControlsGroup {
 
         class VehicleDynamicText: RscControlsGroup {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST;
-            y = QUOTE(8 * UI_LINE_HEIGHT + UI_PADDING_Y);
+            y = QUOTE(4 * UI_LINE_HEIGHT + UI_PADDING_Y);
             w = QUOTE(UI_TABHOSTCTL_WIDTH);
-            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT - UI_PADDING_Y);
+            h = QUOTE(UI_TABHOSTCTL_HEIGHT - 4 * UI_LINE_HEIGHT - UI_PADDING_Y);
             sizeEx = QUOTE(safeZoneH * 0.02);
         };
     };
