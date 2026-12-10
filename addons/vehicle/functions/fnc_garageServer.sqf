@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [[_vehicle1, _vehicle2], _player] call A3OVG_vehicle_fnc_garageServer;
+    [[_vehicle1, _vehicle2], _player] call a3ovg_vehicle_fnc_garageServer;
     (end example)
 
 Returns:

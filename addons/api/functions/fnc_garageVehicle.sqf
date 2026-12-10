@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [vehicle1] call A3OVG_fnc_garageVehicle;
+    [vehicle1] call a3ovg_fnc_garageVehicle;
     (end example)
 
 Returns:

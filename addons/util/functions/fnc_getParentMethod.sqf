@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [_self, "thisMethod"] call A3OVG_util_fnc_getParentMethod;
+    [_self, "thisMethod"] call a3ovg_util_fnc_getParentMethod;
     (end example)
 
 Returns:

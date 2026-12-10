@@ -3,7 +3,7 @@
 Function: a3ovg_storage_fnc_unserialize
 
 Description:
-    Unserialize data previously serialized with A3OVG_storage_fnc_serialize.
+    Unserialize data previously serialized with a3ovg_storage_fnc_serialize.
 
 Parameters:
     0: _serialized - Serialized data <STRING>

@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_core_fnc_compileCallbacks;
+    [] call a3ovg_core_fnc_compileCallbacks;
     (end example)
 
 Returns:

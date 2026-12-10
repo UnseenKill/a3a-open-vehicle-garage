@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [building1] call A3OVG_fnc_userActionOpenGarageAdd;
+    [building1] call a3ovg_fnc_userActionOpenGarageAdd;
     (end example)
 
 Returns:

@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [player] call A3OVG_util_fnc_playerIsIncapacitated;
+    [player] call a3ovg_util_fnc_playerIsIncapacitated;
     (end example)
 
 Returns:

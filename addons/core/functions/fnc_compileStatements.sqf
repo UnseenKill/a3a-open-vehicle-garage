@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [["a=b+c"]] call A3OVG_core_fnc_compileStatements;
+    [["a=b+c"]] call a3ovg_core_fnc_compileStatements;
     (end example)
 
 Returns:

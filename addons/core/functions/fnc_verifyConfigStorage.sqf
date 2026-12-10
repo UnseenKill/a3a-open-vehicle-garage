@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [_config] call A3OVG_core_fnc_verifyConfigStorage;
+    [_config] call a3ovg_core_fnc_verifyConfigStorage;
     (end example)
 
 Returns:

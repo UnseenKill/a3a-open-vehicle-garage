@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_openGarage;
+    [] call a3ovg_fnc_openGarage;
     (end example)
 
 Returns:
