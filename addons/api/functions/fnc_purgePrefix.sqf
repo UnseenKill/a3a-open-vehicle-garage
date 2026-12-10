@@ -13,10 +13,10 @@ Optional:
 Example:
     (begin example)
     // Delete all data with no prefix
-    [] call A3OVG_fnc_purgePrefix;
+    [] call a3ovg_fnc_purgePrefix;
 
     // If prefixes are enabled (set), delete all data with the prefix "prefix"
-    ["prefix"] call A3OVG_fnc_purgePrefix;
+    ["prefix"] call a3ovg_fnc_purgePrefix;
     (end example)
 
 Returns:

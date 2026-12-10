@@ -1,7 +1,9 @@
 PREP(classDefinition);
 PREP(resupplyVehicles);
+PREP(sortTOC);
 
 PREP(method_CTOR);
+PREP(method_apply);
 PREP(method_calculateResupply);
 PREP(method_canResupply);
 PREP(method_doResupply);

@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    ["Hello, %1", "world"] call A3OVG_fnc_uiStackHint;
+    ["Hello, %1", "world"] call a3ovg_fnc_uiStackHint;
     (end example)
 
 Returns:

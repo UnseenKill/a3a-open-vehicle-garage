@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [vehicle player] call A3OVG_util_fnc_vehicleCanTakeFuel;
+    [vehicle player] call a3ovg_util_fnc_vehicleCanTakeFuel;
     (end example)
 
 Returns:

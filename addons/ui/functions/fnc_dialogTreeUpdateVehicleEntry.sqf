@@ -92,7 +92,7 @@ if !isClass(configFile >> "CfgVehicles" >> (_vehicle get "_className")) then {
 
     TRACE_2(QFUNC(dialogTreeUpdateVehicleEntry),_uuid,_locked);
 
-    if !(_vehicle call["isLocked", []]) then {
+    if !(_locked) then {
         _treeView tvSetPictureRight[_nodePath, "#(rgb,8,8,3)color(0,0,0,0)"];
     } else {
         _treeView tvSetPictureRight[_nodePath, "\A3\Ui_f\data\GUI\Rsc\RscDisplayDynamicGroups\Lock.paa"];

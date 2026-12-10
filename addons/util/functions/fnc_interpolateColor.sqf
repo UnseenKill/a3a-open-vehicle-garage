@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [0.5, [1,0,0,1], [0,1,0,1]] call A3OVG_util_fnc_interpolateColor;
+    [0.5, [1,0,0,1], [0,1,0,1]] call a3ovg_util_fnc_interpolateColor;
     (end example)
 
 Returns:

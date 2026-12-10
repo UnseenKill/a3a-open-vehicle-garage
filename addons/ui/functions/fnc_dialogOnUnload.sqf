@@ -24,10 +24,12 @@ TRACE_1(QFUNC(dialogOnUnload),_this);
 
 LOG("Garage Dialog unloading. Cleaning UI namespace.");
 
+// Delete temporary player-side variable
+player setVariable[QGVAR(playerSide), nil];
+
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, [uiNamespace getVariable QGVAR(dialog)]] call EFUNC(core,localEvent);
     
 uiNamespace setVariable[QGVAR(dialog), nil];
-
 uiNamespace getVariable[QGVAR(events), []] apply {
     TRACE_1(QFUNC(dialogOnUnload),_x);
     _x call CBA_fnc_removeEventHandler;

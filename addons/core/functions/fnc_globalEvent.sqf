@@ -13,8 +13,8 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1"] call A3OVG_core_fnc_globalEvent;
-    ["MyEvent2", [1, 2, 3]] call A3OVG_core_fnc_globalEvent;
+    ["MyEvent1"] call a3ovg_core_fnc_globalEvent;
+    ["MyEvent2", [1, 2, 3]] call a3ovg_core_fnc_globalEvent;
     (end example)
 
 Returns:

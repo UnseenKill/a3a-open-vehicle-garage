@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [_vehicle, _self] call A3OVG_vehicle_fnc_determineCategory;
+    [_vehicle, _self] call a3ovg_vehicle_fnc_determineCategory;
     (end example)
 
 Returns:

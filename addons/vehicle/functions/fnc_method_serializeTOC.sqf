@@ -24,6 +24,7 @@ createHashMapFromArray[
     ["class", _self get "_className"],
     ["category", _self get "_category"],
     ["displayName", _self get "_displayName"],
+    ["faction", _self get "_faction"],
     ["resupply", createHashMapFromArray(
         [A3OVG_RESUPPLY_AMMO, A3OVG_RESUPPLY_FUEL, A3OVG_RESUPPLY_REPAIR] apply {
             [_x, _self call["hasResupplyCapability", [_x]]];

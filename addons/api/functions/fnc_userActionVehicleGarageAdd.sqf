@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    [vehicle1] call A3OVG_fnc_userActionVehicleGarageAdd;
+    [vehicle1] call a3ovg_fnc_userActionVehicleGarageAdd;
     (end example)
 
 Returns:

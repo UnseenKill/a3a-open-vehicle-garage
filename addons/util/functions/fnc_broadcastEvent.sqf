@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent", ["Hello", "world"]] call A3OVG_util_fnc_broadcastEvent;
+    ["MyEvent", ["Hello", "world"]] call a3ovg_util_fnc_broadcastEvent;
     (end example)
 
 Returns:

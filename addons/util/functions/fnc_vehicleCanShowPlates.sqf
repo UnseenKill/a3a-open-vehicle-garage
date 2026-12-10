@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    _canShowPlates = [_vehicle] call A3OVG_util_fnc_vehicleCanShowPlates;
+    _canShowPlates = [_vehicle] call a3ovg_util_fnc_vehicleCanShowPlates;
     (end example)
 
 Returns:

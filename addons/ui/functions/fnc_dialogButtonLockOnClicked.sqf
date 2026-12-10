@@ -35,7 +35,7 @@ private _locked = _vehicle call["isLocked", []];
 private _newLockState = [getPlayerUID player, false] select _locked;
 private _callback = ["canVehicleLock", "canVehicleUnlock"] select _locked;
 
-TRACE_3(QFUNC(dialogButtonLockOnClicked),_uuid,_locked,_newLockState);
+INFO_3("Vehicle UUID %1: changed lock from %2 to %3",_uuid,_locked,_newLockState);
 
 A3OVG_UI_PUSH_CONTEXT();
 private _canDo = [_callback, [_vehicle, player]] call EFUNC(core,runCallback);

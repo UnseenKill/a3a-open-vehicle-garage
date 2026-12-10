@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_core_fnc_verifyConfig;
+    [] call a3ovg_core_fnc_verifyConfig;
     (end example)
 
 Returns:

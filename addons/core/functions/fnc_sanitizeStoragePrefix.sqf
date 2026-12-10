@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["invalid<>string+\\!foobar"] call A3OVG_core_fnc_sanitizeStoragePrefix;
+    ["invalid<>string+\\!foobar"] call a3ovg_core_fnc_sanitizeStoragePrefix;
     (end example)
 
 Returns:

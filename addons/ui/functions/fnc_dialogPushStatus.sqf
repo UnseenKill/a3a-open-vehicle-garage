@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [_message, _isError, _displayTime] call A3OVG_ui_fnc_dialogPushStatus;
+    [_message, _isError, _displayTime] call a3ovg_ui_fnc_dialogPushStatus;
     (end example)
 
 Returns:
