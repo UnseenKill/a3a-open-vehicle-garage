@@ -8,7 +8,6 @@ PREP(load);
 PREP(new);
 PREP(restoreWeaponry);
 PREP(saveProperties);
-PREP(sortTOC);
 
 PREP(method_CTOR);
 PREP(method_canLock);

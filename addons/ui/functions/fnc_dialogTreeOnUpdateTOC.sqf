@@ -34,7 +34,7 @@ if !assert(!isNull _treeView) exitWith {};
 
 // Populate tree view with TOC data
 tvClear _treeView;
-private _sorted = [_toc] call EFUNC(vehicle,sortTOC);
+private _sorted = [_toc] call EFUNC(garage,sortTOC);
 
 if !assert(_sorted params[
     ["_uniqueCategories", nil, [[]]],
