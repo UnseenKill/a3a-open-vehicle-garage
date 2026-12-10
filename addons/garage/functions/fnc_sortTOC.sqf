@@ -26,7 +26,7 @@ if !assert(params[
     ["_toc", nil, [createHashMap]]
 ]) exitWith {};
 
-private _filters = GVAR(categoryFilters) get "filters";
+private _filters = EGVAR(vehicle,categoryFilters) get "filters";
 private _defaultCategory = _filters get "default";
 private _categoryUnique = [];
 private _temp = _toc apply {
