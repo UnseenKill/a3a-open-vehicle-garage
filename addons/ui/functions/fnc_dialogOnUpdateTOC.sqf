@@ -23,9 +23,6 @@ A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_dialog);
 
 private _toc = _dialog getVariable QGVAR(toc);
 
-// TODO: implement in "ui_resupply" addon
-//[] call FUNC(dialogUpdateResupplyGauges);
-
 [A3OVG_EVENT_UI_TOCUPDATE, [_toc]] call EFUNC(core,localEvent);
 
 nil;
