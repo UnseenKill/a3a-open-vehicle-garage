@@ -31,7 +31,7 @@ if !assert(!isNull _dialog) exitWith {};
 [A3OVG_EVENT_UI_CUSTOMIZE_UPDATE_CAMERA, LINKFUNC(updateCamera)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, LINKFUNC(onDialogUnload)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, LINKFUNC(onEventVehicleSelectedPlacement)] call EFUNC(ui,subscribeToEvent);
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, {
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, {
     params[["_vehicle", nil]];
     _thisArgs params[["_dialog", nil, [displayNull]]];
     private _controls = _dialog getVariable QEGVAR(ui,controls);

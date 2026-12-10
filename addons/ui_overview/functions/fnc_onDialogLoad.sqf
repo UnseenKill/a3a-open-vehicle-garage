@@ -28,6 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(onSelectionChanged)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, LINKFUNC(onSelectionChanged)] call EFUNC(ui,subscribeToEvent);
 
 nil;

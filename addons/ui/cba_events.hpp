@@ -235,7 +235,7 @@
 #define A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectedPlacement))
 
 /* -------------------------------------------
-    Event: A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED
+    Event: A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED
         Triggered when a vehicle is selected from tree view.
 
     Parameters:
@@ -245,4 +245,4 @@
     Sender/Receiver:
         Client-Client
 ------------------------------------------- */
-#define A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectionChanged))
+#define A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectionChanged))

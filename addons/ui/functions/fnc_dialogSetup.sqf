@@ -52,7 +52,7 @@ private _eventMap = [
     [A3OVG_EVENT_UI_SELECT_TAB_INDEX, LINKFUNC(dialogSwitchTabIndex)],
     [A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS, LINKFUNC(dialogOnEventRegisterMiniButtons)],
     [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, LINKFUNC(dialogOnEventVehicleDataChanged)],
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(dialogOnEventVehicleSelectionChanged)],
+    [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, LINKFUNC(dialogOnEventVehicleSelectionChanged)],
     // Map global event to local UI event
     [A3OVG_EVENT_VEHICLE_DATACHANGED, { [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, _this] call CBA_fnc_localEvent }]
 ];
