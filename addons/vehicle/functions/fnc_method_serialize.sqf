@@ -36,6 +36,7 @@ _data set["category", _self get "_category"];
 _data set["class", typeOf _vehicle];
 _data set["custom", [_vehicle] call BIS_fnc_getVehicleCustomization];
 _data set["displayName", getText(configOf _vehicle >> "displayName")];
+_data set["faction", _self get "_faction"];
 
 _self call["serializeFuel", [_data]];
 _self call["serializeDamage", [_data]];
