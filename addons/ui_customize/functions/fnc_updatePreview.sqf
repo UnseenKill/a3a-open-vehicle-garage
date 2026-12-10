@@ -20,11 +20,10 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTabCustomizeUpdatePreview),_dialog);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(updatePreview),_dialog);
 
 private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
-if (isNil { uiNamespace getVariable QGVAR(cameraPiP) }) exitWith {};
 
 private _previewVehicle = uiNamespace getVariable[QGVAR(previewVehicle), objNull];
 
@@ -43,6 +42,8 @@ _previewVehicle allowDamage false;
 _previewVehicle setPosASL[0, 0, 100000];
 _previewVehicle setVectorUp[0, 0, 1];
 ([_previewVehicle] + (_data get "custom")) call BIS_fnc_initVehicle;
+
+_dialog setVariable[QGVAR(customization), _data get "custom"];
 
 uiNamespace setVariable[QGVAR(previewVehicle), _previewVehicle];
 
