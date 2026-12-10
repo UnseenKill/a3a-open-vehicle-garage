@@ -28,7 +28,7 @@ if !assert(params[
 _self set["_faction", switch(_faction) do {
     case west: { "west" };
     case east: { "east" };
-    case resistance: { "resistance" };
+    case independent: { "independent" };
     case civilian: { "civilian" };
     default { "sideUnknown" }
 }];

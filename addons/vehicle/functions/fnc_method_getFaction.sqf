@@ -23,7 +23,7 @@ METHOD_PREAMBLE(method_getFaction);
 switch(_self get "_faction") do {
     case "west": { west };
     case "east": { east };
-    case "resistance": { resistance };
+    case "independent": { independent };
     case "civilian": { civilian };
     default { sideUnknown }
 };
