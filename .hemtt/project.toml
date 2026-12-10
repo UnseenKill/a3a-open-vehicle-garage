@@ -37,3 +37,6 @@ workshop = [
 dlc = ["Reaction Forces"]
 extends = "default"
 mission = "a3ovg-stratis.Stratis"
+parameters = [
+    "-debug"
+]
