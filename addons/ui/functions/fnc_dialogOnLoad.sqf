@@ -21,6 +21,7 @@ Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 A3OVG_FUNCTION_PREAMBLE(QFUNC(dialogOnLoad));
+A3OVG_GET_CONFIG(_config);
 
 if !assert(params[
     ["_dialog", nil, [displayNull]]
@@ -34,6 +35,23 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
 };
 
+// If per-faction garage is enabled, set vehicle filter routine
+_dialog setVariable[QGVAR(vehicleTocFilter), { true }];
+
+if (A3OVG_FEATURE_ENABLED(_config,perFactionStorage)) then {
+    player setVariable[QGVAR(playerSide), switch(side player) do {
+        case west: { "west" }; 
+        case east: { "east" }; 
+        case independent: { "independent" }; 
+        case civilian: { "civilian" }; 
+        default { "unknown" };
+    }];
+    _dialog setVariable[QGVAR(vehicleTocFilter), {
+        (_this get "faction") isEqualTo (player getVariable QGVAR(playerSide));
+    }];
+};
+
+// Run event handlers setup, UI initialization
 [_dialog] call FUNC(dialogSetup);
 
 [A3OVG_EVENT_UI_DIALOG_LOAD, [_dialog]] call EFUNC(core,localEvent);
