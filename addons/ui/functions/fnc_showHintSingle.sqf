@@ -5,7 +5,7 @@ Function: a3ovg_ui_fnc_showHintSingle
 Description:
     Shows a single hint message on the screen.
 
-    Does not queue multiple hints, unlike A3OVG_ui_fnc_showHint.
+    Does not queue multiple hints, unlike a3ovg_ui_fnc_showHint.
 
 Parameters:
     0: _formatText - String to use with `format` <STRING>
@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["Hello, %1", "world"] call A3OVG_ui_fnc_showHint;
+    ["Hello, %1", "world"] call a3ovg_ui_fnc_showHint;
     (end example)
 
 Returns:

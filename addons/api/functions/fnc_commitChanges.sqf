@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_commitChanges;
+    [] call a3ovg_fnc_commitChanges;
     (end example)
 
 Returns:

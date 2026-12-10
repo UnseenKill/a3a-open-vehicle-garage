@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_vehicle_fnc_sortTOC
+Function: a3ovg_garage_fnc_sortTOC
 
 Description:
     Sorts the vehicle Table of Contents (TOC) into a specific order for display
@@ -26,7 +26,7 @@ if !assert(params[
     ["_toc", nil, [createHashMap]]
 ]) exitWith {};
 
-private _filters = GVAR(categoryFilters) get "filters";
+private _filters = EGVAR(vehicle,categoryFilters) get "filters";
 private _defaultCategory = _filters get "default";
 private _categoryUnique = [];
 private _temp = _toc apply {

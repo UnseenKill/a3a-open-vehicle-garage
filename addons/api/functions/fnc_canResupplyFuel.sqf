@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_canResupplyFuel;
+    [] call a3ovg_fnc_canResupplyFuel;
     (end example)
 
 Returns:

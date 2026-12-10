@@ -48,6 +48,7 @@ ADOPT_PROPERTY_NIL(_canShowPlates,[true],true,false);
 ADOPT_PROPERTY(_category,[""]);
 ADOPT_PROPERTY(_className,[""]);
 ADOPT_PROPERTY(_displayName,[""]);
+ADOPT_PROPERTY(_faction,[""]);
 ADOPT_PROPERTY_NIL(_isArmed,[true],true,false);
 ADOPT_PROPERTY(_owner,[""]);
 ADOPT_PROPERTY_NIL(_ownerLock,[""],true,nil);

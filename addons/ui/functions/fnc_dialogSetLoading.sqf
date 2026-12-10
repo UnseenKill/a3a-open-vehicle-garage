@@ -16,8 +16,8 @@ Optional:
 
 Example:
     (begin example)
-    [true] call A3OVG_ui_fnc_dialogSetLoading;
-    [false, IDC_RSCGARAGEDIALOG_TAB_TO_CHANGE] call A3OVG_ui_fnc_dialogSetLoading;
+    [true] call a3ovg_ui_fnc_dialogSetLoading;
+    [false, IDC_RSCGARAGEDIALOG_TAB_TO_CHANGE] call a3ovg_ui_fnc_dialogSetLoading;
     (end example)
 
 Returns:

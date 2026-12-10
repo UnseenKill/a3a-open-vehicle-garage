@@ -28,6 +28,7 @@ private _garage = _dialog getVariable QGVAR(garage);
     params["_dialog","_garage"];
 
     private _toc = _garage call["getVehicleTOC", []];
+    _toc = [_toc] call FUNC(filterTOC);
     _dialog setVariable[QGVAR(toc), _toc];
 
     TRACE_1(QFUNC(dialogOnLoad),_toc);

@@ -19,7 +19,7 @@ Optional:
 
 Example:
     (begin example)
-    [DIK_ESCAPE, true, false, false] call A3OVG_util_fnc_adjustDIK
+    [DIK_ESCAPE, true, false, false] call a3ovg_util_fnc_adjustDIK
     // returns [1, 939524097];
     (end example)
 

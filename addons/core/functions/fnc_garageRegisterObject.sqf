@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [object1] call A3OVG_core_fnc_garageRegisterObject;
+    [object1] call a3ovg_core_fnc_garageRegisterObject;
     (end example)
 
 Returns:

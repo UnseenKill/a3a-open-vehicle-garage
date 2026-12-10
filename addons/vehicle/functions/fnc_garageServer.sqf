@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [[_vehicle1, _vehicle2], _player] call A3OVG_vehicle_fnc_garageServer;
+    [[_vehicle1, _vehicle2], _player] call a3ovg_vehicle_fnc_garageServer;
     (end example)
 
 Returns:
@@ -47,7 +47,9 @@ _vehicles apply {
     [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,localEvent);
 
     private _vehicle = [_vehicleObject] call FUNC(new);
+
     _vehicle call["setOwner", [_player]];
+    _vehicle call["setFaction", [side _player]];
 
     private _message = if !(_vehicle call["write", []]) then {
         [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,localEvent);

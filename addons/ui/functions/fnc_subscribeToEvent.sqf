@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent", { hint "Hello, world. Event triggered." }] call A3OVG_ui_fnc_subscribeToEvent;
+    ["MyEvent", { hint "Hello, world. Event triggered." }] call a3ovg_ui_fnc_subscribeToEvent;
     (end example)
 
 Returns:

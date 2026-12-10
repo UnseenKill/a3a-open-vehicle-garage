@@ -20,7 +20,7 @@ Example:
     (begin example)
     [configFile >> "CfgVehicles", {
         getNumber(_config >> "scope") > 0
-    }] call A3OVG_util_fnc_scourConfig;
+    }] call a3ovg_util_fnc_scourConfig;
     (end example)
 
 Returns:

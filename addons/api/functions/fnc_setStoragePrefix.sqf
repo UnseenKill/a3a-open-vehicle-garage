@@ -20,7 +20,7 @@ Optional:
 
 Example:
     (begin example)
-    ["myStoragePrefix"] call A3OVG_fnc_setStoragePrefix;
+    ["myStoragePrefix"] call a3ovg_fnc_setStoragePrefix;
     (end example)
 
 Returns:

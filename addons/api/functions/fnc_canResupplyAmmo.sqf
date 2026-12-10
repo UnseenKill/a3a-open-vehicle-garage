@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_canResupplyAmmo;
+    [] call a3ovg_fnc_canResupplyAmmo;
     (end example)
 
 Returns:

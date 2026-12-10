@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    ["longstringhere"] call A3OVG_storage_inidbi2_fnc_chunk;
+    ["longstringhere"] call a3ovg_storage_inidbi2_fnc_chunk;
     (end example)
 
 Returns:

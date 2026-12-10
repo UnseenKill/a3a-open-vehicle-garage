@@ -44,6 +44,15 @@ createHashMapFromArray[
     METHOD_DEFINE_NAME(#str,toString),
 
     /**
+     * apply(Code callback) -> Array
+     *
+     * Iterate over vehicles like `apply` does.
+     *
+     * Return value is array of applied values from callback.
+     */
+    METHOD_DEFINE(apply),
+
+    /**
      * calculateResupply() -> Nothing
      *
      * Calculate resupply status

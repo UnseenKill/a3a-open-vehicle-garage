@@ -34,6 +34,8 @@ createHashMapFromArray[
     ["_className", nil],
     // <STRING> - vehicle display name
     ["_displayName", nil],
+    // <STRING> - faction of the vehicle
+    ["_faction", nil],
     // <BOOL> - is vehicle armed
     ["_isArmed", nil],
     // <STRING> - vehicle owner's playerUID
@@ -97,6 +99,13 @@ createHashMapFromArray[
      * Get vehicle category metadata.
      */
     METHOD_DEFINE(getCategory),
+
+    /**
+     * getFaction() -> Side
+     *
+     * Get the faction of the vehicle.
+     */
+    METHOD_DEFINE(getFaction),
 
     /**
      * getResupplyGauge(String supplyType) -> Array[current, max, isVanilla]
@@ -265,6 +274,13 @@ createHashMapFromArray[
      * Serialize vehicle weaponry state into data.
      */
     METHOD_DEFINE(serializeWeaponry),
+
+    /**
+     * setFaction(Side faction) -> Nothing
+     *
+     * Set the faction of the vehicle.
+     */
+    METHOD_DEFINE(setFaction),
 
     /**
      * setLocked(Boolean locked) -> Nothing

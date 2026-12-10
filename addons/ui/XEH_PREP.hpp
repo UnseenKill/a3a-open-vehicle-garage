@@ -26,6 +26,7 @@ PREP(dialogTreeOnUpdateTOC);
 PREP(dialogTreeUpdateVehicleEntry);
 PREP(dialogUpdateUI);
 PREP(dialogWaitUntilTrue);
+PREP(filterTOC);
 PREP(showHint);
 PREP(showHintSingle);
 PREP(subscribeToEvent);

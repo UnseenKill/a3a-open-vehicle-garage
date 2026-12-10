@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    private _garage = [] call A3OVG_fnc_getGarage;
+    private _garage = [] call a3ovg_fnc_getGarage;
     (end example)
 
 Returns:

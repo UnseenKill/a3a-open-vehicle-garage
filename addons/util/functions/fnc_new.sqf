@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    ["A3OVG_myClass", [123, false, "Hello world."]] call A3OVG_util_fnc_new;
+    ["A3OVG_myClass", [123, false, "Hello world."]] call a3ovg_util_fnc_new;
     (end example)
 
 Returns:

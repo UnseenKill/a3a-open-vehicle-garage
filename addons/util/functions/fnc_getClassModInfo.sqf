@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [configOf _vehicle] call A3OVG_util_fnc_getClassModInfo;
+    [configOf _vehicle] call a3ovg_util_fnc_getClassModInfo;
     (end example)
 
 Returns:
