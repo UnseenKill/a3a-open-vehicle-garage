@@ -1,6 +1,8 @@
 #define METHOD_ABSTRACT(methodName) \
     [#methodName, { throw format["abstract method %1::%2() called on base class", QADDON, #methodName] }]
 #define METHOD_DEFINE_BODY(methodName,functionBody) [#methodName, { functionBody }]
+#define METHOD_DEFINE_GETTER(methodName,propertyName) METHOD_DEFINE_BODY(methodName,_self get QUOTE(propertyName))
+#define METHOD_DEFINE_SETTER(methodName,propertyName) METHOD_DEFINE_BODY(methodName,_self set[ARR_2(QUOTE(propertyName),_this select 0)])
 #define METHOD_DEFINE_NAME(methodName,functionName) METHOD_DEFINE_BODY(methodName,METHOD_INVOKE(functionName))
 #define METHOD_DEFINE(methodName) METHOD_DEFINE_NAME(methodName,methodName)
 #define METHOD_INVOKE(name) [_self, _this] call FUNC(DOUBLES(method,name))
@@ -12,6 +14,8 @@
         ["_"+"this", nil, [[]]] \
     ]) exitWith { return }
 #define METHOD_PREAMBLE(methodName) METHOD_PREAMBLE_RET(methodName,nil)
+
+#define PREP_METHOD(methodName) PREP(DOUBLES(method,methodName))
 
 #ifdef DEBUG_MODE_FULL
 #define MTRACE_MSG(MESSAGE) format[ARR_3(QUOTE(%1::%2),THIS_CLASS,MESSAGE)]

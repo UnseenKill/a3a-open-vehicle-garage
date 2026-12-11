@@ -140,7 +140,7 @@ createHashMapFromArray[
      *
      * Get the UUID of the vehicle.
      */
-    METHOD_DEFINE(getUUID),
+    METHOD_DEFINE_GETTER(getUUID,_uuid),
 
     /**
      * hasResupplyCapability(String resupplyType) -> Boolean
