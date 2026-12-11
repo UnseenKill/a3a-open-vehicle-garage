@@ -46,6 +46,7 @@ try {
 
     [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,triggerGlobalEvent);
     _vehicle call["restore", [_object, RETNIL(_pylonMagazines)]];
+    _object setVariable[QGVAR(displayName), _vehicle call["getDisplayName", []], true];
     _object setVectorDirAndUp _vectorDirAndUp;
     _object setPosATL _position;
     _vehicle call["delete", []];
