@@ -161,6 +161,11 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     if (!_wantUpdate && { GVAR(position) distance getPosATL _vehicle < 0.25 }) exitWith {};
 
+    if (GVAR(position) distance2D player > GVAR(placementRadius)) then {
+        private _vector = vectorNormalized(GVAR(position) vectorDiff getPosATL player);
+        GVAR(position) = getPosATL player vectorAdd(_vector vectorMultiply GVAR(placementRadius));
+    };
+
     if (GVAR(rotateCW)) then {
         _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
     } else {
