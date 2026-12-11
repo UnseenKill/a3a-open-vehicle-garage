@@ -60,7 +60,7 @@ while { !(_loadSuccess) } do {
         WARNING_1("Waiting a long time for vehicle TOC from server: %1 seconds.",diag_tickTime - _stamp);
         
         if !(_longWait) then {
-            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call EFUNC(core,localEvent);
+            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call EFUNC(core,triggerLocalEvent);
             _longWait = true;
         };
     };

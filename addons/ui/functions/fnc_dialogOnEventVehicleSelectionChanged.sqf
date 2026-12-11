@@ -35,7 +35,7 @@ if !(isNil "_vehicle") then {
 };
 
 if (isNil { _dialog getVariable QGVAR(currentTabIndex) }) then {
-    [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [0]] call EFUNC(core,triggerLocalEvent);
 };
 
 nil;

@@ -7,9 +7,9 @@ private _garageClassName = getText(_config >> "Garage" >> "className");
 LOG_1("Creating singleton from class %1",str _garageClassName);
 
 try {
-    [A3OVG_EVENT_GARAGE_INIT_BEFORE, []] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_INIT_BEFORE, []] call EFUNC(core,triggerLocalEvent);
     GVAR(garage) = [_garageClassName, []] call EFUNC(util,new);
-    [A3OVG_EVENT_GARAGE_INIT_AFTER, [GVAR(garage)]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_INIT_AFTER, [GVAR(garage)]] call EFUNC(core,triggerLocalEvent);
 } catch {
     ERROR_1("Failed to initialize garage singleton: %1",_exception);
 };

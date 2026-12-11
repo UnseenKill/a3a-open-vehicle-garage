@@ -32,7 +32,7 @@ if !assert(!isNil "_vehicle") exitWith {};
 private _uuid = _vehicle call["getUUID", []];
 
 if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(VehicleSelectDeniedMutex), _vehicle get "displayName"], true]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(VehicleSelectDeniedMutex), _vehicle get "displayName"], true]] call EFUNC(core,triggerLocalEvent);
 };
 
 [_uuid, player] remoteExecCall[QEFUNC(core,setMutex), 2];
@@ -53,7 +53,7 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
             ["_vehicle", _vehicle]
         ];
 
-        [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,triggerLocalEvent);
 
         while { dialog } do { closeDialog 0 };
         [_request] call EFUNC(core,vehicleSelect);

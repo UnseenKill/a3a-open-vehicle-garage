@@ -26,7 +26,7 @@ _self call["generateSyncUUID", []];
 publicVariable QGVAR(garage);
 
 if (param[0, false, [true]]) then {
-    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, []] call EFUNC(core,globalEvent);
+    [A3OVG_EVENT_GARAGE_CHANGED_AFTER, []] call EFUNC(core,triggerGlobalEvent);
 };
 
 nil;

@@ -34,7 +34,7 @@ private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _disable = [];
 private _toolbox = _controls get "listTabButtons";
 
-private _result = [A3OVG_EVENT_UI_TABCHANGED_BEFORE, [_tabHostCtrl, _tabIndex]] call EFUNC(core,resultEvent);
+private _result = [A3OVG_EVENT_UI_TABCHANGED_BEFORE, [_tabHostCtrl, _tabIndex]] call EFUNC(core,triggerResultEvent);
 
 if (isNil "_result" && { !isNil { _tabHostCtrl getVariable QGVAR(onBeforeActivateCallback) } }) then {
     LOG_1("tab %1: onBeforeActivateCallback",_tabHostCtrl);
@@ -70,7 +70,7 @@ waitUntil { ctrlCommitted _tabHostCtrl };
 _disable apply { _x ctrlEnable false };
 _tabHostCtrl ctrlEnable true;
 
-[A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,triggerLocalEvent);
 ctrlSetFocus _tabHostCtrl;
 
 nil;

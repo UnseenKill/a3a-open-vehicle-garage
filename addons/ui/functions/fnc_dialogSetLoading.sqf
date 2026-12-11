@@ -49,9 +49,9 @@ private _active = _tabs findIf {
 };
 
 if (_isLoading) then {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Loading), false, 0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Loading), false, 0]] call EFUNC(core,triggerLocalEvent);
 } else {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,triggerLocalEvent);
 };
 
 (_tabs select -1) ctrlSetFade([1, 0] select _isLoading);

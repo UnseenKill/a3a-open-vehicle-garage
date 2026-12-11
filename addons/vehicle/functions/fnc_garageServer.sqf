@@ -44,7 +44,7 @@ _vehicles apply {
     };
 
     LOG_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
-    [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,triggerLocalEvent);
 
     private _vehicle = [_vehicleObject] call FUNC(new);
 
@@ -52,10 +52,10 @@ _vehicles apply {
     _vehicle call["setFaction", [side _player]];
 
     private _message = if !(_vehicle call["write", []]) then {
-        [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
         LELSTRING(UI,VehicleGarageFailure);
     } else {
-        [A3OVG_EVENT_VEHICLE_GARAGE_AFTER, [_vehicle, _player, _vehicleObject]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_VEHICLE_GARAGE_AFTER, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
         deleteVehicle _vehicleObject;
         LELSTRING(UI,VehicleGarageSuccess);
     };

@@ -23,6 +23,6 @@ A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_dialog);
 
 private _toc = _dialog getVariable QGVAR(toc);
 
-[A3OVG_EVENT_UI_TOCUPDATE, [_toc]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_TOCUPDATE, [_toc]] call EFUNC(core,triggerLocalEvent);
 
 nil;
