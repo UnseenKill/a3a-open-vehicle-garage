@@ -64,7 +64,7 @@ _idcOrControl ctrlAddEventHandler[_uiEvent, {
 
     TRACE_3("[tied event]",_control,_thisEvent,_cbaEvent);
 
-    [_cbaEvent, _this] call EFUNC(core,localEvent);
+    [_cbaEvent, _this] call EFUNC(core,triggerLocalEvent);
 }];
 
 nil;

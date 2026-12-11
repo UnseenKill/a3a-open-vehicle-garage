@@ -47,7 +47,7 @@ private _eventMap = [
     // Status bar messages
     [A3OVG_EVENT_UI_PUSHSTATUS, LINKFUNC(dialogPushStatus)],
     // General UI events
-    [A3OVG_EVENT_UI_LIST_TAB_BUTTONS_CHANGED, { [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [_this select 1]] call EFUNC(core,localEvent) }],
+    [A3OVG_EVENT_UI_LIST_TAB_BUTTONS_CHANGED, { [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [_this select 1]] call EFUNC(core,triggerLocalEvent) }],
     [A3OVG_EVENT_UI_RENDER_TAB_BUTTONS, LINKFUNC(dialogRenderTabButtons)],
     [A3OVG_EVENT_UI_SELECT_TAB_INDEX, LINKFUNC(dialogSwitchTabIndex)],
     [A3OVG_EVENT_UI_SETUP_REGISTER_MINI_BUTTONS, LINKFUNC(dialogOnEventRegisterMiniButtons)],

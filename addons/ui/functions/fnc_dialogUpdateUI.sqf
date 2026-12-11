@@ -112,6 +112,6 @@ private _label = [LSTRING(GarageDialog_BtnLock_Label), LSTRING(GarageDialog_BtnU
 _dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_LOCK ctrlSetText localize _label;
 _dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_MINI_LOCK ctrlSetTooltip localize _label;
 
-[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_dialog, !_isUiAvailable || _hardLock]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_dialog, !_isUiAvailable || _hardLock]] call EFUNC(core,triggerLocalEvent);
 
 nil;

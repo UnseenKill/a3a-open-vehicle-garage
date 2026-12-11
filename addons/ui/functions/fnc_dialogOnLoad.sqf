@@ -54,7 +54,7 @@ if (A3OVG_FEATURE_ENABLED(_config,perFactionStorage)) then {
 // Run event handlers setup, UI initialization
 [_dialog] call FUNC(dialogSetup);
 
-[A3OVG_EVENT_UI_DIALOG_LOAD, [_dialog]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_DIALOG_LOAD, [_dialog]] call EFUNC(core,triggerLocalEvent);
 
 [] call FUNC(dialogLoadUI);
 
