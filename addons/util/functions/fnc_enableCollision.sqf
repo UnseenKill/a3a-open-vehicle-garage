@@ -29,7 +29,7 @@ Author:
 if !assert(params [
     ["_vehicle", nil, [objNull]],
     ["_collider", nil, [objNull]],
-    ["_enable", false, [false]]
+    ["_enable", nil, [true]]
 ]) exitWith {};
 
 _vehicle setPhysicsCollisionFlag _enable;
