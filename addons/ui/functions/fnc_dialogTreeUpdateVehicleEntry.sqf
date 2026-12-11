@@ -99,4 +99,6 @@ if !isClass(configFile >> "CfgVehicles" >> (_vehicle get "_className")) then {
     };
 };
 
+_treeView tvSort[_nodePath select[0, count _nodePath - 1]];
+
 nil;
