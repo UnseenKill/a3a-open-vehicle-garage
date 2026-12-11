@@ -45,9 +45,14 @@ if (_vehicle call["getDisplayName", []] isEqualTo _displayName) exitWith {
 
 INFO_3("Vehicle %1: renamed from ""%2"" to ""%3""",_vehicle,_vehicle call[ARR_2("getDisplayName",[])],_displayName);
 
+// Update stored properties
 _vehicle call["setDisplayName", [_displayName]];
 _vehicle call["saveProperties", []];
 
+// Update TOC
+[_vehicle, false] call EFUNC(vehicle,write);
+
+// Notify of changes
 [A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,triggerLocalEvent);
 [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,triggerLocalEvent);
 [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);

@@ -67,7 +67,7 @@ _vehicles apply {
         LELSTRING(UI,VehicleGarageSuccess);
     };
 
-    [format[_message, _vehicle get "_displayName"]] remoteExecCall[QEFUNC(ui,showHintSingle), owner _player];
+    [format[_message, _vehicle call["getDisplayName", []]]] remoteExecCall[QEFUNC(ui,showHintSingle), owner _player];
 };
 
 nil;
