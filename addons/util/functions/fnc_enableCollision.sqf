@@ -34,7 +34,7 @@ if !assert(params [
 
 _vehicle setPhysicsCollisionFlag _enable;
 
-if (isNil "_collider") exitWith {};
+if (isNull _collider) exitWith {};
 
 _collider setPhysicsCollisionFlag _enable;
 

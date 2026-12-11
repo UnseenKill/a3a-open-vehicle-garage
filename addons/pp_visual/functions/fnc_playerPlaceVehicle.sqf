@@ -139,7 +139,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     if isNil(QGVAR(placeVehicle)) exitWith {
         GVAR(collisions) apply {
             [_x, []] call EFUNC(util,setObjectColor);
-            [_x, nil, true] call EFUNC(util,enableCollision);
+            [_x, objNull, true] call EFUNC(util,enableCollision);
         };
     };
 
@@ -256,10 +256,10 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
         if !GVAR(validPlacement) then {
             [GVAR(placeVehicle), [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
-            [_vehicle, nil, false] call EFUNC(util,enableCollision);
+            [_vehicle, objNull, false] call EFUNC(util,enableCollision);
         } else {
             [GVAR(placeVehicle), []] call EFUNC(util,setObjectColor);
-            [_vehicle, nil, true] call EFUNC(util,enableCollision);
+            [_vehicle, objNull, true] call EFUNC(util,enableCollision);
         };
     };
 }];
