@@ -8,6 +8,7 @@ PREP(load);
 PREP(new);
 PREP(restoreWeaponry);
 PREP(saveProperties);
+PREP(write);
 
 PREP_METHOD(CTOR);
 PREP_METHOD(canLock);

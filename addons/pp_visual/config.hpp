@@ -2,6 +2,7 @@ class A3OVG_CONFIG_CLASS_BASE {
     // Position provider base class
     class PositionProvider {
         class Base;
+
         // Visual position provider; float a model of the vehicle to determine position
         class Visual: Base {
             // Instantiatable
@@ -10,6 +11,8 @@ class A3OVG_CONFIG_CLASS_BASE {
             className = QADDON;
             // Human-readable name; unused
             name = "Visual position provider";
+            // Allow placing vehicles within this many meters of player
+            placementRadius = 30;
         };
     };
 };
