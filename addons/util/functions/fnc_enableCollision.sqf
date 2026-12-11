@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_enableCollision
+Function: a3ovg_util_fnc_enableCollision
 
 Description:
     Enables or disables collision between two objects on the client where _vehicle is local.
@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [_vehicle, _collider, true] call A3OVG_util_fnc_enableCollision;
+    [_vehicle, _collider, true] call EFUNC(util,enableCollision);
     (end example)
 
 Returns:
@@ -37,10 +37,11 @@ _vehicle setPhysicsCollisionFlag _enable;
 if (isNil "_collider") exitWith {};
 
 _collider setPhysicsCollisionFlag _enable;
+
 if (_enable) then {
-    [_vehicle, _collider] remoteExec ["enableCollisionWith", _vehicle];
+    [_vehicle, _collider] remoteExec["enableCollisionWith", _vehicle];
 } else {
-    [_vehicle, _collider] remoteExec ["disableCollisionWith", _vehicle];
+    [_vehicle, _collider] remoteExec["disableCollisionWith", _vehicle];
 };
 
 nil;
