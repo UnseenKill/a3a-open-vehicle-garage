@@ -333,6 +333,15 @@ private _vectorDirAndUp = [vectorDir _vehicle, vectorUp _vehicle];
 if (_canDelete || { !GVAR(validPlacement) }) then {
     attachedObjects _vehicle apply { deleteVehicle _x };
     deleteVehicle _vehicle;
+    _vehicle = objNull;
+};
+
+// Clean up internal GVARs
+if !(isNull _vehicle) then {
+    _vehicle setVariable[QGVAR(bbRelative), nil];
+    _vehicle setVariable[QGVAR(dir), nil];
+    _vehicle setVariable[QGVAR(pos), nil];
+    _vehicle setVariable[QGVAR(vdup), nil];
 };
 
 if !GVAR(validPlacement) then {

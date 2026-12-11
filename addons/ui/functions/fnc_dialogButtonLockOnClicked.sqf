@@ -50,8 +50,8 @@ if !(_canDo) then {
 
     private _message = [LSTRING(VehicleLockSuccess), LSTRING(VehicleUnlockSuccess)] select _locked;
     [A3OVG_EVENT_UI_PUSHSTATUS, [format[localize _message, _vehicle get "_displayName"]]] call EFUNC(core,triggerLocalEvent);
-    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
     [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,triggerLocalEvent);
+    [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
 };
 
 nil;

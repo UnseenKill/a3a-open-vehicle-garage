@@ -31,6 +31,9 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith {};
 if !assert(!isNull _tabHostCtrl) exitWith {};
 
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_TEXT_TAB_PREVIEW_PIPDISABLED ctrlShow !isPiPEnabled;
+_tabHostCtrl controlsGroupCtrl IDC_RSCGARAGEDIALOG_PIC_TAB_PREVIEW_PIP ctrlShow isPiPEnabled;
+
 private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _camera = if !(isNil { uiNamespace getVariable QGVAR(cameraPiP) }) then {
     uiNamespace getVariable QGVAR(cameraPiP);
