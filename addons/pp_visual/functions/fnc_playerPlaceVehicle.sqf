@@ -73,8 +73,9 @@ _vehicle enableSimulation false;
 _vehicle allowDamage false;
 _vehicle lockInventory true;
 _vehicle lock true;
-_vehicle setPosATL [0,0,1000];
-_vehicle setVectorUp [0,0,1];
+_vehicle setPhysicsCollisionFlag false;
+_vehicle setPosATL[0,0,1000];
+_vehicle setVectorUp[0,0,1];
 _vehicle setDir 0;
 _vehicle setVariable[QGVAR(bbRelative), 0 boundingBoxReal _vehicle];
 
@@ -94,6 +95,15 @@ GVAR(wantWater) = _vehicle isKindOf "Ship";
 GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] apply {
     actionKeys _x;
 }];
+
+// Disable collision for anything within the placement radius
+private _vicinity = nearestObjects[player, ["LandVehicle","Air","CAManBase","House"], GVAR(placementRadius) * 2] - [_vehicle];
+_vicinity apply {
+    _x setVariable[QGVAR(collisionDisabled), true];
+    [_vehicle, _x, false] call EFUNC(util,enableCollision);
+
+    LOG_1("pre-disabled collision with object %1",_x);
+};
 
 _events pushBack["KeyDown", _display displayAddEventHandler["KeyDown", {
     params["_display", "_key", "_shift", "_ctrl", "_alt"];
@@ -138,7 +148,10 @@ _events pushBack["KeyUp", _display displayAddEventHandler["KeyUp", {
 
 GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     if isNil(QGVAR(placeVehicle)) exitWith {
-        GVAR(collisions) apply { [_x, []] call EFUNC(util,setObjectColor) };
+        GVAR(collisions) apply {
+            [_x, []] call EFUNC(util,setObjectColor);
+            [_x, objNull, true] call EFUNC(util,enableCollision);
+        };
     };
 
     GVAR(position) = screenToWorld[0.5, 0.5];
@@ -148,37 +161,32 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     if (!_wantUpdate && { GVAR(position) distance getPosATL _vehicle < 0.25 }) exitWith {};
 
+    if (GVAR(position) distance2D player > GVAR(placementRadius)) then {
+        private _vector = vectorNormalized(GVAR(position) vectorDiff getPosATL player);
+        GVAR(position) = getPosATL player vectorAdd(_vector vectorMultiply(GVAR(placementRadius) + 0.5));
+    };
+
     if (GVAR(rotateCW)) then {
-        _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
+        _vehicle setDir((getDir _vehicle - diag_deltaTime * 120) mod 360);
     } else {
         if (GVAR(rotateCCW)) then {
-            _vehicle setDir ((getDir _vehicle + diag_deltaTime * 120) mod 360);
+            _vehicle setDir((getDir _vehicle + diag_deltaTime * 120) mod 360);
         };
     };
 
-    if GVAR(wantWater) then {
-        _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
-        _vehicle setVectorUp[0,0,1];
-    } else {
-        _vehicle setPosATL[GVAR(position)#0, GVAR(position)#1, 0.05];
-        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
+    GVAR(collisions) apply { 
+        [_x, []] call EFUNC(util,setObjectColor);
     };
-
-    _vehicle setVariable[QGVAR(dir), getDir _vehicle];
-    _vehicle setVariable[QGVAR(pos), getPosATL _vehicle];
-    _vehicle setVariable[QGVAR(vdup), [vectorDir _vehicle, vectorUp _vehicle]];
-
-    GVAR(collisions) apply { [_x, []] call EFUNC(util,setObjectColor) };
     GVAR(paintBBs) = GVAR(paintBBs) - GVAR(collisions);
     GVAR(collisions) = [];
 
-    GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater getPosATL _vehicle;
-    GVAR(validPlacement) = GVAR(validPlacement) && { player distance _vehicle < GVAR(placementRadius) };
+    GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater GVAR(position);
+    GVAR(validPlacement) = GVAR(validPlacement) && { player distance GVAR(position) < GVAR(placementRadius) };
 
     if GVAR(validPlacement) then {
         private _bbRelative = _vehicle getVariable QGVAR(bbRelative);
         private _radius = _bbRelative select 2;
-        private _vicinity = nearestObjects[_vehicle, ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
+        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
         private _marker = GVAR(marker);
 
         _marker setMarkerColorLocal "ColorBrown";
@@ -190,8 +198,8 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
             _bb set[0, _x modelToWorld(_bb select 0)];
             _bb set[1, _x modelToWorld(_bb select 1)];
 
-            private _markerCenter = ((_bb select 0) vectorAdd (_bb select 1)) vectorMultiply 0.5;
-            private _markerDimensions = (_bb select 1) vectorAdd ((_bb select 0) vectorMultiply -1) vectorMultiply 0.5;
+            private _markerCenter = ((_bb select 0) vectorAdd(_bb select 1)) vectorMultiply 0.5;
+            private _markerDimensions = (_bb select 1) vectorAdd((_bb select 0) vectorMultiply -1) vectorMultiply 0.5;
 
             _marker setMarkerDirLocal getDir _x;
             _marker setMarkerPosLocal _markerCenter;
@@ -202,8 +210,8 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         // Only shoot rays if we found a potential collision
         if (_index > -1) then {
             private _collider = _vicinity select _index;
-            private _boxMin = AGLToASL(_vehicle modelToWorld (_bbRelative select 0));
-            private _boxMax = AGLToASL(_vehicle modelToWorld (_bbRelative select 1));
+            private _boxMin = AGLToASL(_vehicle modelToWorld(_bbRelative select 0));
+            private _boxMax = AGLToASL(_vehicle modelToWorld(_bbRelative select 1));
             private _rays = [];
 
             // Cross (minX,minY,minZ) -> (maxX,maxY,minZ)
@@ -233,21 +241,41 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
                 LOG_1("Collision with %1",_collider);
 
                 _collider setVariable[QGVAR(bbRelative), 0 boundingBoxReal _collider];
+                _collider setVariable[QGVAR(collisionDisabled), true];
 
                 GVAR(collisions) pushBack _collider;
                 GVAR(paintBBs) pushBackUnique _collider;
                 [_collider, [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
+                [_vehicle, _collider, false] call EFUNC(util,enableCollision);
             };
         };
     };
+
+    if GVAR(wantWater) then {
+        _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
+        _vehicle setVectorUp[0,0,1];
+    } else {
+        _vehicle setPosATL[GVAR(position)#0, GVAR(position)#1, 0.05];
+        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
+    };
+
+    // keep vehicle PhysX sleeping while we're still in placement ui;
+    // should be automatically "awakened" by the engine when we enable simulation (or after some time)
+    _vehicle awake false;
+
+    _vehicle setVariable[QGVAR(dir), getDir _vehicle];
+    _vehicle setVariable[QGVAR(pos), getPosATL _vehicle];
+    _vehicle setVariable[QGVAR(vdup), [vectorDir _vehicle, vectorUp _vehicle]];
 
     if (GVAR(validPlacement) isNotEqualTo(GVAR(placeVehicle) getVariable[QGVAR(isValidPosition), true])) then {
         GVAR(placeVehicle) setVariable[QGVAR(isValidPosition), GVAR(validPlacement)];
 
         if !GVAR(validPlacement) then {
             [GVAR(placeVehicle), [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
+            [_vehicle, objNull, false] call EFUNC(util,enableCollision);
         } else {
             [GVAR(placeVehicle), []] call EFUNC(util,setObjectColor);
+            [_vehicle, objNull, true] call EFUNC(util,enableCollision);
         };
     };
 }];

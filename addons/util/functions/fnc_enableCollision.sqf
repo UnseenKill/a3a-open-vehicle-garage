@@ -1,0 +1,47 @@
+#include "..\script_component.hpp"
+/* ----------------------------------------------------------------------------
+Function: a3ovg_util_fnc_enableCollision
+
+Description:
+    Enables or disables collision between two objects on the client where _vehicle is local.
+
+Parameters:
+    0: _vehicle - Vehicle object <OBJECT>
+    1: _collider - Collider object <OBJECT>
+    2: _enable - Enable collision <BOOL>
+
+Optional:
+
+Example:
+    (begin example)
+    [_vehicle, _collider, true] call EFUNC(util,enableCollision);
+    (end example)
+
+Returns:
+    Nothing
+
+Environment:
+    Client, Unscheduled
+
+Author:
+    Creep'nCrunch / jwoodruff40
+---------------------------------------------------------------------------- */
+if !assert(params [
+    ["_vehicle", nil, [objNull]],
+    ["_collider", nil, [objNull]],
+    ["_enable", nil, [true]]
+]) exitWith {};
+
+_vehicle setPhysicsCollisionFlag _enable;
+
+if (isNull _collider) exitWith {};
+
+_collider setPhysicsCollisionFlag _enable;
+
+if (_enable) then {
+    [_vehicle, _collider] remoteExec["enableCollisionWith", _vehicle];
+} else {
+    [_vehicle, _collider] remoteExec["disableCollisionWith", _vehicle];
+};
+
+nil;
