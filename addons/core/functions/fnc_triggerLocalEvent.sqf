@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_core_fnc_globalEvent
+Function: a3ovg_core_fnc_triggerLocalEvent
 
 Description:
-    Wrapper for CBA_fnc_globalEvent.
+    Wrapper for CBA_fnc_localEvent.
 
 Parameters:
     0: _eventName - Type of event to publish. <STRING>
@@ -13,8 +13,8 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1"] call a3ovg_core_fnc_globalEvent;
-    ["MyEvent2", [1, 2, 3]] call a3ovg_core_fnc_globalEvent;
+    ["MyEvent1"] call a3ovg_core_fnc_triggerLocalEvent;
+    ["MyEvent2", [1, 2, 3]] call a3ovg_core_fnc_triggerLocalEvent;
     (end example)
 
 Returns:
@@ -29,7 +29,7 @@ Author:
 #ifndef __A3OVG_PRODUCTION__
 params [["_eventName", "", [""]]];
 LOG("[EVENT] -----------------------------------------------------------------------");
-LOG_3("%1(%2): %3 subscribers",QFUNC(globalEvent),_eventName,count(cba_events_eventNamespace getVariable[ARR_2(_eventName,[])]));
+LOG_3("%1(%2): %3 subscribers",QFUNC(triggerLocalEvent),_eventName,count(cba_events_eventNamespace getVariable[ARR_2(_eventName,[])]));
 #endif
 
-call CBA_fnc_globalEvent;
+call CBA_fnc_localEvent;
