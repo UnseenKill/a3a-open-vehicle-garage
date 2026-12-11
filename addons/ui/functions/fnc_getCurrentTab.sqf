@@ -25,9 +25,4 @@ Author:
 ---------------------------------------------------------------------------- */
 A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(getCurrentTab),_dialog);
 
-private _tabHosts = _dialog getVariable QGVAR(tabHosts);
-
-TRACE_1(QFUNC(getCurrentTab),_tabHosts);
-TRACE_1(QFUNC(getCurrentTab),_dialog getVariable QGVAR(currentTabIndex));
-
-_tabHosts select(_dialog getVariable QGVAR(currentTabIndex));
+(_dialog getVariable QGVAR(tabHosts)) select(_dialog getVariable QGVAR(currentTabIndex));
