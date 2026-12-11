@@ -163,7 +163,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     if (GVAR(position) distance2D player > GVAR(placementRadius)) then {
         private _vector = vectorNormalized(GVAR(position) vectorDiff getPosATL player);
-        GVAR(position) = getPosATL player vectorAdd(_vector vectorMultiply GVAR(placementRadius));
+        GVAR(position) = getPosATL player vectorAdd(_vector vectorMultiply(GVAR(placementRadius) + 0.5));
     };
 
     if (GVAR(rotateCW)) then {
