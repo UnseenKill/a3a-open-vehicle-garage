@@ -96,6 +96,15 @@ GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] ap
     actionKeys _x;
 }];
 
+// Disable collision for anything within the placement radius
+private _vicinity = nearestObjects[player, ["LandVehicle","Air","CAManBase","House"], GVAR(placementRadius) * 2] - [_vehicle];
+_vicinity apply {
+    _x setVariable[QGVAR(collisionDisabled), true];
+    [_vehicle, _x, false] call EFUNC(util,enableCollision);
+
+    LOG_1("pre-disabled collision with object %1",_x);
+};
+
 _events pushBack["KeyDown", _display displayAddEventHandler["KeyDown", {
     params["_display", "_key", "_shift", "_ctrl", "_alt"];
 
@@ -244,6 +253,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
                 LOG_1("Collision with %1",_collider);
 
                 _collider setVariable[QGVAR(bbRelative), 0 boundingBoxReal _collider];
+                _collider setVariable[QGVAR(collisionDisabled), true];
 
                 GVAR(collisions) pushBack _collider;
                 GVAR(paintBBs) pushBackUnique _collider;
