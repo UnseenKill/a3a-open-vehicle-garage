@@ -14,7 +14,7 @@
 #define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX,event,garageInitAfter))
 
 // Server broadcast event; when vehicle data is changed; params: [Vehicle _vehicle]
-#define A3OVG_EVENT_VEHICLE_DATACHANGED QUOTE(TRIPLES(PREFIX,event,vehicleDataChanged))
+#define A3OVG_EVENT_VEHICLE_DATA_CHANGED QUOTE(TRIPLES(PREFIX,event,vehicleDataChanged))
 // Server local event; after deleted from storage; params: [String _vehicleUUID]
 #define A3OVG_EVENT_VEHICLE_DELETE_AFTER QUOTE(TRIPLES(PREFIX,event,vehicleDeleteAfter))
 // Server local event; after storing into storage, before object deletion; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
