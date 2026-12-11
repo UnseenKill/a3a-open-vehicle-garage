@@ -50,11 +50,6 @@ if !(isNil "_result") exitWith {
 _dialog setVariable[QGVAR(previousTabIndex), RETDEF(_dialog getVariable QGVAR(currentTabIndex),_tabIndex)];
 _dialog setVariable[QGVAR(currentTabIndex), _tabIndex];
 
-if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
-    LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
-    [_dialog, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onActivateCallback));
-};
-
 _tabHosts apply {
     private _isActive = (_x isEqualTo _tabHostCtrl);
     _x setVariable[QGVAR(isActiveTab), _isActive];
@@ -68,10 +63,21 @@ _tabHosts apply {
 
 waitUntil { ctrlCommitted _tabHostCtrl };
 
-_disable apply { _x ctrlEnable false };
+_disable apply {
+    _x ctrlEnable false;
+    _x ctrlShow false;
+};
+
+_tabHostCtrl ctrlShow true;
 _tabHostCtrl ctrlEnable true;
 
+if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
+    LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
+    [_dialog, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onActivateCallback));
+};
+
 [A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
-ctrlSetFocus _tabHostCtrl;
+
+[{ ctrlSetFocus _this }, _tabHostCtrl] call CBA_fnc_execNextFrame;
 
 true;
