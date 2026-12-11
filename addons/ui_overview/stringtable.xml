@@ -53,6 +53,14 @@
             <Original>Repair Capacity</Original>
             <German>Reparaturkapazität</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_NoEmptyName">
+            <Original>Name cannot be empty</Original>
+            <German>Name darf nicht leer sein</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_OriginalName">
+            <Original>Renamed from original name "%1"</Original>
+            <German>Umbenannt vom ursprünglichen Namen "%1"</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Overview_Tab_Label">
             <Original>Overview</Original>
             <German>Übersicht</German>

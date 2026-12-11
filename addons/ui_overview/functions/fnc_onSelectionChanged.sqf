@@ -50,7 +50,7 @@ if (isText(_config >> "picture") && { getText(_config >> "picture") isNotEqualTo
     _displayName pushBack parseText "&#160;";
 };
 
-_displayName pushBack parseText format["<t size='1.75'>%1</t>", getText(_config >> "displayName")];
+_displayName pushBack parseText format["<t size='1.75'>%1</t>", _vehicle call["getDisplayName", []]];
 
 // Vehicle attribution
 private _info = [_config] call EFUNC(util,getClassModInfo);
@@ -74,5 +74,13 @@ _credit pushBack parseText format["<t size='1.33'>%1</t>", _info get "author"];
 _controls get "previewVehicleName" ctrlSetStructuredText composeText _displayName;
 _controls get "previewVehicleCredit" ctrlSetStructuredText composeText _credit;
 _controls get "previewVehicleEditorPreview" ctrlSetText getText(_config >> "editorPreview");
+
+if (_vehicle call["getDisplayName", []] isEqualTo getText(_config >> "displayName")) then {
+    _controls get "previewVehicleName" ctrlSetTextColor[1, 1, 1, 1];
+    _controls get "previewVehicleName" ctrlSetTooltip "";
+} else {
+    _controls get "previewVehicleName" ctrlSetTextColor[1, 0.8, 0.4, 1];
+    _controls get "previewVehicleName" ctrlSetTooltip format[LLSTRING(Rename_OriginalName), getText(_config >> "displayName")];
+};
 
 nil;

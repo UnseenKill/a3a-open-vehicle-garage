@@ -40,6 +40,7 @@ createHashMapFromArray[
     ["previewVehicleAuthorLogo", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC],
     ["previewVehicleCredit", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_AUTHOR],
     ["previewVehicleEditorPreview", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC_EDITORPREVIEW],
+    ["previewVehicleRenameEdit", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_EDIT_VEHICLENAME],
     ["previewVehicleName", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_TEXT_NAME],
     ["previewVehicleTextHost", IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST]
 ] apply {
@@ -47,5 +48,11 @@ createHashMapFromArray[
 };
 
 allControls(_controls get "previewTabHostCtrl") apply { _x ctrlShow false };
+
+_controls get "previewVehicleRenameEdit" ctrlEnable false;
+[_controls get "previewVehicleRenameEdit", "KillFocus", A3OVG_EVENT_UI_OVERVIEW_RENAME_ABORT] call EFUNC(ui,ctrlTieEventToEvent);
+
+[IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_BTN_RENAME_ACCEPT, "ButtonClick", A3OVG_EVENT_UI_OVERVIEW_RENAME_ACCEPT] call EFUNC(ui,ctrlTieEventToEvent);
+[IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_BTN_RENAME_REJECT, "ButtonClick", A3OVG_EVENT_UI_OVERVIEW_RENAME_ABORT] call EFUNC(ui,ctrlTieEventToEvent);
 
 nil;

@@ -101,6 +101,20 @@ createHashMapFromArray[
     METHOD_DEFINE(getCategory),
 
     /**
+     * getClassName() -> String
+     *
+     * Get the class name of the vehicle.
+     */
+    METHOD_DEFINE_BODY(getClassName,_self get "_className"),
+
+    /**
+     * getDisplayName() -> String
+     *
+     * Get the display name of the vehicle.
+     */
+    METHOD_DEFINE_BODY(getDisplayName,_self get "_displayName"),
+
+    /**
      * getFaction() -> Side
      *
      * Get the faction of the vehicle.
@@ -274,6 +288,13 @@ createHashMapFromArray[
      * Serialize vehicle weaponry state into data.
      */
     METHOD_DEFINE(serializeWeaponry),
+
+    /**
+     * setDisplayName(String displayName) -> Nothing
+     *
+     * Set the display name of the vehicle.
+     */
+    METHOD_DEFINE_BODY(setDisplayName,_self set[ARR_2("_displayName",_this select 0)]),
 
     /**
      * setFaction(Side faction) -> Nothing

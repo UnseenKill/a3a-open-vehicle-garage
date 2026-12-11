@@ -28,6 +28,10 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
+[A3OVG_EVENT_UI_OVERVIEW_RENAME_ACCEPT, LINKFUNC(onEventRenameAccept)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_OVERVIEW_RENAME_ABORT, LINKFUNC(onEventRenameAbort)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, LINKFUNC(onEventRenameUIRestore)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_OVERVIEW_UPDATE, LINKFUNC(onSelectionChanged)] call EFUNC(ui,subscribeToEvent);
 [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, LINKFUNC(onSelectionChanged)] call EFUNC(ui,subscribeToEvent);
 
 nil;
