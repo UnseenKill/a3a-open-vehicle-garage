@@ -15,6 +15,8 @@
     ]) exitWith { return }
 #define METHOD_PREAMBLE(methodName) METHOD_PREAMBLE_RET(methodName,nil)
 
+#define PREP_METHOD(methodName) PREP(DOUBLES(method,methodName))
+
 #ifdef DEBUG_MODE_FULL
 #define MTRACE_MSG(MESSAGE) format[ARR_3(QUOTE(%1::%2),THIS_CLASS,MESSAGE)]
 #define MTRACE_1(MESSAGE,A) LOG_SYS_FILELINENUMBERS('TRACE',PFORMAT_1(str diag_frameNo + ' ' + MTRACE_MSG(MESSAGE),A))
