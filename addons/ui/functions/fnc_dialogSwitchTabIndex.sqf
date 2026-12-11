@@ -13,7 +13,7 @@ Optional:
 Example:
 
 Returns:
-    Nothing
+    <BOOL> indicating whether the tab switch was successful
 
 Environment:
     Client, Unscheduled
@@ -44,6 +44,7 @@ if (isNil "_result" && { !isNil { _tabHostCtrl getVariable QGVAR(onBeforeActivat
 if !(isNil "_result") exitWith {
     LOG_1("Tab switch to #%1 prevented by event handler",_tabIndex);
     _toolbox lbSetCurSel(_dialog getVariable QGVAR(currentTabIndex));
+    false;
 };
 
 _dialog setVariable[QGVAR(previousTabIndex), RETDEF(_dialog getVariable QGVAR(currentTabIndex),_tabIndex)];
@@ -73,4 +74,4 @@ _tabHostCtrl ctrlEnable true;
 [A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
 ctrlSetFocus _tabHostCtrl;
 
-nil;
+true;
