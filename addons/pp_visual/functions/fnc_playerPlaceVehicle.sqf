@@ -174,35 +174,19 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         };
     };
 
-    if GVAR(wantWater) then {
-        _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
-        _vehicle setVectorUp[0,0,1];
-    } else {
-        _vehicle setPosATL[GVAR(position)#0, GVAR(position)#1, 0.05];
-        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
-    };
-
-    // keep vehicle PhysX sleeping while we're still in placement ui;
-    // should be automatically "awakened" by the engine when we enable simulation (or after some time)
-    _vehicle awake false;
-
-    _vehicle setVariable[QGVAR(dir), getDir _vehicle];
-    _vehicle setVariable[QGVAR(pos), getPosATL _vehicle];
-    _vehicle setVariable[QGVAR(vdup), [vectorDir _vehicle, vectorUp _vehicle]];
-
     GVAR(collisions) apply { 
         [_x, []] call EFUNC(util,setObjectColor);
     };
     GVAR(paintBBs) = GVAR(paintBBs) - GVAR(collisions);
     GVAR(collisions) = [];
 
-    GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater getPosATL _vehicle;
-    GVAR(validPlacement) = GVAR(validPlacement) && { player distance _vehicle < GVAR(placementRadius) };
+    GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater GVAR(position);
+    GVAR(validPlacement) = GVAR(validPlacement) && { player distance GVAR(position) < GVAR(placementRadius) };
 
     if GVAR(validPlacement) then {
         private _bbRelative = _vehicle getVariable QGVAR(bbRelative);
         private _radius = _bbRelative select 2;
-        private _vicinity = nearestObjects[_vehicle, ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
+        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
         private _marker = GVAR(marker);
 
         _marker setMarkerColorLocal "ColorBrown";
@@ -266,6 +250,22 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
             };
         };
     };
+
+    if GVAR(wantWater) then {
+        _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
+        _vehicle setVectorUp[0,0,1];
+    } else {
+        _vehicle setPosATL[GVAR(position)#0, GVAR(position)#1, 0.05];
+        _vehicle setVectorUp surfaceNormal getPosASL _vehicle;
+    };
+
+    // keep vehicle PhysX sleeping while we're still in placement ui;
+    // should be automatically "awakened" by the engine when we enable simulation (or after some time)
+    _vehicle awake false;
+
+    _vehicle setVariable[QGVAR(dir), getDir _vehicle];
+    _vehicle setVariable[QGVAR(pos), getPosATL _vehicle];
+    _vehicle setVariable[QGVAR(vdup), [vectorDir _vehicle, vectorUp _vehicle]];
 
     if (GVAR(validPlacement) isNotEqualTo(GVAR(placeVehicle) getVariable[QGVAR(isValidPosition), true])) then {
         GVAR(placeVehicle) setVariable[QGVAR(isValidPosition), GVAR(validPlacement)];
