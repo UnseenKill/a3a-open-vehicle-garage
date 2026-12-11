@@ -74,8 +74,8 @@ _vehicle allowDamage false;
 _vehicle lockInventory true;
 _vehicle lock true;
 _vehicle setPhysicsCollisionFlag false;
-_vehicle setPosATL [0,0,1000];
-_vehicle setVectorUp [0,0,1];
+_vehicle setPosATL[0,0,1000];
+_vehicle setVectorUp[0,0,1];
 _vehicle setDir 0;
 _vehicle setVariable[QGVAR(bbRelative), 0 boundingBoxReal _vehicle];
 
@@ -167,10 +167,10 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     };
 
     if (GVAR(rotateCW)) then {
-        _vehicle setDir ((getDir _vehicle - diag_deltaTime * 120) mod 360);
+        _vehicle setDir((getDir _vehicle - diag_deltaTime * 120) mod 360);
     } else {
         if (GVAR(rotateCCW)) then {
-            _vehicle setDir ((getDir _vehicle + diag_deltaTime * 120) mod 360);
+            _vehicle setDir((getDir _vehicle + diag_deltaTime * 120) mod 360);
         };
     };
 
@@ -198,8 +198,8 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
             _bb set[0, _x modelToWorld(_bb select 0)];
             _bb set[1, _x modelToWorld(_bb select 1)];
 
-            private _markerCenter = ((_bb select 0) vectorAdd (_bb select 1)) vectorMultiply 0.5;
-            private _markerDimensions = (_bb select 1) vectorAdd ((_bb select 0) vectorMultiply -1) vectorMultiply 0.5;
+            private _markerCenter = ((_bb select 0) vectorAdd(_bb select 1)) vectorMultiply 0.5;
+            private _markerDimensions = (_bb select 1) vectorAdd((_bb select 0) vectorMultiply -1) vectorMultiply 0.5;
 
             _marker setMarkerDirLocal getDir _x;
             _marker setMarkerPosLocal _markerCenter;
@@ -210,8 +210,8 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         // Only shoot rays if we found a potential collision
         if (_index > -1) then {
             private _collider = _vicinity select _index;
-            private _boxMin = AGLToASL(_vehicle modelToWorld (_bbRelative select 0));
-            private _boxMax = AGLToASL(_vehicle modelToWorld (_bbRelative select 1));
+            private _boxMin = AGLToASL(_vehicle modelToWorld(_bbRelative select 0));
+            private _boxMax = AGLToASL(_vehicle modelToWorld(_bbRelative select 1));
             private _rays = [];
 
             // Cross (minX,minY,minZ) -> (maxX,maxY,minZ)
