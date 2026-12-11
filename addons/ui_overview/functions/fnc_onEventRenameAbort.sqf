@@ -46,6 +46,6 @@ if (_thisEvent in["KillFocus", "EachFrame"] && { _control isEqualTo focusedCtrl 
 
 INFO_1("Vehicle %1: rename aborted.",_dialog getVariable QEGVAR(ui,vehicle) call[ARR_2("getUUID",[])]);
 
-[A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,triggerLocalEvent);
 
 nil;

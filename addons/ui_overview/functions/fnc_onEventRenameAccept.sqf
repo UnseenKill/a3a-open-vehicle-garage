@@ -40,7 +40,7 @@ if (_displayName isEqualTo "") exitWith {
 };
 
 if (_vehicle call["getDisplayName", []] isEqualTo _displayName) exitWith {
-    [A3OVG_EVENT_UI_OVERVIEW_RENAME_ABORT, _this] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_OVERVIEW_RENAME_ABORT, _this] call EFUNC(core,triggerLocalEvent);
 };
 
 INFO_3("Vehicle %1: renamed from ""%2"" to ""%3""",_vehicle,_vehicle call[ARR_2("getDisplayName",[])],_displayName);
@@ -48,8 +48,8 @@ INFO_3("Vehicle %1: renamed from ""%2"" to ""%3""",_vehicle,_vehicle call[ARR_2(
 _vehicle call["setDisplayName", [_displayName]];
 _vehicle call["saveProperties", []];
 
-[A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,localEvent);
-[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,triggerLocalEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,triggerLocalEvent);
 [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
 
 nil;

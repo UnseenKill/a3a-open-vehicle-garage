@@ -35,6 +35,6 @@ _controls get "previewTabHostCtrl" setVariable[QGVAR(isRenaming), nil];
 ctrlParentControlsGroup _renameEdit ctrlSetFade 1;
 ctrlParentControlsGroup _renameEdit ctrlCommit 0;
 
-[A3OVG_EVENT_UI_OVERVIEW_UPDATE, [_dialog getVariable QEGVAR(ui,vehicle)]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_OVERVIEW_UPDATE, [_dialog getVariable QEGVAR(ui,vehicle)]] call EFUNC(core,triggerLocalEvent);
 
 nil;
