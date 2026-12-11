@@ -17,10 +17,6 @@
             <Original>Prevent others from removing this vehicle from the garage.</Original>
             <German>Verhindert, dass andere dieses Fahrzeug aus der Garage entfernen.</German>
         </Key>
-        <Key ID="STR_A3OVG_UI_GarageDialog_BtnMiniRename_Label">
-            <Original>Rename Vehicle</Original>
-            <German>Fahrzeug umbenennen</German>
-        </Key>
         <Key ID="STR_A3OVG_UI_GarageDialog_BtnSpawn_Label">
             <Original>Select Vehicle</Original>
             <German>Fahrzeug auswählen</German>

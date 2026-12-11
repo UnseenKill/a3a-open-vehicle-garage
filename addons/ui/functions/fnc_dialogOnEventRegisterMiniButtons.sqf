@@ -34,11 +34,4 @@ _miniButtons pushBack[
     LINKFUNC(dialogButtonLockOnClicked)
 ];
 
-_miniButtons pushBack[
-    IDC_RSCGARAGEDIALOG_BTN_MINI_RENAME, 0,
-    "\z\a3ovg\addons\ui\icons\action-edit.paa",
-    LLSTRING(GarageDialog_BtnMiniRename_Label),
-    { ERROR("Implement vehicle rename") }
-];
-
 nil;

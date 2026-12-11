@@ -5,6 +5,10 @@
             <Original>A3OVG - UI Component (Overview)</Original>
             <German>A3OVG - Benutzeroberfläche (Übersicht)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_BtnMiniRename_Label">
+            <Original>Rename Vehicle</Original>
+            <German>Fahrzeug umbenennen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewCredit_Label">
             <Original>By:</Original>
             <German>Von:</German>
