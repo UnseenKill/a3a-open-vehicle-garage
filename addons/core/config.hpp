@@ -56,14 +56,14 @@ class A3OVG_CONFIG_CLASS_BASE {
     class Strings {
         class UI {
             stringsUsed[] = {
-                ECSTRING(UI,VehicleGarageDeniedAttachedToSomething),
-                ECSTRING(UI,VehicleGarageDeniedCrewed),
-                ECSTRING(UI,VehicleGarageDeniedDead),
-                ECSTRING(UI,VehicleGarageDeniedLocked),
-                ECSTRING(UI,VehicleGarageDeniedNotAVehicle),
-                ECSTRING(UI,VehicleGarageDeniedTooFarFromVehicle),
-                ECSTRING(UI,VehicleLockDeniedOwner),
-                ECSTRING(UI,VehicleUnlockDeniedOwner)
+                ECSTRING(ui,VehicleGarageDeniedAttachedToSomething),
+                ECSTRING(ui,VehicleGarageDeniedCrewed),
+                ECSTRING(ui,VehicleGarageDeniedDead),
+                ECSTRING(ui,VehicleGarageDeniedLocked),
+                ECSTRING(ui,VehicleGarageDeniedNotAVehicle),
+                ECSTRING(ui,VehicleGarageDeniedTooFarFromVehicle),
+                ECSTRING(ui,VehicleLockDeniedOwner),
+                ECSTRING(ui,VehicleUnlockDeniedOwner)
             };
         };
     };

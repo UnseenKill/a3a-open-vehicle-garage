@@ -25,6 +25,7 @@ Author:
 ---------------------------------------------------------------------------- */
 A3OVG_FUNCTION_PREAMBLE(QFUNC(playerPlaceVehicle));
 A3OVG_MAKE_SCHEDULED(FUNC(playerPlaceVehicle));
+A3OVG_GET_CONFIG(_config);
 
 if !assert(params[
     ["_vehicleClassOrObj", nil, ["", objNull]],
@@ -89,6 +90,7 @@ GVAR(placementAbort) = false;
 GVAR(placeVehicle) = _vehicle;
 GVAR(collisions) = [];
 GVAR(paintBBs) = [_vehicle];
+GVAR(placementRadius) = [_config >> "PositionProvider" >> "Visual" >> "placementRadius", "NUMBER", 20] call CBA_fnc_getConfigEntry;
 GVAR(wantWater) = _vehicle isKindOf "Ship";
 GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] apply {
     actionKeys _x;
@@ -182,7 +184,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     GVAR(collisions) = [];
 
     GVAR(validPlacement) = GVAR(wantWater) isEqualTo surfaceIsWater getPosATL _vehicle;
-    GVAR(validPlacement) = GVAR(validPlacement) && { player distance _vehicle < 50 };
+    GVAR(validPlacement) = GVAR(validPlacement) && { player distance _vehicle < GVAR(placementRadius) };
 
     if GVAR(validPlacement) then {
         private _bbRelative = _vehicle getVariable QGVAR(bbRelative);
