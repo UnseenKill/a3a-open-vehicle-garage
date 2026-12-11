@@ -105,14 +105,14 @@ createHashMapFromArray[
      *
      * Get the class name of the vehicle.
      */
-    METHOD_DEFINE_BODY(getClassName,_self get "_className"),
+    METHOD_DEFINE_GETTER(getClassName,_className),
 
     /**
      * getDisplayName() -> String
      *
      * Get the display name of the vehicle.
      */
-    METHOD_DEFINE_BODY(getDisplayName,_self get "_displayName"),
+    METHOD_DEFINE_GETTER(getDisplayName,_displayName),
 
     /**
      * getFaction() -> Side
@@ -294,7 +294,7 @@ createHashMapFromArray[
      *
      * Set the display name of the vehicle.
      */
-    METHOD_DEFINE_BODY(setDisplayName,_self set[ARR_2("_displayName",_this select 0)]),
+    METHOD_DEFINE_SETTER(setDisplayName,_displayName),
 
     /**
      * setFaction(Side faction) -> Nothing
