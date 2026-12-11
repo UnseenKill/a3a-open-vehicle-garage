@@ -192,7 +192,6 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
 
     GVAR(collisions) apply { 
         [_x, []] call EFUNC(util,setObjectColor);
-        [_vehicle, _x, true] call EFUNC(util,enableCollision);
     };
     GVAR(paintBBs) = GVAR(paintBBs) - GVAR(collisions);
     GVAR(collisions) = [];
