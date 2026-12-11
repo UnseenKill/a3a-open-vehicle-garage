@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_getStorage
+Function: a3ovg_core_fnc_getStorage
 
 Description:
     Get storage interface singleton object.
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    private _storage = [] call A3OVG_core_fnc_getStorage;
+    private _storage = [] call a3ovg_core_fnc_getStorage;
     _storage call["write", [_key, _data]];
     (end example)
 
@@ -45,7 +45,7 @@ if (isNil QGVAR(storageSingleton)) then {
 
     // Set by fnc_verifyConfigServer
     private _database = localNamespace getVariable QGVAR(storageDatabase);
-    // Set by A3OVG_fnc_setStoragePrefix
+    // Set by a3ovg_fnc_setStoragePrefix
     private _prefix = switch true do {
         case !(isNil { localNamespace getVariable QGVAR(storagePrefix) }): {
             if isText(_storageAdapter >> "prefix") then {

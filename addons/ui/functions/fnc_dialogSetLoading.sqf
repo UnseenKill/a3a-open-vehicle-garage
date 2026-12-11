@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogSetLoading
+Function: a3ovg_ui_fnc_dialogSetLoading
 
 Description:
     Sets the loading state of the Garage Dialog, enabling or disabling UI elements
@@ -16,8 +16,8 @@ Optional:
 
 Example:
     (begin example)
-    [true] call A3OVG_ui_fnc_dialogSetLoading;
-    [false, IDC_RSCGARAGEDIALOG_TAB_TO_CHANGE] call A3OVG_ui_fnc_dialogSetLoading;
+    [true] call a3ovg_ui_fnc_dialogSetLoading;
+    [false, IDC_RSCGARAGEDIALOG_TAB_TO_CHANGE] call a3ovg_ui_fnc_dialogSetLoading;
     (end example)
 
 Returns:
@@ -29,7 +29,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSetLoading),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogSetLoading),_dialog);
 
 if !assert(params[
     ["_isLoading", nil, [false]]
@@ -37,12 +37,9 @@ if !assert(params[
 
 private _idcTabActivate = param[1, -1, [0]];
 
-private _controls = _display getVariable QGVAR(controls);
-private _tabHost = _controls get "tabHost";
-
 [!_isLoading, true] call FUNC(dialogUpdateUI);
 
-private _tabs = allControls _tabHost select { ctrlType _x isEqualTo CT_CONTROLS_GROUP };
+private _tabs = _dialog getVariable QGVAR(tabHosts);
 private _active = _tabs findIf { 
     if (_isLoading) then {
         _x getVariable[QGVAR(isActiveTab), false] isEqualTo true;
@@ -52,13 +49,13 @@ private _active = _tabs findIf {
 };
 
 if (_isLoading) then {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Loading), false, 0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Loading), false, 0]] call EFUNC(core,triggerLocalEvent);
 } else {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,triggerLocalEvent);
 };
 
-(_tabs select 0) ctrlSetFade([1, 0] select _isLoading);
-(_tabs select 0) ctrlCommit 0.25;
+(_tabs select -1) ctrlSetFade([1, 0] select _isLoading);
+(_tabs select -1) ctrlCommit 0.25;
 
 if (_active != -1) then {
     (_tabs select _active) ctrlSetFade([0, 1] select _isLoading);

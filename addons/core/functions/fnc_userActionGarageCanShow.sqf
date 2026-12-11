@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_userActionGarageCanShow
+Function: a3ovg_core_fnc_userActionGarageCanShow
 
 Description:
     Determines whether the "Garage vehicle" user action can be shown for a

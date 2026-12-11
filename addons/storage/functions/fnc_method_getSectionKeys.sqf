@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_getSectionKeys
+Function: a3ovg_storage_fnc_method_getSectionKeys
 
 Description:
     Get all keys in given section from storage backend.

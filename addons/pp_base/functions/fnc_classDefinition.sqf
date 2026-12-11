@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_base_fnc_classDefinition
+Function: a3ovg_pp_base_fnc_classDefinition
 
 Description:
     Return class definition hash map for position provider base class.
@@ -60,26 +60,33 @@ createHashMapFromArray[
      *
      * Get calculated vehicle position.
      */
-    METHOD_DEFINE_BODY(getPosition,_self get "_position"),
+    METHOD_DEFINE_GETTER(getPosition,_position),
 
     /**
      * getRequest() -> Hashmap
      *
      * Get vehicle placement request hashmap.
      */
-    METHOD_DEFINE_BODY(getRequest,_self get "_request"),
+    METHOD_DEFINE_GETTER(getRequest,_request),
 
     /**
      * getVectorDirAndUp() -> Vector
      *
      * Get calculated vehicle direction and up vector.
      */
-    METHOD_DEFINE_BODY(getVectorDirAndUp,_self get "_vdup"),
+    METHOD_DEFINE_GETTER(getVectorDirAndUp,_vdup),
 
     /**
      * getVehicle() -> Vehicle
      *
      * Get vehicle hashmap object.
      */
-    METHOD_DEFINE_BODY(getVehicle,_self get "_vehicle")
+    METHOD_DEFINE_GETTER(getVehicle,_vehicle),
+
+    /**
+     * hydrateVehicle(Object vehicle) -> Nothing
+     *
+     * Apply temporary customization or data to the vehicle object.
+     */
+    METHOD_ABSTRACT(hydrateVehicle)
 ];

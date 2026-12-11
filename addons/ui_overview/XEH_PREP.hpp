@@ -1,0 +1,10 @@
+PREP(createVehicleDynamicInfo);
+PREP(onControlCreated);
+PREP(onDialogLoad);
+PREP(onEventRegisterMiniButtons);
+PREP(onEventRenameAccept);
+PREP(onEventRenameAbort);
+PREP(onEventRenameUIRestore);
+PREP(onMiniButtonClicked);
+PREP(onSelectionChanged);
+PREP(registerTabControl);

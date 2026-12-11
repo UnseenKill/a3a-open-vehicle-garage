@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_classDefinition
+Function: a3ovg_vehicle_fnc_classDefinition
 
 Description:
     Return vehicle OO class definition.
@@ -34,6 +34,8 @@ createHashMapFromArray[
     ["_className", nil],
     // <STRING> - vehicle display name
     ["_displayName", nil],
+    // <STRING> - faction of the vehicle
+    ["_faction", nil],
     // <BOOL> - is vehicle armed
     ["_isArmed", nil],
     // <STRING> - vehicle owner's playerUID
@@ -99,6 +101,27 @@ createHashMapFromArray[
     METHOD_DEFINE(getCategory),
 
     /**
+     * getClassName() -> String
+     *
+     * Get the class name of the vehicle.
+     */
+    METHOD_DEFINE_GETTER(getClassName,_className),
+
+    /**
+     * getDisplayName() -> String
+     *
+     * Get the display name of the vehicle.
+     */
+    METHOD_DEFINE_GETTER(getDisplayName,_displayName),
+
+    /**
+     * getFaction() -> Side
+     *
+     * Get the faction of the vehicle.
+     */
+    METHOD_DEFINE(getFaction),
+
+    /**
      * getResupplyGauge(String supplyType) -> Array[current, max, isVanilla]
      *
      * Get resupply gauge information for a specific supply type.
@@ -117,7 +140,7 @@ createHashMapFromArray[
      *
      * Get the UUID of the vehicle.
      */
-    METHOD_DEFINE(getUUID),
+    METHOD_DEFINE_GETTER(getUUID,_uuid),
 
     /**
      * hasResupplyCapability(String resupplyType) -> Boolean
@@ -265,6 +288,20 @@ createHashMapFromArray[
      * Serialize vehicle weaponry state into data.
      */
     METHOD_DEFINE(serializeWeaponry),
+
+    /**
+     * setDisplayName(String displayName) -> Nothing
+     *
+     * Set the display name of the vehicle.
+     */
+    METHOD_DEFINE_SETTER(setDisplayName,_displayName),
+
+    /**
+     * setFaction(Side faction) -> Nothing
+     *
+     * Set the faction of the vehicle.
+     */
+    METHOD_DEFINE(setFaction),
 
     /**
      * setLocked(Boolean locked) -> Nothing

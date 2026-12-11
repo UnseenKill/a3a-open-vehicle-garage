@@ -1,13 +1,16 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_visual_fnc_playerPlaceVehicle
+Function: a3ovg_pp_visual_fnc_playerPlaceVehicle
 
 Description:
     Allow player to visually place a vehicle of specified class.
 
 Parameters:
     0: _vehicleClass - Vehicle class name <STRING>
-    0: _vehicleClass - Vehicle object <OBJECT>
+    1: _parameters - Vehicle placement parameters <HASHMAP>
+        - "_callbackAbort" : Callback when aborting placement <CODE> [void code(String vehicleClass)]
+        - "_callbackStart" : Callback when vehicle object created <CODE> [void code(Object vehicle)]
+        - "_callbackPlaced" : Callback when placement is completed <CODE> [void code(Object vehicle, Array position, Array vectorDirAndUp)]
 
 Optional:
 
@@ -61,6 +64,10 @@ _vehicle setVariable["BIS_enableRandomization", false];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
 
+if assert(_parameters get "callbackStart" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
+    [_vehicle, _callbackParams] call _callbackCode;
+};
+
 _vehicle enableSimulation false;
 _vehicle allowDamage false;
 _vehicle lockInventory true;
@@ -70,10 +77,6 @@ _vehicle setPosATL [0,0,1000];
 _vehicle setVectorUp [0,0,1];
 _vehicle setDir 0;
 _vehicle setVariable[QGVAR(bbRelative), 0 boundingBoxReal _vehicle];
-
-if assert(_parameters get "callbackStart" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
-    [_vehicle, _callbackParams] call _callbackCode;
-};
 
 uiSleep 0.1;
 
@@ -344,6 +347,15 @@ private _vectorDirAndUp = [vectorDir _vehicle, vectorUp _vehicle];
 if (_canDelete || { !GVAR(validPlacement) }) then {
     attachedObjects _vehicle apply { deleteVehicle _x };
     deleteVehicle _vehicle;
+    _vehicle = objNull;
+};
+
+// Clean up internal GVARs
+if !(isNull _vehicle) then {
+    _vehicle setVariable[QGVAR(bbRelative), nil];
+    _vehicle setVariable[QGVAR(dir), nil];
+    _vehicle setVariable[QGVAR(pos), nil];
+    _vehicle setVariable[QGVAR(vdup), nil];
 };
 
 if !GVAR(validPlacement) then {

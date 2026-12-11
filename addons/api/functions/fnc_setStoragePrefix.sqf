@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_setStoragePrefix
+Function: a3ovg_fnc_setStoragePrefix
 
 Description:
     Set runtime storage prefix for storage adapter.
@@ -20,7 +20,7 @@ Optional:
 
 Example:
     (begin example)
-    ["myStoragePrefix"] call A3OVG_fnc_setStoragePrefix;
+    ["myStoragePrefix"] call a3ovg_fnc_setStoragePrefix;
     (end example)
 
 Returns:

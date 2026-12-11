@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_pp_simple_fnc_method_getPositionAsync
+Function: a3ovg_pp_simple_fnc_method_getPositionAsync
 
 Description:
     Simple position provider implementation of getPositionAsync.

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Overview">
+        <Key ID="STR_A3OVG_UI_Overview_Component">
+            <Original>A3OVG - UI Component (Overview)</Original>
+            <German>A3OVG - Benutzeroberfläche (Übersicht)</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_BtnMiniRename_Label">
+            <Original>Rename Vehicle</Original>
+            <German>Fahrzeug umbenennen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewCredit_Label">
+            <Original>By:</Original>
+            <German>Von:</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Ammo_Label">
+            <Original>Ammunition</Original>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Condition_Label">
+            <Original>Condition</Original>
+            <German>Zustand</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Fuel_Label">
+            <Original>Fuel</Original>
+            <German>Kraftstoff</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_InventoryEmpty_Text">
+            <Original>Empty</Original>
+            <German>Leer</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_InventorySaved_Text">
+            <Original>Saved</Original>
+            <German>Gespeichert</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Inventory_Label">
+            <Original>Inventory</Original>
+            <German>Inventar</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Plate_Label">
+            <Original>License Plate</Original>
+            <German>Kennzeichen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_RearmCapacity_Label">
+            <Original>Rearm Capacity</Original>
+            <German>Nachladekapazität</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_RefuelCapacity_Label">
+            <Original>Refuel Capacity</Original>
+            <German>Treibstoffkapazität</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_RepairCapacity_Label">
+            <Original>Repair Capacity</Original>
+            <German>Reparaturkapazität</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_NoEmptyName">
+            <Original>Name cannot be empty</Original>
+            <German>Name darf nicht leer sein</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_OriginalName">
+            <Original>Renamed from original name "%1"</Original>
+            <German>Umbenannt vom ursprünglichen Namen "%1"</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Tab_Label">
+            <Original>Overview</Original>
+            <German>Übersicht</German>
+        </Key>
+    </Package>
+</Project>

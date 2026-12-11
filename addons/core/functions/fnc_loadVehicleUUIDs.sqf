@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_loadVehicleUUIDs
+Function: a3ovg_core_fnc_loadVehicleUUIDs
 
 Description:
     Function to load vehicle data from the server for a list of vehicle UUIDs.

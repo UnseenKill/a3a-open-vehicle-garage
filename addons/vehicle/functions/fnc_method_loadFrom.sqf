@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_loadFrom
+Function: a3ovg_vehicle_fnc_method_loadFrom
 
 Description:
     Load vehicle data from serialized data.
@@ -48,6 +48,7 @@ ADOPT_PROPERTY_NIL(_canShowPlates,[true],true,false);
 ADOPT_PROPERTY(_category,[""]);
 ADOPT_PROPERTY(_className,[""]);
 ADOPT_PROPERTY(_displayName,[""]);
+ADOPT_PROPERTY(_faction,[""]);
 ADOPT_PROPERTY_NIL(_isArmed,[true],true,false);
 ADOPT_PROPERTY(_owner,[""]);
 ADOPT_PROPERTY_NIL(_ownerLock,[""],true,nil);

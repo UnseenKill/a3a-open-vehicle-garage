@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogLoadUI
+Function: a3ovg_ui_fnc_dialogLoadUI
 
 Description:
     Load relevant data into the Garage Dialog UI elements.
@@ -18,17 +18,18 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogLoadUI),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogLoadUI),_dialog);
 
-private _garage = _display getVariable QGVAR(garage);
+private _garage = _dialog getVariable QGVAR(garage);
 
 // Set dialog to "loading" and trigger loading of TOC from server
 [true] call FUNC(dialogSetLoading);
 [{
-    params["_display","_garage"];
+    params["_dialog","_garage"];
 
     private _toc = _garage call["getVehicleTOC", []];
-    _display setVariable[QGVAR(toc), _toc];
+    _toc = [_toc] call FUNC(filterTOC);
+    _dialog setVariable[QGVAR(toc), _toc];
 
     TRACE_1(QFUNC(dialogOnLoad),_toc);
 
@@ -40,6 +41,8 @@ private _garage = _display getVariable QGVAR(garage);
     [] call FUNC(dialogOnUpdateTOC);
     [false] call FUNC(dialogSetLoading);
 
-}, [_display, _garage]] spawn FUNC(dialogAwaitSync);
+    [{ ctrlSetFocus _this }, _dialog getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;
+
+}, [_dialog, _garage]] spawn FUNC(dialogAwaitSync);
 
 nil;

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_ns_fnc_method_DTOR
+Function: a3ovg_storage_ns_fnc_method_DTOR
 
 Description:
     Destructor for namespace storage backend.

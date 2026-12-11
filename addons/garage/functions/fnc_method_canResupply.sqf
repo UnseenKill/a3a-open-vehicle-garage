@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_canResupply
+Function: a3ovg_garage_fnc_method_canResupply
 
 Description:
     Determine if a garaged vehicle can resupply a given resupply type.

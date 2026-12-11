@@ -1,4 +1,8 @@
 PREP(classDefinition);
+PREP(getPositionAsyncOnAbort);
+PREP(getPositionAsyncOnPlaced);
+PREP(getPositionAsyncOnStart);
 PREP(playerPlaceVehicle);
 
-PREP(method_getPositionAsync);
+PREP_METHOD(getPositionAsync);
+PREP_METHOD(hydrateVehicle);

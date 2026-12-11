@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_resupplyVehicles
+Function: a3ovg_garage_fnc_method_resupplyVehicles
 
 Description:
     Resupply vehicles with given resupply type in the garage.
@@ -34,7 +34,7 @@ if !assert(params[
 ]) exitWith {[]};
 
 private _responseKey = [] call CBA_fnc_createUUID;
-private _timeout = diag_tickTime + 15; // 15 seconds timeout
+
 [_resupplyType, _vehicles apply {
     if (_x isEqualType objNull) then {
         _x;
@@ -43,12 +43,11 @@ private _timeout = diag_tickTime + 15; // 15 seconds timeout
     };
 }, _responseKey, clientOwner] remoteExecCall[QFUNC(resupplyVehicles), 2];
 
-waitUntil {
-    (!isNil { missionNamespace getVariable _responseKey }) ||
-    { diag_tickTime > _timeout }
-};
+private _result = waitUntil[{
+    !isNil { missionNamespace getVariable _responseKey }
+}, 15];
 
-if (isNil { missionNamespace getVariable _responseKey }) exitWith {
+if (isNil "_result") exitWith {
     WARNING_1("Resupply vehicles timed out for type %1",_resupplyType);
     [];
 };
@@ -56,9 +55,6 @@ if (isNil { missionNamespace getVariable _responseKey }) exitWith {
 private _response = missionNamespace getVariable _responseKey;
 missionNamespace setVariable[_responseKey, nil];
 
-// `_thisArgs` is a promised variable in callback code; can ignore
-// "unusedness" here
-#pragma hemtt ignore_variables ["_thisArgs"]
 isNil {
     private _thisArgs = param[3, nil];
     [_response] call _callback;

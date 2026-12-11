@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_method_getResupply
+Function: a3ovg_garage_fnc_method_getResupply
 
 Description:
     Get resupply status

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_vehiclePositionServer
+Function: a3ovg_core_fnc_vehiclePositionServer
 
 Description:
     Spawn and position selected vehicle.
@@ -39,17 +39,18 @@ private _vectorDirAndUp = _pp call["getVectorDirAndUp", []];
 LOG_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
 
 private _object = (_vehicle get "_className") createVehicle[0,0,1000];
-private _pylonMagazines = _request getOrDefault["_pylons", []];
+private _pylonMagazines = _request get "pylons";
 
 try {
     if !assert(!isNull _object) then { throw "Vehicle creation returned null object." };
 
-    [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,globalEvent);
-    _vehicle call["restore", [_object, _pylonMagazines]];
+    [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,triggerGlobalEvent);
+    _vehicle call["restore", [_object, RETNIL(_pylonMagazines)]];
+    _object setVariable[QGVAR(displayName), _vehicle call["getDisplayName", []], true];
     _object setVectorDirAndUp _vectorDirAndUp;
     _object setPosATL _position;
     _vehicle call["delete", []];
-    [A3OVG_EVENT_VEHICLE_PLACED_AFTER, [_object, _player]] call EFUNC(core,globalEvent);
+    [A3OVG_EVENT_VEHICLE_PLACED_AFTER, [_object, _player]] call EFUNC(core,triggerGlobalEvent);
 } catch {
     if !(isNull _object) then {
         deleteVehicle _object;

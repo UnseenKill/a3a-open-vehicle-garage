@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_verifyConfig
+Function: a3ovg_core_fnc_verifyConfig
 
 Description:
     Check if open garage is properly set up
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_core_fnc_verifyConfig;
+    [] call a3ovg_core_fnc_verifyConfig;
     (end example)
 
 Returns:

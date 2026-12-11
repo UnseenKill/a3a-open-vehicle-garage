@@ -1,11 +1,11 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_vehicleSelect
+Function: a3ovg_core_fnc_vehicleSelect
 
 Description:
     Ungarage vehicle.
 
-    Mutex on vehicle must exist before calling this function. See A3OVG_core_fnc_setMutex.
+    Mutex on vehicle must exist before calling this function. See a3ovg_core_fnc_setMutex.
 
 Parameters:
     0: _request - vehicle selection request <HASHMAP>
@@ -31,7 +31,6 @@ if !assert(params[
 
 if !assert([_request, [
     ["_pp", QUOTE(DOUBLES(PREFIX,pp_simple)), [""]],
-    ["_pylons", [], [[]]],
     ["_vehicle", nil, [createHashMap]]
 ]] call EFUNC(util,validateHashMap)) exitWith {};
 

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_core_fnc_compileStatements
+Function: a3ovg_core_fnc_compileStatements
 
 Description:
     Compile a list of code statements into an array of compiled code blocks
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [["a=b+c"]] call A3OVG_core_fnc_compileStatements;
+    [["a=b+c"]] call a3ovg_core_fnc_compileStatements;
     (end example)
 
 Returns:

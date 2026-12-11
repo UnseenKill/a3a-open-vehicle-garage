@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_read
+Function: a3ovg_storage_fnc_method_read
 
 Description:
     Read serialized data from storage backend.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_broadcastEvent
+Function: a3ovg_util_fnc_broadcastEvent
 
 Description:
     Broadcasts an event to all clients (except maybe caller) and the server.
@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent", ["Hello", "world"]] call A3OVG_util_fnc_broadcastEvent;
+    ["MyEvent", ["Hello", "world"]] call a3ovg_util_fnc_broadcastEvent;
     (end example)
 
 Returns:
@@ -38,9 +38,9 @@ if !assert(params[
 private _excludeCaller = param[2, false, [true]];
 
 if !(_excludeCaller) then {
-    [_eventName, _eventParams] call EFUNC(core,globalEvent);
+    [_eventName, _eventParams] call EFUNC(core,triggerGlobalEvent);
 } else {
-    [_eventName, _eventParams] remoteExecCall[QEFUNC(core,localEvent), -CBA_clientID];
+    [_eventName, _eventParams] remoteExecCall[QEFUNC(core,triggerLocalEvent), -CBA_clientID];
 };
 
 nil;

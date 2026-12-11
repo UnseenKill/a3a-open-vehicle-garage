@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogAwaitSync
+Function: a3ovg_ui_fnc_dialogAwaitSync
 
 Description:
     Wait until client garage singleton is synchronized with server.
@@ -21,7 +21,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogAwaitSync),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogAwaitSync),_dialog);
 A3OVG_MAKE_SCHEDULED(FUNC(dialogAwaitSync));
 
 if !assert(params[
@@ -30,10 +30,10 @@ if !assert(params[
 
 private _parameters = param[1, [], [[]]];
 
-private _garage = _display getVariable QGVAR(garage);
+private _garage = _dialog getVariable QGVAR(garage);
 private _stamp = diag_tickTime;
 private _loadSuccess = false;
-private _ctrl = _display getVariable QGVAR(controls) get "waitTab";
+private _ctrl = _dialog getVariable QGVAR(controls) get "waitTab";
 private _n = 1;
 private _longWait = false;
 
@@ -60,7 +60,7 @@ while { !(_loadSuccess) } do {
         WARNING_1("Waiting a long time for vehicle TOC from server: %1 seconds.",diag_tickTime - _stamp);
         
         if !(_longWait) then {
-            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call EFUNC(core,localEvent);
+            [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_WaitingForServerTOC), true, 0]] call EFUNC(core,triggerLocalEvent);
             _longWait = true;
         };
     };

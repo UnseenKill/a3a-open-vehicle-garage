@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_canResupplyRepair
+Function: a3ovg_fnc_canResupplyRepair
 
 Description:
     Whether vehicles can be repaired by some garaged vehicle.
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_canResupplyRepair;
+    [] call a3ovg_fnc_canResupplyRepair;
     (end example)
 
 Returns:

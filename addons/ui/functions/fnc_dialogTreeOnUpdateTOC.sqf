@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogTreeOnUpdateTOC
+Function: a3ovg_ui_fnc_dialogTreeOnUpdateTOC
 
 Description:
     Event handler for A3OVG_EVENT_UI_TOCUPDATE to update the vehicle tree control
@@ -20,8 +20,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-#pragma hemtt ignore_variables ["_thisArgs"]
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeOnUpdateTOC),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogTreeOnUpdateTOC),_dialog);
 
 if !assert(params[
     ["_toc", nil, [createHashMap]]
@@ -35,7 +34,7 @@ if !assert(!isNull _treeView) exitWith {};
 
 // Populate tree view with TOC data
 tvClear _treeView;
-private _sorted = [_toc] call EFUNC(vehicle,sortTOC);
+private _sorted = [_toc] call EFUNC(garage,sortTOC);
 
 if !assert(_sorted params[
     ["_uniqueCategories", nil, [[]]],

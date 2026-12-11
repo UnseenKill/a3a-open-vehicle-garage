@@ -1,3 +1,4 @@
 PREP(classDefinition);
 
-PREP(method_getPositionAsync);
+PREP_METHOD(getPositionAsync);
+PREP_METHOD(hydrateVehicle);

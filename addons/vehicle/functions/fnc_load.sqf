@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_load
+Function: a3ovg_vehicle_fnc_load
 
 Description:
     Instantiate vehicle object from saved data.
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    private _vehicle = ["vehicle-uuid-1234"] call A3OVG_vehicle_fnc_load;
+    private _vehicle = ["vehicle-uuid-1234"] call a3ovg_vehicle_fnc_load;
     (end example)
 
 Returns:

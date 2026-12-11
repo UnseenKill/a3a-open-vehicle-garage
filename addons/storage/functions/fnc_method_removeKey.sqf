@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_fnc_method_removeKey
+Function: a3ovg_storage_fnc_method_removeKey
 
 Description:
     Remove a specific key from storage.

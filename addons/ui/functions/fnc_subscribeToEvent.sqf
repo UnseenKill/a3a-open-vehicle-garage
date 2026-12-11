@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_subscribeToEvent
+Function: a3ovg_ui_fnc_subscribeToEvent
 
 Description:
     Subscribe to CBA; store event handler ID in internal array for cleanup.
@@ -15,7 +15,7 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent", { hint "Hello, world. Event triggered." }] call A3OVG_ui_fnc_subscribeToEvent;
+    ["MyEvent", { hint "Hello, world. Event triggered." }] call a3ovg_ui_fnc_subscribeToEvent;
     (end example)
 
 Returns:
@@ -27,7 +27,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(subscribeToEvent),_this#0);
+TRACE_1(QFUNC(subscribeToEvent),_this);
 
 if !assert(params[
     ["_event", nil, [""]],

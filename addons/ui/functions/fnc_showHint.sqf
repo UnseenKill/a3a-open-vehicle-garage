@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_showHint
+Function: a3ovg_ui_fnc_showHint
 
 Description:
     Show a hint to the player via callback.
@@ -16,7 +16,7 @@ Optional:
 
 Example:
     (begin example)
-    ["Hello, %1", "world"] call A3OVG_ui_fnc_showHint;
+    ["Hello, %1", "world"] call a3ovg_ui_fnc_showHint;
     (end example)
 
 Returns:

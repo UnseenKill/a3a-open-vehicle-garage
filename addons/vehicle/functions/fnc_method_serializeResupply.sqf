@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_serializeResupply
+Function: a3ovg_vehicle_fnc_method_serializeResupply
 
 Description:
     Convert vehicle Arma3 cargo data (fuel, repair, ...) to serializable data.

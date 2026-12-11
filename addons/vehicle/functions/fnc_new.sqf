@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_new
+Function: a3ovg_vehicle_fnc_new
 
 Description:
     Creates a new vehicle object from a given vehicle object.
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    private _oo = [_vehicle] call A3OVG_vehicle_fnc_new;
+    private _oo = [_vehicle] call a3ovg_vehicle_fnc_new;
     (end example)
 
 Returns:

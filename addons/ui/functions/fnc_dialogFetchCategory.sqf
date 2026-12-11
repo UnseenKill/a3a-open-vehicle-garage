@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogFetchCategory
+Function: a3ovg_ui_fnc_dialogFetchCategory
 
 Description:
     Function to fetch vehicle data for all vehicles in a given category from
@@ -22,7 +22,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogFetchCategory),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogFetchCategory),_dialog);
 
 if !assert(params[
     ["_treeView", nil, [controlNull]],

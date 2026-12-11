@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "\z\a3ovg\addons\storage\script_macros.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_delete
+Function: a3ovg_vehicle_fnc_delete
 
 Description:
     Delete the vehicle from storage.
@@ -32,6 +32,6 @@ LOG_1("Deleting vehicle with UUID %1",_uuid);
 private _storage = [] call EFUNC(core,getStorage);
 
 _storage call["removeVehicle", [_uuid]];
-[A3OVG_EVENT_VEHICLE_DELETE_AFTER, [_uuid]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_VEHICLE_DELETE_AFTER, [_uuid]] call EFUNC(core,triggerLocalEvent);
 
 nil;

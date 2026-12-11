@@ -1,7 +1,7 @@
 #define PREAMBLE_TRACE_NO_ARGS
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_serializeProperties
+Function: a3ovg_vehicle_fnc_method_serializeProperties
 
 Description:
     Convert internal properties to serializable data.
@@ -36,6 +36,7 @@ _data set["_properties", createHashMapFromArray[
     ["_category", _self get "_category"],
     ["_className", _self get "_className"],
     ["_displayName", _self get "_displayName"],
+    ["_faction", _self get "_faction"],
     ["_isArmed", _self get "_isArmed"],
     ["_owner", _self get "_owner"],
     ["_ownerLock", _self get "_ownerLock"],

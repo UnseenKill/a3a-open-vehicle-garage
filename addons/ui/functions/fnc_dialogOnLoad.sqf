@@ -1,13 +1,13 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnLoad
+Function: a3ovg_ui_fnc_dialogOnLoad
 
 Description:
     Function called when the Garage Dialog is loaded. Sets up necessary data
     and UI elements.
 
 Parameters:
-    0: _display - Dialog <DISPLAY>
+    0: _dialog - Dialog <DISPLAY>
 
 Optional:
 
@@ -21,11 +21,12 @@ Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 A3OVG_FUNCTION_PREAMBLE(QFUNC(dialogOnLoad));
+A3OVG_GET_CONFIG(_config);
 
 if !assert(params[
-    ["_display", nil, [displayNull]]
+    ["_dialog", nil, [displayNull]]
 ]) exitWith {};
-if !assert(!isNull _display) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
 
 A3OVG_UI_PUSH_CONTEXT();
 if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
@@ -34,7 +35,27 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
 };
 
-[_display] call FUNC(dialogSetup);
+// If per-faction garage is enabled, set vehicle filter routine
+_dialog setVariable[QGVAR(vehicleTocFilter), { true }];
+
+if (A3OVG_FEATURE_ENABLED(_config,perFactionStorage)) then {
+    player setVariable[QGVAR(playerSide), switch(side player) do {
+        case west: { "west" }; 
+        case east: { "east" }; 
+        case independent: { "independent" }; 
+        case civilian: { "civilian" }; 
+        default { "unknown" };
+    }];
+    _dialog setVariable[QGVAR(vehicleTocFilter), {
+        (_this get "faction") isEqualTo (player getVariable QGVAR(playerSide));
+    }];
+};
+
+// Run event handlers setup, UI initialization
+[_dialog] call FUNC(dialogSetup);
+
+[A3OVG_EVENT_UI_DIALOG_LOAD, [_dialog]] call EFUNC(core,triggerLocalEvent);
+
 [] call FUNC(dialogLoadUI);
 
 nil;

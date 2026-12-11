@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogButtonSelectOnClicked
+Function: a3ovg_ui_fnc_dialogButtonSelectOnClicked
 
 Description:
     Handler for when the "Select" button is clicked in the dialog.
@@ -19,25 +19,23 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonSelectOnClicked),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogButtonSelectOnClicked),_dialog);
 
 if !assert(params[
     ["_control", nil, [controlNull]]
 ]) exitWith {};
 if !assert(!isNull _control) exitWith {};
 
-private _vehicle = _display getVariable QGVAR(vehicle);
+private _vehicle = _dialog getVariable QGVAR(vehicle);
 if !assert(!isNil "_vehicle") exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];
 
 if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(VehicleSelectDeniedMutex), _vehicle get "displayName"], true]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(VehicleSelectDeniedMutex), _vehicle get "displayName"], true]] call EFUNC(core,triggerLocalEvent);
 };
 
 [_uuid, player] remoteExecCall[QEFUNC(core,setMutex), 2];
-
-private _pylons = _display getVariable QGVAR(pylonMagazines);
 
 [
     LLSTRING(VehicleSelectAwaitMutex),
@@ -48,17 +46,19 @@ private _pylons = _display getVariable QGVAR(pylonMagazines);
     },
     {
         TRACE_1(QFUNC(dialogButtonSelectOnClicked),_this);
-        params["_uuid","_vehicle","_pylons"];
+        params["_uuid","_vehicle"];
+
+        private _request = createHashMapFromArray[
+            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
+            ["_vehicle", _vehicle]
+        ];
+
+        [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,triggerLocalEvent);
 
         while { dialog } do { closeDialog 0 };
-
-        [createHashMapFromArray[
-            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
-            ["_pylons", _pylons],
-            ["_vehicle", _vehicle]
-        ]] call EFUNC(core,vehicleSelect);
+        [_request] call EFUNC(core,vehicleSelect);
     },
-    [_uuid, _vehicle, +RETDEF(_pylons,[])]
+    [_uuid, _vehicle]
 ] call FUNC(dialogWaitUntilTrue);
 
 nil;

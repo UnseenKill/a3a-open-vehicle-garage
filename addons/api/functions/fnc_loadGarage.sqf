@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_loadGarage
+Function: a3ovg_fnc_loadGarage
 
 Description:
     Load persistent garage data and initialize garage singleton.
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_loadGarage;
+    [] call a3ovg_fnc_loadGarage;
     (end example)
 
 Returns:

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_openGarage
+Function: a3ovg_fnc_openGarage
 
 Description:
     Open garage
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3OVG_fnc_openGarage;
+    [] call a3ovg_fnc_openGarage;
     (end example)
 
 Returns:
@@ -32,9 +32,9 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) then {
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
 } else {
     A3OVG_UI_POP_CONTEXT();
-    [A3OVG_EVENT_GARAGE_OPEN_BEFORE, [player]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_OPEN_BEFORE, [player]] call EFUNC(core,triggerLocalEvent);
     createDialog QEGVAR(ui,dialog);
-    [A3OVG_EVENT_GARAGE_OPEN_AFTER, [player]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_OPEN_AFTER, [player]] call EFUNC(core,triggerLocalEvent);
 };
 
 true;

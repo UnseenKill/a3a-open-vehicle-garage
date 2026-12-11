@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_vehicleCanShowPlates
+Function: a3ovg_util_fnc_vehicleCanShowPlates
 
 Description:
     Determine if a vehicle's model can show license plates.
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    _canShowPlates = [_vehicle] call A3OVG_util_fnc_vehicleCanShowPlates;
+    _canShowPlates = [_vehicle] call a3ovg_util_fnc_vehicleCanShowPlates;
     (end example)
 
 Returns:

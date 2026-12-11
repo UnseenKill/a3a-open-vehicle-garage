@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_garage_fnc_classDefinition
+Function: a3ovg_garage_fnc_classDefinition
 
 Description:
     Return garage OO class definition.
@@ -42,6 +42,15 @@ createHashMapFromArray[
      * toString() -> String
      */
     METHOD_DEFINE_NAME(#str,toString),
+
+    /**
+     * apply(Code callback) -> Array
+     *
+     * Iterate over vehicles like `apply` does.
+     *
+     * Return value is array of applied values from callback.
+     */
+    METHOD_DEFINE(apply),
 
     /**
      * calculateResupply() -> Nothing
@@ -150,6 +159,13 @@ createHashMapFromArray[
      * Returns ARRAY of vehicle UUIDs that were resupplied.
      */
     METHOD_DEFINE(resupplyVehicles),
+
+    /**
+     * save() -> Nothing
+     *
+     * Save garage data to storage.
+     */
+    METHOD_DEFINE(save),
 
     /**
      * sync() -> Nothing

@@ -14,7 +14,7 @@
 
 #define A3OVG_UI_FUNCTION_PREAMBLE(function,displayVariable) \
     UI_PREAMBLE_TRACE(function); \
-    private displayVariable = uiNamespace getVariable QGVAR(dialog); \
+    private displayVariable = uiNamespace getVariable QEGVAR(ui,dialog); \
     if !assert((!isNil QUOTE(displayVariable)) && {displayVariable isEqualType displayNull && {!isNull displayVariable}}) exitWith { \
         A3OVG_PREAMBLE_BAILOUT; \
         ERROR_3(QUOTE(ARR_2(UI namespace messed up. Abort call to QQUOTE(%1) from %2,line %3.)),function,__FILE__,__LINE__); \
@@ -25,5 +25,5 @@
         TRACE_1("deferred:" + function,_this); \
         _this spawn(missionNamespace getVariable function); \
     }; \
-    waitUntil { !dialog || {!isNil { uiNamespace getVariable QGVAR(dialog) }} }; \
+    waitUntil { !dialog || {!isNil { uiNamespace getVariable QEGVAR(ui,dialog) }} }; \
     A3OVG_UI_FUNCTION_PREAMBLE(function,displayVariable)

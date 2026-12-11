@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_registerClassDefinition
+Function: a3ovg_util_fnc_registerClassDefinition
 
 Description:
     Register a class definition in the class definition registry.
@@ -18,7 +18,7 @@ Example:
     [createHashMapFromArray[
         ["#type", ["A3OVG_class_foobar"]],
         // Additional class definition entries...
-    ]] call A3OVG_util_fnc_registerClassDefinition;
+    ]] call a3ovg_util_fnc_registerClassDefinition;
     (end example)
 
 Returns:

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_util_fnc_isVehicleArmed
+Function: a3ovg_util_fnc_isVehicleArmed
 
 Description:
     Determine if a vehicle is armed (has weapons).
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [_vehicle] call A3OVG_util_fnc_isVehicleArmed;
+    [_vehicle] call a3ovg_util_fnc_isVehicleArmed;
     (end example)
 
 Returns:

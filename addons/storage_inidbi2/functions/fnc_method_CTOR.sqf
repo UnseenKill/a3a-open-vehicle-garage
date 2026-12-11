@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_storage_inidbi2_fnc_method_CTOR
+Function: a3ovg_storage_inidbi2_fnc_method_CTOR
 
 Description:
     Constructor method for INIDBI2 storage adapter.

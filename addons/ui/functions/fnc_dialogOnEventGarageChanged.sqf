@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_ui_fnc_dialogOnEventGarageChanged
+Function: a3ovg_ui_fnc_dialogOnEventGarageChanged
 
 Description:
     Function called when the Garage data has changed. Updates the UI to reflect
@@ -19,7 +19,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventGarageChanged),_display);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnEventGarageChanged),_dialog);
 
 [] call FUNC(dialogLoadUI);
 

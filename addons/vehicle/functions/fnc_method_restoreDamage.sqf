@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_vehicle_fnc_method_restoreDamage
+Function: a3ovg_vehicle_fnc_method_restoreDamage
 
 Description:
     Restore vehicle damage state from serialized data.

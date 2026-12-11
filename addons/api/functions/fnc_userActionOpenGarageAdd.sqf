@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3OVG_fnc_userActionOpenGarageAdd
+Function: a3ovg_fnc_userActionOpenGarageAdd
 
 Description:
     Add user action to open garage to any object
@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [building1] call A3OVG_fnc_userActionOpenGarageAdd;
+    [building1] call a3ovg_fnc_userActionOpenGarageAdd;
     (end example)
 
 Returns:
