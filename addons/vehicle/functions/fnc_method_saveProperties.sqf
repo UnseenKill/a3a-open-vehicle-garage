@@ -25,6 +25,7 @@ METHOD_PREAMBLE(saveProperties);
 private _data = createHashMap;
 
 _self call["serializeProperties", [_data]];
+_self get "_serialized" set["_properties", _data get "_properties"];
 
 [_self call["getUUID", []], _data get "_properties"] remoteExecCall[QFUNC(saveProperties), 2];
 
