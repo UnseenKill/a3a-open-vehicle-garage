@@ -43,19 +43,26 @@ _vehicles apply {
         detach _vehicleObject;
     };
 
-    LOG_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
-    [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,localEvent);
+    INFO_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
+    [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,triggerLocalEvent);
 
     private _vehicle = [_vehicleObject] call FUNC(new);
+
+    INFO_1("New vehicle UUID: %1",_vehicle call[ARR_2("getUUID",[])]);
+
+    if !(isNil { _vehicleObject getVariable QEGVAR(core,displayName) }) then {
+        _vehicle call["setDisplayName", [_vehicleObject getVariable QEGVAR(core,displayName)]];
+        INFO_2("Vehicle UUID %1: retained old display name ""%2""",_vehicle call[ARR_2("getUUID",[])],_vehicle call[ARR_2("getDisplayName",[])]);
+    };
 
     _vehicle call["setOwner", [_player]];
     _vehicle call["setFaction", [side _player]];
 
     private _message = if !(_vehicle call["write", []]) then {
-        [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
         LELSTRING(UI,VehicleGarageFailure);
     } else {
-        [A3OVG_EVENT_VEHICLE_GARAGE_AFTER, [_vehicle, _player, _vehicleObject]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_VEHICLE_GARAGE_AFTER, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
         deleteVehicle _vehicleObject;
         LELSTRING(UI,VehicleGarageSuccess);
     };

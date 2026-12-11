@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_core_fnc_resultEvent
+Function: a3ovg_core_fnc_triggerResultEvent
 
 Description:
     Trigger local event until the first subscriber returns a non-nil value
@@ -23,7 +23,7 @@ Example:
         "Result from handler 2";
     }] call CBA_fnc_addEventHandler;
 
-    private _result = ["MyEvent1", ["param1", "param2"]] call FUNC(resultEvent);
+    private _result = ["MyEvent1", ["param1", "param2"]] call a3ovg_core_fnc_triggerResultEvent;
     // _result is now either "Result from handler 1", "Result from handler 2" or nil
     (end example)
 
@@ -36,7 +36,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(resultEvent),_this);
+TRACE_1(QFUNC(triggerResultEvent),_this);
 
 if !assert(params[
     ["_eventName", nil, [""]]

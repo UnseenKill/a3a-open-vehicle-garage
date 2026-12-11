@@ -40,7 +40,7 @@ _vehicles set[_uuid, _vehicle];
 
 if ((!isNil { _dialog getVariable QGVAR(vehicle) }) && 
     { (_dialog getVariable QGVAR(vehicle) call["getUUID", []]) isEqualTo _uuid }) then {
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_dialog getVariable QGVAR(vehicle)]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_dialog getVariable QGVAR(vehicle)]] call EFUNC(core,triggerLocalEvent);
 };
 
 nil;

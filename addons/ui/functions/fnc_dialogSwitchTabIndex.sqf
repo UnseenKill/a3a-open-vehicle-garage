@@ -13,7 +13,7 @@ Optional:
 Example:
 
 Returns:
-    Nothing
+    <BOOL> indicating whether the tab switch was successful
 
 Environment:
     Client, Unscheduled
@@ -34,7 +34,7 @@ private _controls = _dialog getVariable QEGVAR(ui,controls);
 private _disable = [];
 private _toolbox = _controls get "listTabButtons";
 
-private _result = [A3OVG_EVENT_UI_TABCHANGED_BEFORE, [_tabHostCtrl, _tabIndex]] call EFUNC(core,resultEvent);
+private _result = [A3OVG_EVENT_UI_TABCHANGED_BEFORE, [_tabHostCtrl, _tabIndex]] call EFUNC(core,triggerResultEvent);
 
 if (isNil "_result" && { !isNil { _tabHostCtrl getVariable QGVAR(onBeforeActivateCallback) } }) then {
     LOG_1("tab %1: onBeforeActivateCallback",_tabHostCtrl);
@@ -44,15 +44,11 @@ if (isNil "_result" && { !isNil { _tabHostCtrl getVariable QGVAR(onBeforeActivat
 if !(isNil "_result") exitWith {
     LOG_1("Tab switch to #%1 prevented by event handler",_tabIndex);
     _toolbox lbSetCurSel(_dialog getVariable QGVAR(currentTabIndex));
+    false;
 };
 
 _dialog setVariable[QGVAR(previousTabIndex), RETDEF(_dialog getVariable QGVAR(currentTabIndex),_tabIndex)];
 _dialog setVariable[QGVAR(currentTabIndex), _tabIndex];
-
-if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
-    LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
-    [_dialog, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onActivateCallback));
-};
 
 _tabHosts apply {
     private _isActive = (_x isEqualTo _tabHostCtrl);
@@ -67,10 +63,21 @@ _tabHosts apply {
 
 waitUntil { ctrlCommitted _tabHostCtrl };
 
-_disable apply { _x ctrlEnable false };
+_disable apply {
+    _x ctrlEnable false;
+    _x ctrlShow false;
+};
+
+_tabHostCtrl ctrlShow true;
 _tabHostCtrl ctrlEnable true;
 
-[A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,localEvent);
-ctrlSetFocus _tabHostCtrl;
+if !(isNil { _tabHostCtrl getVariable QGVAR(onActivateCallback) }) then {
+    LOG_1("tab %1: onActivateCallback",_tabHostCtrl);
+    [_dialog, _tabHostCtrl] call(_tabHostCtrl getVariable QGVAR(onActivateCallback));
+};
 
-nil;
+[A3OVG_EVENT_UI_TABCHANGED_AFTER, [_tabHostCtrl, _tabIndex]] call EFUNC(core,triggerLocalEvent);
+
+[{ ctrlSetFocus _this }, _tabHostCtrl] call CBA_fnc_execNextFrame;
+
+true;

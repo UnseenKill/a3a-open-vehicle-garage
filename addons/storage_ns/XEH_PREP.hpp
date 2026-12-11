@@ -1,10 +1,10 @@
-PREP(method_DTOR);
-PREP(method_commitChanges);
-PREP(method_deleteKey);
-PREP(method_getStorage);
-PREP(method_initialize);
-PREP(method_readKey);
-PREP(method_readSectionKeys);
-PREP(method_writeKey);
+PREP_METHOD(DTOR);
+PREP_METHOD(commitChanges);
+PREP_METHOD(deleteKey);
+PREP_METHOD(getStorage);
+PREP_METHOD(initialize);
+PREP_METHOD(readKey);
+PREP_METHOD(readSectionKeys);
+PREP_METHOD(writeKey);
 
 PREP(storageAdapter);

@@ -14,8 +14,8 @@ Optional:
 
 Example:
     (begin example)
-    [_control, A3OVG_EVENT_UI_TOCUPDATE] call FUNC(ctrlTieEventToEvent);
-    [IDC_RSCGARAGEDIALOG_BTN_LOCK, A3OVG_EVENT_UI_TOCUPDATE] call FUNC(ctrlTieEventToEvent);
+    [_control, "LBSelChanged", A3OVG_EVENT_UI_TOCUPDATE] call FUNC(ctrlTieEventToEvent);
+    [IDC_RSCGARAGEDIALOG_BTN_LOCK, "ButtonClick", A3OVG_EVENT_UI_TOCUPDATE] call FUNC(ctrlTieEventToEvent);
     (end example)
 
 Returns:
@@ -62,9 +62,9 @@ _idcOrControl ctrlAddEventHandler[_uiEvent, {
     private _events = _control getVariable QGVAR(tiedEvents);
     private _cbaEvent = _events get _thisEvent;
 
-    TRACE_3(QFUNC(ctrlTieEventToEvent),_control,_thisEvent,_cbaEvent);
+    TRACE_3("[tied event]",_control,_thisEvent,_cbaEvent);
 
-    [_cbaEvent, _this] call EFUNC(core,localEvent);
+    [_cbaEvent, _this] call EFUNC(core,triggerLocalEvent);
 }];
 
 nil;

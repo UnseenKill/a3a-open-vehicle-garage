@@ -32,9 +32,9 @@ if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) then {
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);
 } else {
     A3OVG_UI_POP_CONTEXT();
-    [A3OVG_EVENT_GARAGE_OPEN_BEFORE, [player]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_OPEN_BEFORE, [player]] call EFUNC(core,triggerLocalEvent);
     createDialog QEGVAR(ui,dialog);
-    [A3OVG_EVENT_GARAGE_OPEN_AFTER, [player]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_GARAGE_OPEN_AFTER, [player]] call EFUNC(core,triggerLocalEvent);
 };
 
 true;

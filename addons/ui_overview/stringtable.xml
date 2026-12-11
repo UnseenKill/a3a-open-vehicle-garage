@@ -5,6 +5,10 @@
             <Original>A3OVG - UI Component (Overview)</Original>
             <German>A3OVG - Benutzeroberfläche (Übersicht)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_BtnMiniRename_Label">
+            <Original>Rename Vehicle</Original>
+            <German>Fahrzeug umbenennen</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewCredit_Label">
             <Original>By:</Original>
             <German>Von:</German>
@@ -48,6 +52,14 @@
         <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_RepairCapacity_Label">
             <Original>Repair Capacity</Original>
             <German>Reparaturkapazität</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_NoEmptyName">
+            <Original>Name cannot be empty</Original>
+            <German>Name darf nicht leer sein</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Overview_Rename_OriginalName">
+            <Original>Renamed from original name "%1"</Original>
+            <German>Umbenannt vom ursprünglichen Namen "%1"</German>
         </Key>
         <Key ID="STR_A3OVG_UI_Overview_Tab_Label">
             <Original>Overview</Original>

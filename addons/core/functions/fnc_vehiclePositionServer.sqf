@@ -44,12 +44,13 @@ private _pylonMagazines = _request get "pylons";
 try {
     if !assert(!isNull _object) then { throw "Vehicle creation returned null object." };
 
-    [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,globalEvent);
+    [A3OVG_EVENT_VEHICLE_PLACED_BEFORE, [_vehicle, _object, _player]] call EFUNC(core,triggerGlobalEvent);
     _vehicle call["restore", [_object, RETNIL(_pylonMagazines)]];
+    _object setVariable[QGVAR(displayName), _vehicle call["getDisplayName", []], true];
     _object setVectorDirAndUp _vectorDirAndUp;
     _object setPosATL _position;
     _vehicle call["delete", []];
-    [A3OVG_EVENT_VEHICLE_PLACED_AFTER, [_object, _player]] call EFUNC(core,globalEvent);
+    [A3OVG_EVENT_VEHICLE_PLACED_AFTER, [_object, _player]] call EFUNC(core,triggerGlobalEvent);
 } catch {
     if !(isNull _object) then {
         deleteVehicle _object;

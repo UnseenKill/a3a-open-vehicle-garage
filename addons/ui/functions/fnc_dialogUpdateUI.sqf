@@ -30,15 +30,21 @@ A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogUpdateUI),_dialog);
     }; \
 }
 
-if !assert(params[
+private _params = _this;
+
+if (_params isEqualTo []) then {
+    _params = [false, false, false];
+};
+
+if !assert(_params params[
     ["_isUiAvailable", nil, [false]]
 ]) exitWith {};
 
-private _queueUpdate = param[2, true, [true]];
+private _queueUpdate = _params param[2, true, [true]];
 
 if (_queueUpdate) exitWith {
     if (isNil QGVAR(delayUpdateUI)) then {
-        [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
+        [FUNC(dialogUpdateUI), []] call CBA_fnc_execNextFrame;
     };
 
     GVAR(delayUpdateUI) = [diag_frameNo + 5, _this];
@@ -46,14 +52,14 @@ if (_queueUpdate) exitWith {
 
 GVAR(delayUpdateUI) params["_frame","_args"];
 if (_frame > diag_frameNo) exitWith {
-    [FUNC(dialogUpdateUI), [false, false, false]] call CBA_fnc_execNextFrame;
+    [FUNC(dialogUpdateUI), []] call CBA_fnc_execNextFrame;
 };
 
 _isUiAvailable = _args select 0;
 private _hardLock = _args param[1, false, [true]];
 
 GVAR(delayUpdateUI) = nil;
-TRACE_1(QFUNC(dialogUpdateUI),[ARR_2(_isUiAvailable,_hardLock)]);
+TRACE_2(QFUNC(dialogUpdateUI),_isUiAvailable,_hardLock);
 
 private _controls = _dialog getVariable QGVAR(controls);
 private _vehicle = _dialog getVariable QGVAR(vehicle);
@@ -106,6 +112,6 @@ private _label = [LSTRING(GarageDialog_BtnLock_Label), LSTRING(GarageDialog_BtnU
 _dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_LOCK ctrlSetText localize _label;
 _dialog displayCtrl IDC_RSCGARAGEDIALOG_BTN_MINI_LOCK ctrlSetTooltip localize _label;
 
-[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_dialog, !_isUiAvailable || _hardLock]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_DIALOG_UPDATE_UI, [_dialog, !_isUiAvailable || _hardLock]] call EFUNC(core,triggerLocalEvent);
 
 nil;

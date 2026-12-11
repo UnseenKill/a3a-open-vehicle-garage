@@ -33,7 +33,7 @@ private _show = (count _selectionPath > 1) && { _uuid isNotEqualTo "" };
 
 if !(_show) exitWith {
     _dialog setVariable[QGVAR(vehicle), nil];
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, []] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, []] call EFUNC(core,triggerLocalEvent);
     [false, false] call FUNC(dialogUpdateUI);
 };
 
@@ -47,7 +47,7 @@ if (!isNil "_previousVehicle" && { (_previousVehicle call["getUUID", []]) isEqua
 };
 
 _dialog setVariable[QGVAR(vehicle), _vehicle];
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_vehicle]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,triggerLocalEvent);
 [true] call FUNC(dialogUpdateUI);
 
 nil;

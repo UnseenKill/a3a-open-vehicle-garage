@@ -6,11 +6,9 @@ Description:
     CBA event handler function called when a vehicle selection changes.
 
 Parameters:
-    0: _param1 - description <TYPE>
-    1: _param2 - description <TYPE>
 
 Optional:
-    2: _param3 - description <TYPE>
+    0: _vehicle - New UI selected vehicle (can be `nil`) <HASHMAP>
 
 Example:
     (begin example)
@@ -37,7 +35,7 @@ if !(isNil "_vehicle") then {
 };
 
 if (isNil { _dialog getVariable QGVAR(currentTabIndex) }) then {
-    [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [0]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_SELECT_TAB_INDEX, [0]] call EFUNC(core,triggerLocalEvent);
 };
 
 nil;

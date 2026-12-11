@@ -61,7 +61,7 @@ missionNamespace setVariable[_responseKey, _updates, _responseRecipient];
 
 _updates apply {
     _y call["write", [false]];
-    [A3OVG_EVENT_VEHICLE_DATACHANGED, [_y]] call EFUNC(util,broadcastEvent);
+    [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_y]] call EFUNC(util,broadcastEvent);
 };
 
 nil;

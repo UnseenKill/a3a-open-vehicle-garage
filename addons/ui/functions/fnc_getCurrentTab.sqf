@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_vehicle_fnc_method_getUUID
+Function: a3ovg_ui_fnc_getCurrentTab
 
 Description:
-    Return UUID
+    Gets the current tab control.
 
 Parameters:
 
@@ -11,18 +11,18 @@ Optional:
 
 Example:
     (begin example)
-    private _uuid = _vehicle call["getUUID", []];
+    private _tabHostCtrl = [] call FUNC(getCurrentTab);
     (end example)
 
 Returns:
-    <STRING> - Vehicle UUID
+    Current tab control <CONTROL>
 
 Environment:
-    Client/Server, Unscheduled
+    Client, Unscheduled
 
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(method_getUUID);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(getCurrentTab),_dialog);
 
-_self get "_uuid";
+(_dialog getVariable QGVAR(tabHosts)) select(_dialog getVariable QGVAR(currentTabIndex));

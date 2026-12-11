@@ -51,6 +51,6 @@ _controls get "pylonsCheckMirror" ctrlAddEventHandler["CheckedChanged", LINKFUNC
 LOG_1("onControlCreated:%1",ctrlPosition(_controls get "pylonsCheckMirror"));
 
 // Vehicle selection changed handler
-[A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, LINKFUNC(onEventVehicleSelectionChanged)] call EFUNC(ui,subscribeToEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, LINKFUNC(onEventVehicleSelectionChanged)] call EFUNC(ui,subscribeToEvent);
 
 nil;

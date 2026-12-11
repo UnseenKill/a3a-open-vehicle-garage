@@ -101,6 +101,20 @@ createHashMapFromArray[
     METHOD_DEFINE(getCategory),
 
     /**
+     * getClassName() -> String
+     *
+     * Get the class name of the vehicle.
+     */
+    METHOD_DEFINE_GETTER(getClassName,_className),
+
+    /**
+     * getDisplayName() -> String
+     *
+     * Get the display name of the vehicle.
+     */
+    METHOD_DEFINE_GETTER(getDisplayName,_displayName),
+
+    /**
      * getFaction() -> Side
      *
      * Get the faction of the vehicle.
@@ -126,7 +140,7 @@ createHashMapFromArray[
      *
      * Get the UUID of the vehicle.
      */
-    METHOD_DEFINE(getUUID),
+    METHOD_DEFINE_GETTER(getUUID,_uuid),
 
     /**
      * hasResupplyCapability(String resupplyType) -> Boolean
@@ -274,6 +288,13 @@ createHashMapFromArray[
      * Serialize vehicle weaponry state into data.
      */
     METHOD_DEFINE(serializeWeaponry),
+
+    /**
+     * setDisplayName(String displayName) -> Nothing
+     *
+     * Set the display name of the vehicle.
+     */
+    METHOD_DEFINE_SETTER(setDisplayName,_displayName),
 
     /**
      * setFaction(Side faction) -> Nothing

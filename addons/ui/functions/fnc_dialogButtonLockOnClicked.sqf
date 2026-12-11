@@ -42,16 +42,16 @@ private _canDo = [_callback, [_vehicle, player]] call EFUNC(core,runCallback);
 private _stacked = A3OVG_UI_POP_CONTEXT();
 
 if !(_canDo) then {
-    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(VehicleToggleLockDenied), true]] call EFUNC(core,localEvent);
-    _stacked apply { [A3OVG_EVENT_UI_PUSHSTATUS, [_x, true]] call EFUNC(core,localEvent) };
+    [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(VehicleToggleLockDenied), true]] call EFUNC(core,triggerLocalEvent);
+    _stacked apply { [A3OVG_EVENT_UI_PUSHSTATUS, [_x, true]] call EFUNC(core,triggerLocalEvent) };
 } else {
     _vehicle call["setLocked", [_newLockState]];
     _vehicle call["saveProperties", []];
 
     private _message = [LSTRING(VehicleLockSuccess), LSTRING(VehicleUnlockSuccess)] select _locked;
-    [A3OVG_EVENT_UI_PUSHSTATUS, [format[localize _message, _vehicle get "_displayName"]]] call EFUNC(core,localEvent);
-    [A3OVG_EVENT_UI_VEHICLE_DATACHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
-    [A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED, [_vehicle]] call EFUNC(core,localEvent);
+    [A3OVG_EVENT_UI_PUSHSTATUS, [format[localize _message, _vehicle get "_displayName"]]] call EFUNC(core,triggerLocalEvent);
+    [A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,triggerLocalEvent);
+    [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
 };
 
 nil;

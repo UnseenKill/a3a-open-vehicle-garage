@@ -38,7 +38,7 @@ private _params = param[3, [], [[]]];
 private _timeout = param[4, 10, [0]];
 private _onTimeout = param[5, nil, [{}]];
 
-[A3OVG_EVENT_UI_PUSHSTATUS, [_message, false, 0]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_PUSHSTATUS, [_message, false, 0]] call EFUNC(core,triggerLocalEvent);
 
 private _startTime = diag_tickTime;
 private _abort = false;
@@ -54,7 +54,7 @@ while { !(_abort || { _params call _condition }) } do {
 
     if (_timeout > 0 && (diag_tickTime - _startTime) > _timeout) then {
         WARNING("Timeout reached while waiting in dialogWaitUntilTrue.");
-        [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(GarageDialog_Status_OperationTimedOut), (diag_tickTime - _startTime) toFixed 1], true]] call EFUNC(core,localEvent);
+        [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(GarageDialog_Status_OperationTimedOut), (diag_tickTime - _startTime) toFixed 1], true]] call EFUNC(core,triggerLocalEvent);
 
         if !(isNil "_onTimeout") then {
             _params call _onTimeout;
@@ -67,6 +67,6 @@ while { !(_abort || { _params call _condition }) } do {
 
 if (_abort) exitWith {};
 
-[A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(GarageDialog_Status_Ready), false, 0]] call EFUNC(core,triggerLocalEvent);
 
 _params call _onTrue;

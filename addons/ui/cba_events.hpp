@@ -210,7 +210,7 @@
 #define A3OVG_EVENT_UI_TOCUPDATE QUOTE(TRIPLES(a3ovg_ui,event,TOCUpdate))
 
 /* -------------------------------------------
-    Event: A3OVG_EVENT_UI_VEHICLE_DATACHANGED
+    Event: A3OVG_EVENT_UI_VEHICLE_DATA_CHANGED
         Triggered when vehicle data is remotely updated
 
     Parameters:
@@ -219,7 +219,7 @@
     Sender/Receiver:
         Client-Client
 ------------------------------------------- */
-#define A3OVG_EVENT_UI_VEHICLE_DATACHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleDataChanged))
+#define A3OVG_EVENT_UI_VEHICLE_DATA_CHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleDataChanged))
 
 /* -------------------------------------------
     Event: A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT
@@ -235,7 +235,7 @@
 #define A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectedPlacement))
 
 /* -------------------------------------------
-    Event: A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED
+    Event: A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED
         Triggered when a vehicle is selected from tree view.
 
     Parameters:
@@ -245,4 +245,4 @@
     Sender/Receiver:
         Client-Client
 ------------------------------------------- */
-#define A3OVG_EVENT_UI_VEHICLE_SELECTIONCHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectionChanged))
+#define A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED QUOTE(TRIPLES(a3ovg_ui,event,vehicleSelectionChanged))
