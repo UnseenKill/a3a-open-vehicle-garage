@@ -3,9 +3,9 @@ PREP(serialize);
 PREP(storageAdapter);
 PREP(unserialize);
 
-PREP(method_CTOR);
-PREP(method_deleteKey);
-PREP(method_readKey);
-PREP(method_readSectionKeys);
-PREP(method_toStringExtra);
-PREP(method_writeKey);
+PREP_METHOD(CTOR);
+PREP_METHOD(deleteKey);
+PREP_METHOD(readKey);
+PREP_METHOD(readSectionKeys);
+PREP_METHOD(toStringExtra);
+PREP_METHOD(writeKey);
