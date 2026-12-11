@@ -74,9 +74,9 @@ if (_nodePath isEqualTo []) then {
 
 // Create vehicle node if not existing
 if (count _nodePath isEqualTo 1) then {
-    LOG_2("creating new vehicle node for %1 (%2)",_uuid,_vehicle get "_displayName");
+    LOG_2("creating new vehicle node for %1 (%2)",_uuid,_vehicle call[ARR_2("getDisplayName",[])]);
 
-    private _index = _treeView tvAdd[[_nodePath], _vehicle get "_displayName"];
+    private _index = _treeView tvAdd[[_nodePath], _vehicle call["getDisplayName", []]];
     _nodePath pushBack _index;
 };
 
@@ -88,7 +88,7 @@ if !isClass(configFile >> "CfgVehicles" >> (_vehicle get "_className")) then {
     private _locked = _vehicle call["isLocked", []];
 
     _treeView tvSetData[_nodePath, _uuid];
-    _treeView tvSetText[_nodePath, _vehicle get "_displayName"];
+    _treeView tvSetText[_nodePath, _vehicle call["getDisplayName", []]];
 
     TRACE_2(QFUNC(dialogTreeUpdateVehicleEntry),_uuid,_locked);
 
