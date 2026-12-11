@@ -45,5 +45,7 @@ _vehicle call["setDisplayName", [_displayName]];
 _vehicle call["saveProperties", []];
 
 [A3OVG_EVENT_UI_OVERVIEW_RENAME_UI_RESTORE, []] call EFUNC(core,localEvent);
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, [_vehicle]] call EFUNC(core,localEvent);
+[A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(util,broadcastEvent);
 
 nil;
