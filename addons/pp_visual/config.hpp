@@ -12,7 +12,7 @@ class A3OVG_CONFIG_CLASS_BASE {
             // Human-readable name; unused
             name = "Visual position provider";
             // Allow placing vehicles within this many meters of player
-            placementRadius = 50;
+            placementRadius = 30;
         };
     };
 };
