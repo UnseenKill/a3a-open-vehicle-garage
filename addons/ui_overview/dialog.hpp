@@ -2,6 +2,7 @@
 
 FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscControlsGroup);
+FORWARD(RscControlsGroupNoVScrollbars);
 FORWARD(RscEdit);
 FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
@@ -90,7 +91,7 @@ class GVAR(TabControl): RscControlsGroup {
             sizeEx = QUOTE(safeZoneH * 0.02);
         };
 
-        class VehicleRenameGroup: RscControlsGroup {
+        class VehicleRenameGroup: RscControlsGroupNoVScrollbars {
             x = QUOTE(8 * UI_PADDING_X);
             w = QUOTE(16 * UI_GRID_W);
             h = QUOTE(1.5 * UI_LINE_HEIGHT);
