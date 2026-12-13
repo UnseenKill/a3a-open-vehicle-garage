@@ -35,23 +35,6 @@ clearItemCargoGlobal _vehicle;
 private _data = param[1, nil, [createHashMap]];
 if (isNil "_data") exitWith {}; // feature might not be used
 
-#define RESTORE_INVENTORY(type,function) if true then {\
-    private _keyValues = _data get(type); \
-    TRACE_1(type,_keyValues); \
-    ((_keyValues select 0) createHashMapFromArray (_keyValues select 1)) apply { \
-        TRACE_2(QFUNC(method_restoreInventory_)+type,_x,_y); \
-        _vehicle function[_x, _y]; \
-    }; \
-}
-
-RESTORE_INVENTORY(QUOTE(backpack),addBackpackCargoGlobal);
-RESTORE_INVENTORY(QUOTE(items),addItemCargoGlobal);
-RESTORE_INVENTORY(QUOTE(magazines),addMagazineCargoGlobal);
-#undef RESTORE_INVENTORY
-
-_data get "weapons" apply {
-    TRACE_1(QFUNC(method_restoreInventory_weapons),_x);
-    _vehicle addWeaponWithAttachmentsCargoGlobal[_x, 1];
-};
+[_vehicle, _data] call FUNC(restoreInventory);
 
 nil;
