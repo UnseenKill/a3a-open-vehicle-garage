@@ -375,6 +375,7 @@ LOG_1("%1: placement loop starting",QFUNC(playerPlaceVehicle));
 waitUntil { (isNil QGVAR(placeVehicle)) || { isNull GVAR(placeVehicle) } };
 LOG_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
 
+GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
 
 GVAR(validPlacement) = GVAR(validPlacement) && { !GVAR(placementAbort) };
