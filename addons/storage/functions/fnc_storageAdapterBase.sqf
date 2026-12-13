@@ -113,6 +113,13 @@ createHashMapFromArray[
     METHOD_DEFINE(getSectionKeys),
 
     /**
+     * getStoragePrefix() -> String
+     *
+     * Get the storage prefix used by this adapter instance.
+     */
+    METHOD_DEFINE_GETTER(getStoragePrefix,_storagePrefix),
+
+    /**
      * getVehicleTOC() -> Hashmap
      *
      * Retrieve the Table of Contents (TOC) for vehicles.

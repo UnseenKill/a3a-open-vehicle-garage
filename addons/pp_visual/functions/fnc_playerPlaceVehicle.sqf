@@ -36,6 +36,7 @@ if !assert(!(_vehicleClassOrObj isEqualType objNull) || { !isNull _vehicleClassO
 if !assert(!(_vehicleClassOrObj isEqualType "") || { _vehicleClassOrObj isNotEqualTo "" }) exitWith {};
 if !assert([_parameters, [
     ["callbackAbort", {}, [{}, []]],
+    ["callbackCheck", {}, [{}, []]],
     ["callbackStart", {}, [{}, []]],
     ["callbackPlaced", nil, [{}, []]]
 ]] call EFUNC(util,validateHashMap)) exitWith {};
@@ -84,21 +85,30 @@ uiSleep 0.1;
 private _display = findDisplay 46;
 private _events = [];
 
-GVAR(rotateCW) = false;
-GVAR(rotateCCW) = false;
+GVAR(collisions) = [];
+GVAR(dynamicText) = scriptNull;
 GVAR(placementAbort) = false;
 GVAR(placeVehicle) = _vehicle;
-GVAR(collisions) = [];
 GVAR(paintBBs) = [_vehicle];
 GVAR(placementRadius) = [_config >> "PositionProvider" >> "Visual" >> "placementRadius", "NUMBER", 20] call CBA_fnc_getConfigEntry;
+GVAR(rotateCW) = false;
+GVAR(rotateCCW) = false;
+GVAR(validatePlacementCallback) = nil;
 GVAR(wantWater) = _vehicle isKindOf "Ship";
+
+if assert(_parameters get "callbackCheck" params[["_checkCode", nil, [{}]], ["_checkParams", nil, [[]]]]) then {
+    if (_checkCode isNotEqualTo {}) then {
+        GVAR(validatePlacementCallback) = [_checkCode, _checkParams];
+    };
+};
+
 GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] apply {
     actionKeys _x;
 }];
 
 // Disable collision for anything within the placement radius
-private _vicinity = nearestObjects[player, ["LandVehicle","Air","CAManBase","House"], GVAR(placementRadius) * 2] - [_vehicle];
-_vicinity apply {
+GVAR(nearestObjects) = nearestObjects[player, ["LandVehicle","Air","CAManBase","House","ThingX"], GVAR(placementRadius) * 2] - [_vehicle];
+GVAR(nearestObjects) apply {
     _x setVariable[QGVAR(collisionDisabled), true];
     [_vehicle, _x, false] call EFUNC(util,enableCollision);
 
@@ -157,7 +167,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     GVAR(position) = screenToWorld[0.5, 0.5];
 
     private _vehicle = GVAR(placeVehicle);
-    private _wantUpdate = GVAR(rotateCW) || { GVAR(rotateCCW) };
+    private _wantUpdate = GVAR(rotateCW) || GVAR(rotateCCW) || (!isNil QGVAR(validatePlacementCallback));
 
     if (!_wantUpdate && { GVAR(position) distance getPosATL _vehicle < 0.25 }) exitWith {};
 
@@ -186,7 +196,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     if GVAR(validPlacement) then {
         private _bbRelative = _vehicle getVariable QGVAR(bbRelative);
         private _radius = _bbRelative select 2;
-        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
+        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House","ThingX"], _radius * 2] - [_vehicle];
         private _marker = GVAR(marker);
 
         _marker setMarkerColorLocal "ColorBrown";
@@ -247,10 +257,26 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
                 GVAR(paintBBs) pushBackUnique _collider;
                 [_collider, [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
                 [_vehicle, _collider, false] call EFUNC(util,enableCollision);
+                GVAR(nearestObjects) pushBackUnique _collider;
             };
         };
     };
 
+    // Check optional placement validation callback
+    if (GVAR(validPlacement) && { !isNil QGVAR(validatePlacementCallback) }) then {
+        try {
+            GVAR(validatePlacementCallback) params["_callback","_args"];
+            [_vehicle, GVAR(position), _args] call _callback;
+        } catch {
+            GVAR(validPlacement) = false;
+
+            if (_exception isEqualType "" && { scriptDone GVAR(dynamicText) }) then {
+                GVAR(dynamicText) = [_exception, 0, 0.98, 5, 0] spawn BIS_fnc_dynamicText;
+            };
+        };
+    };
+
+    // If ship (wantWater) then position on water surface
     if GVAR(wantWater) then {
         _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
         _vehicle setVectorUp[0,0,1];
@@ -350,7 +376,12 @@ LOG_1("%1: placement loop starting",QFUNC(playerPlaceVehicle));
 waitUntil { (isNil QGVAR(placeVehicle)) || { isNull GVAR(placeVehicle) } };
 LOG_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
 
+GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
+
+GVAR(nearestObjects) apply {
+    [_x, objNull, true] call EFUNC(util,enableCollision);
+};
 
 GVAR(validPlacement) = GVAR(validPlacement) && { !GVAR(placementAbort) };
 

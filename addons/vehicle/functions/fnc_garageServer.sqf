@@ -17,7 +17,7 @@ Example:
     (end example)
 
 Returns:
-    Nothing
+    <ARRAY> - Array of vehicle hashmap objects successfully put into garage
 
 Environment:
     Server, Unscheduled
@@ -31,9 +31,7 @@ A3OVG_VERIFY_SERVER();
 if !assert(params[
     ["_vehicles", nil, [[]]],
     ["_player", nil, [objNull]]
-]) exitWith {};
-
-if !assert(!isNull _player) exitWith {};
+]) exitWith {[]};
 
 _vehicles apply {
     private _vehicleObject = _x;
@@ -55,8 +53,10 @@ _vehicles apply {
         INFO_2("Vehicle UUID %1: retained old display name ""%2""",_vehicle call[ARR_2("getUUID",[])],_vehicle call[ARR_2("getDisplayName",[])]);
     };
 
-    _vehicle call["setOwner", [_player]];
-    _vehicle call["setFaction", [side _player]];
+    if !(isNull _player) then {
+        _vehicle call["setOwner", [_player]];
+        _vehicle call["setFaction", [side _player]];
+    };
 
     private _message = if !(_vehicle call["write", []]) then {
         [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
@@ -67,7 +67,9 @@ _vehicles apply {
         LELSTRING(UI,VehicleGarageSuccess);
     };
 
-    [format[_message, _vehicle call["getDisplayName", []]]] remoteExecCall[QEFUNC(ui,showHintSingle), owner _player];
-};
+    if !(isNull _player) then {
+        [format[_message, _vehicle call["getDisplayName", []]]] remoteExecCall[QEFUNC(ui,showHintSingle), owner _player];
+    };
 
-nil;
+    _vehicle;
+};

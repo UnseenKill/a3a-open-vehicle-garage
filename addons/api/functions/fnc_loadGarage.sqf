@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call a3ovg_fnc_loadGarage;
+    [] spawn a3ovg_fnc_loadGarage;
     (end example)
 
 Returns:

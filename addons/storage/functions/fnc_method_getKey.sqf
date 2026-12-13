@@ -31,7 +31,7 @@ if !assert(params[
     ["_uuid", nil, [""]]
 ]) exitWith { "" };
 
-private _prefix = _self get "_storagePrefix";
+private _prefix = _self call["getStoragePrefix", []];
 
 if (isNil "_prefix") exitWith { _uuid };
 
