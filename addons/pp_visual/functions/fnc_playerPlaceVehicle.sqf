@@ -429,4 +429,12 @@ if !GVAR(validPlacement) then {
     };
 };
 
+// Re-enable collisions
+_vicinity apply {
+    _x setVariable[QGVAR(collisionDisabled), nil];
+    [_vehicle, _x, true] call EFUNC(util,enableCollision);
+
+    LOG_1("re-enabled collision with object %1",_x);
+};
+
 nil;
