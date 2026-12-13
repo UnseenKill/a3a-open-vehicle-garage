@@ -31,7 +31,7 @@ A3OVG_VERIFY_SERVER();
 if !assert(params[
     ["_vehicles", nil, [[]]],
     ["_player", nil, [objNull]]
-]) exitWith {};
+]) exitWith {[]};
 
 _vehicles apply {
     private _vehicleObject = _x;
