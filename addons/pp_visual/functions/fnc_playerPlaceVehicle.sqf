@@ -36,6 +36,7 @@ if !assert(!(_vehicleClassOrObj isEqualType objNull) || { !isNull _vehicleClassO
 if !assert(!(_vehicleClassOrObj isEqualType "") || { _vehicleClassOrObj isNotEqualTo "" }) exitWith {};
 if !assert([_parameters, [
     ["callbackAbort", {}, [{}, []]],
+    ["callbackCheck", {}, [{}, []]],
     ["callbackStart", {}, [{}, []]],
     ["callbackPlaced", nil, [{}, []]]
 ]] call EFUNC(util,validateHashMap)) exitWith {};
@@ -84,14 +85,23 @@ uiSleep 0.1;
 private _display = findDisplay 46;
 private _events = [];
 
-GVAR(rotateCW) = false;
-GVAR(rotateCCW) = false;
+GVAR(collisions) = [];
+GVAR(dynamicText) = scriptNull;
 GVAR(placementAbort) = false;
 GVAR(placeVehicle) = _vehicle;
-GVAR(collisions) = [];
 GVAR(paintBBs) = [_vehicle];
 GVAR(placementRadius) = [_config >> "PositionProvider" >> "Visual" >> "placementRadius", "NUMBER", 20] call CBA_fnc_getConfigEntry;
+GVAR(rotateCW) = false;
+GVAR(rotateCCW) = false;
+GVAR(validatePlacementCallback) = nil;
 GVAR(wantWater) = _vehicle isKindOf "Ship";
+
+if assert(_parameters get "callbackCheck" params[["_checkCode", nil, [{}]], ["_checkParams", nil, [[]]]]) then {
+    if (_checkCode isNotEqualTo {}) then {
+        GVAR(validatePlacementCallback) = [_checkCode, _checkParams];
+    };
+};
+
 GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] apply {
     actionKeys _x;
 }];
@@ -157,7 +167,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     GVAR(position) = screenToWorld[0.5, 0.5];
 
     private _vehicle = GVAR(placeVehicle);
-    private _wantUpdate = GVAR(rotateCW) || { GVAR(rotateCCW) };
+    private _wantUpdate = GVAR(rotateCW) || GVAR(rotateCCW) || (!isNil QGVAR(validatePlacementCallback));
 
     if (!_wantUpdate && { GVAR(position) distance getPosATL _vehicle < 0.25 }) exitWith {};
 
@@ -251,6 +261,21 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         };
     };
 
+    // Check optional placement validation callback
+    if (GVAR(validPlacement) && { !isNil QGVAR(validatePlacementCallback) }) then {
+        try {
+            GVAR(validatePlacementCallback) params["_callback","_args"];
+            [_vehicle, GVAR(position), _args] call _callback;
+        } catch {
+            GVAR(validPlacement) = false;
+
+            if (_exception isEqualType "" && { scriptDone GVAR(dynamicText) }) then {
+                GVAR(dynamicText) = [_exception, 0, 0.98, 5, 0] spawn BIS_fnc_dynamicText;
+            };
+        };
+    };
+
+    // If ship (wantWater) then position on water surface
     if GVAR(wantWater) then {
         _vehicle setPosASLW[GVAR(position)#0, GVAR(position)#1, 0];
         _vehicle setVectorUp[0,0,1];
