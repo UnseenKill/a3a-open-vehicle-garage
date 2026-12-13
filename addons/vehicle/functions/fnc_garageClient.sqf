@@ -34,7 +34,6 @@ if !assert(params[
 ]) exitWith {};
 
 if !assert(!isNull _vehicle) exitWith {};
-if !assert(!isNull _player) exitWith {};
 
 A3OVG_UI_PUSH_CONTEXT();
 
