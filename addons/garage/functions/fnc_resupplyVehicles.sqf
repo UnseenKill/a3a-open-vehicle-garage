@@ -7,11 +7,11 @@ Description:
 
 Parameters:
     0: _resupplyType - The type of resupply (refuel/rearm/repair) <STRING>
-    1: _vehicleUUIDs - The UUIDs of vehicles to be resupplied <ARRAY> (of STRING)
-    2: _responseKey - The missionNamespace variable key to store the response <STRING>
-    3: _responseRecipient - The player ID to send the response to <NUMBER>
+    1: _vehicleUUIDs - The UUIDs/objects of vehicles to be resupplied <ARRAY> (of STRING or OBJECT)
 
 Optional:
+    2: _responseKey - The missionNamespace variable key to store the response <STRING>
+    3: _responseRecipient - The player ID to send the response to <NUMBER>
 
 Returns:
     Nothing
@@ -27,13 +27,13 @@ A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_resupplyType", nil, [""]],
-    ["_vehicles", nil, [[]]],
-    ["_responseKey", nil, [""]],
-    ["_responseRecipient", nil, [0]]
+    ["_vehicles", nil, [[]]]
 ]) exitWith {};
 
 private _resupply = GVAR(garage) call["getResupply", [_resupplyType]];
 private _updates = createHashMap;
+private _responseKey = param[2, nil, [""]];
+private _responseRecipient = param[3, nil, [0]];
 
 if !assert(!isNil "_resupply") exitWith {};
 
@@ -57,7 +57,9 @@ _vehicles apply {
     };
 };
 
-missionNamespace setVariable[_responseKey, _updates, _responseRecipient];
+if !(isNil "_responseKey") then {
+    missionNamespace setVariable[_responseKey, _updates, _responseRecipient];
+};
 
 _updates apply {
     _y call["write", [false]];
