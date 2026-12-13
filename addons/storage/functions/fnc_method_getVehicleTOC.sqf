@@ -26,7 +26,7 @@ Author:
 METHOD_PREAMBLE(getVehicleTOC);
 A3OVG_VERIFY_SERVER();
 
-private _keys = _self call["getSectionKeys", [SECTION_TOC, _self get "_storagePrefix"]];
+private _keys = _self call["getSectionKeys", [SECTION_TOC, _self call["getStoragePrefix", []]]];
 
 createHashMapFromArray(_keys apply {
     [_x, _self call["read", [SECTION_TOC, _x]]];
