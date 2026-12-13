@@ -107,8 +107,8 @@ GVAR(ignoreKeys) = flatten[["Action", "leanLeft", "leanRight", "ingamePause"] ap
 }];
 
 // Disable collision for anything within the placement radius
-private _vicinity = nearestObjects[player, ["LandVehicle","Air","CAManBase","House"], GVAR(placementRadius) * 2] - [_vehicle];
-_vicinity apply {
+GVAR(nearestObjects) = nearestObjects[player, ["LandVehicle","Air","CAManBase","House","ThingX"], GVAR(placementRadius) * 2] - [_vehicle];
+GVAR(nearestObjects) apply {
     _x setVariable[QGVAR(collisionDisabled), true];
     [_vehicle, _x, false] call EFUNC(util,enableCollision);
 
@@ -196,7 +196,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
     if GVAR(validPlacement) then {
         private _bbRelative = _vehicle getVariable QGVAR(bbRelative);
         private _radius = _bbRelative select 2;
-        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House"], _radius * 2] - [_vehicle];
+        private _vicinity = nearestObjects[GVAR(position), ["LandVehicle","Air","CAManBase","House","ThingX"], _radius * 2] - [_vehicle];
         private _marker = GVAR(marker);
 
         _marker setMarkerColorLocal "ColorBrown";
@@ -257,6 +257,7 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
                 GVAR(paintBBs) pushBackUnique _collider;
                 [_collider, [1,0.3,0.1,0.5]] call EFUNC(util,setObjectColor);
                 [_vehicle, _collider, false] call EFUNC(util,enableCollision);
+                GVAR(nearestObjects) pushBackUnique _collider;
             };
         };
     };
@@ -377,6 +378,10 @@ LOG_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
 
 GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
+
+GVAR(nearestObjects) apply {
+    [_x, objNull, true] call EFUNC(util,enableCollision);
+};
 
 GVAR(validPlacement) = GVAR(validPlacement) && { !GVAR(placementAbort) };
 
