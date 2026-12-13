@@ -60,7 +60,6 @@ class GVAR(TabControl): RscControlsGroup {
 
         class VehicleAuthorLogo: RscPictureKeepAspect {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC;
-            text = "\lxrf\data_rf\Logos\arma3_lxrf_logo_ca.paa";
             x = QUOTE(UI_TABHOSTCTL_WIDTH - 2 * UI_GRID_W);
             w = QUOTE(2 * UI_GRID_W);
             h = QUOTE(2 * UI_GRID_H);
