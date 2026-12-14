@@ -67,7 +67,7 @@ while { !(_loadSuccess) } do {
 
     if ((diag_tickTime - _stamp) > 15) then {
         ERROR_1("Timed out waiting for vehicle TOC from server after %1 seconds.",diag_tickTime - _stamp);
-        [LLSTRING(GarageDialog_Status_ServerTOCTimeout)] call FUNC(showHintSingle);
+        [LLSTRING(GarageDialog_Status_ServerTOCTimeout)] call FUNC(showHint);
         while { dialog } do { closeDialog 1 };
     };
 };

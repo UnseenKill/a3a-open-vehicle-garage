@@ -58,11 +58,6 @@
 #define A3OVG_RESUPPLY_REPAIR QUOTE(DOUBLES(PREFIX,repair))
 #define A3OVG_RESUPPLY_TYPES [A3OVG_RESUPPLY_AMMO, A3OVG_RESUPPLY_FUEL, A3OVG_RESUPPLY_REPAIR]
 
-#define A3OVG_UI_PUSH_CONTEXT() \
-    (EGVAR(ui,context) pushBack [])
-#define A3OVG_UI_POP_CONTEXT() \
-    (EGVAR(ui,context) deleteAt[-1])
-
 #define A3OVG_VERIFY_CLIENT() if !assert(hasInterface) exitWith {}
 #define A3OVG_VERIFY_SERVER() if !assert(isServer) exitWith {}
 
