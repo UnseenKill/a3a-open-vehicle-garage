@@ -14,7 +14,7 @@ Optional:
 Example:
     (begin example)
     ["uiShowHint", ["Hello world (%1)!", 1337]] call a3ovg_api_fnc_runCallback;
-    private _canOpen = ["canGarageOpen"] call a3ovg_api_fnc_runCallback;
+    private _canOpen = ["canGarageOpen", [player]] call a3ovg_api_fnc_runCallback;
     (end example)
 
 Returns:
@@ -37,8 +37,6 @@ if !assert(params[
 if (isNil QGVAR(callbacks)) exitWith {
     ERROR_1("callbacks not yet compiled; cannot run callback %1",_name);
 };
-
-A3OVG_GET_CONFIG(_config);
 
 private _params = param[1, [], [[]]];
 private _key = toLowerANSI _name;
