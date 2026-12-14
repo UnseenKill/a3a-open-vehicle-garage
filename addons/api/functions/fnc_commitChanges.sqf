@@ -32,6 +32,6 @@ A3OVG_VERIFY_SERVER();
 LOG("Committing storage changes.");
 
 private _storage = [] call EFUNC(core,getStorage);
-_storage call["commit", []];
+_storage call["commit", [true]];
 
 nil;
