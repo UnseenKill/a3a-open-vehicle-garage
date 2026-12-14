@@ -33,11 +33,8 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _object) exitWith {};
 
-_this deleteAt 0;
-params[
-    ["_priority", 6, [0]],
-    ["_range", 15, [0]]
-];
+private _priority = param[1, 1.5, [0]];
+private _range = param[2, 6, [0]];
 
 [_object, false] call FUNCMAIN(userActionOpenGarageRemove);
 
@@ -55,8 +52,8 @@ private _actionId = _object addAction[
 
 _object setUserActionText[
     _actionId,
-    LELSTRING(UI,OpenGarageUA),
-    "<img size='2' image='\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa' /> " + LELSTRING(UI,OpenGarageUA)
+    format["<img image=""\A3\ui_f\data\GUI\Rsc\RscDisplayArsenal\spaceGarage_ca.paa"" size=""1.6"" shadow=""2"" /> %1", LELSTRING(UI,OpenGarageUA)],
+    format["<img size=""2"" image=""\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa"" /> %1", LELSTRING(UI,OpenGarageUA)]
 ];
 
 _object setVariable[QGVAR(userActionOpenGarageId), _actionId, true];
