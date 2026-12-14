@@ -46,7 +46,7 @@ private _actionId = _object addAction[
     true,
     true,
     "",
-    QUOTE(isNull objectParent _this && {[ARR_2(QQUOTE(canGarageOpen),[ARR_2(_this,_target)])] call EFUNC(core,runCallback)}),
+    QUOTE(isNull objectParent _this && {isNil{[ARR_2(QQUOTE(canGarageOpen),[ARR_2(_this,_target)])] call EFUNC(core,runCallback)}}),
     _range
 ];
 

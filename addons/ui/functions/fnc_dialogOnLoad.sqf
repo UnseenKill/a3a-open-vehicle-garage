@@ -28,8 +28,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
-A3OVG_UI_PUSH_CONTEXT();
-if !(["canGarageOpen", [player]] call EFUNC(core,runCallback)) exitWith {
+if !(isNil { ["canGarageOpen", [player]] call EFUNC(core,runCallbackVerbose) }) exitWith {
     while { dialog } do { closeDialog 1 };
     ERROR("Garage Dialog load denied: canGarageOpen returned false.");
     [LELSTRING(UI,OpenGarageDenied)] call EFUNC(ui,showHint);

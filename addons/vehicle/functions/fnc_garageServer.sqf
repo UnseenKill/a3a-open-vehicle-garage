@@ -58,15 +58,15 @@ _vehicles apply {
 
     private _message = if !(_vehicle call["write", []]) then {
         [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
-        LELSTRING(UI,VehicleGarageFailure);
+        ECSTRING(UI,VehicleGarageFailure);
     } else {
         [A3OVG_EVENT_VEHICLE_GARAGE_AFTER, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
         deleteVehicle _vehicleObject;
-        LELSTRING(UI,VehicleGarageSuccess);
+        ECSTRING(UI,VehicleGarageSuccess);
     };
 
     if !(isNull _player) then {
-        [format[_message, _vehicle call["getDisplayName", []]]] remoteExecCall[QEFUNC(ui,showHintSingle), owner _player];
+        [_message, _vehicle call["getDisplayName", []]] remoteExecCall[QEFUNC(ui,showHint), owner _player];
     };
 
     _vehicle;

@@ -32,4 +32,4 @@ private _radius = _object getVariable[QGVAR(userActionGarageVehicleRadius), 50];
 
 (isNull objectParent _player) && { !([_player] call EFUNC(util,playerIsIncapacitated)) } &&
 { GVAR(garageObjects) findIf { (_x distance _player) <= _radius } != -1 } &&
-{ ["canVehicleGarage", [_object, _player]] call FUNC(runCallback) };
+{ isNil { ["canVehicleGarage", [_object, _player]] call FUNC(runCallback) } };

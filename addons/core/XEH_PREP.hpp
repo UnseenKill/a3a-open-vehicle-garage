@@ -6,6 +6,7 @@ PREP(getStorage);
 PREP(isMutexLocked);
 PREP(loadVehicleUUIDs);
 PREP(runCallback);
+PREP(runCallbackVerbose);
 PREP(sanitizeStoragePrefix);
 PREP(setMutex);
 PREP(triggerGlobalEvent);

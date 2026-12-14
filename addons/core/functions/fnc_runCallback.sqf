@@ -10,6 +10,8 @@ Parameters:
 
 Optional:
     1: _params - Optional parameters <ARRAY>
+    2: _canShowError - if a callback fails, whether to show immediately 
+        (default: false) <BOOL>
 
 Example:
     (begin example)
@@ -18,7 +20,8 @@ Example:
     (end example)
 
 Returns:
-    <ANY> Last callback's return value or first false encountered
+    * `nil` if all callbacks executed without throwing an exception
+    * Exception message if a callback threw an exception
 
 Author:
     UnseenKill/gor3Splatter
@@ -39,6 +42,8 @@ if (isNil QGVAR(callbacks)) exitWith {
 };
 
 private _params = param[1, [], [[]]];
+private _canShowError = param[2, false, [true]];
+
 private _key = toLowerANSI _name;
 private _callbacks = GVAR(callbacks) get _key;
 
@@ -46,11 +51,15 @@ if !assert(!isNil "_callbacks") exitWith {
     ERROR_1("no such compiled callback: %1",_key);
 };
 
-private["_result"];
+try {
+    _callbacks findIf { !isNil { _params call _x } };
+    nil;
+} catch {
+    LOG_2("Callback ""%1"" result: %2",_name,_exception);
 
-_callbacks findIf {
-    _result = _params call _x;
-    !(isNil "_result") && { _result isEqualTo false };
+    if (_canShowError && hasInterface && (_exception isEqualType "")) then {
+        ["%1", _exception] call EFUNC(ui,showHint);
+    };
+
+    _exception;
 };
-
-RETNIL(_result);
