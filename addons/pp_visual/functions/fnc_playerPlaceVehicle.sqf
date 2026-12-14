@@ -372,9 +372,13 @@ GVAR(marker) = createMarkerLocal[hashValue _vehicle, [0,0,0]];
 GVAR(marker) setMarkerAlphaLocal 0;
 #endif
 
+player setVariable[QEGVAR(core,isPlacing), true];
+
 LOG_1("%1: placement loop starting",QFUNC(playerPlaceVehicle));
 waitUntil { (isNil QGVAR(placeVehicle)) || { isNull GVAR(placeVehicle) } };
 LOG_1("%1: placement loop ended",QFUNC(playerPlaceVehicle));
+
+player setVariable[QEGVAR(core,isPlacing), nil];
 
 GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
