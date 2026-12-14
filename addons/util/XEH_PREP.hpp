@@ -8,6 +8,7 @@ PREP(interpolateColor);
 PREP(isVehicleArmed);
 PREP(new);
 PREP(playerIsIncapacitated);
+PREP(prettyPrint);
 PREP(registerClassDefinition);
 PREP(scourConfig);
 PREP(setObjectColor);
