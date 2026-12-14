@@ -53,10 +53,8 @@ _vehicles apply {
         INFO_2("Vehicle UUID %1: retained old display name ""%2""",_vehicle call[ARR_2("getUUID",[])],_vehicle call[ARR_2("getDisplayName",[])]);
     };
 
-    if !(isNull _player) then {
-        _vehicle call["setOwner", [_player]];
-        _vehicle call["setFaction", [side _player]];
-    };
+    _vehicle call["setOwner", [_player]];
+    _vehicle call["setFaction", [[side _player, sideUnknown] select isNull _player]];
 
     private _message = if !(_vehicle call["write", []]) then {
         [A3OVG_EVENT_VEHICLE_GARAGE_FAILED, [_vehicle, _player, _vehicleObject]] call EFUNC(core,triggerLocalEvent);
