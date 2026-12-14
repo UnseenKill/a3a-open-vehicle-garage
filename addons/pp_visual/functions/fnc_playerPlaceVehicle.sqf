@@ -397,12 +397,18 @@ if (_canDelete || { !GVAR(validPlacement) }) then {
     _vehicle = objNull;
 };
 
-// Clean up internal GVARs
+// Clean up internal GVARs, reset things we forced upon the vehicle before
 if !(isNull _vehicle) then {
     _vehicle setVariable[QGVAR(bbRelative), nil];
     _vehicle setVariable[QGVAR(dir), nil];
     _vehicle setVariable[QGVAR(pos), nil];
     _vehicle setVariable[QGVAR(vdup), nil];
+
+    _vehicle enableSimulation true;
+    _vehicle allowDamage true;
+    _vehicle lockInventory false;
+    _vehicle lock false;
+    _vehicle setPhysicsCollisionFlag true;
 };
 
 if !GVAR(validPlacement) then {
