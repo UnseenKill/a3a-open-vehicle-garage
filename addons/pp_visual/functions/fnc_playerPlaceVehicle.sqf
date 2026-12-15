@@ -383,8 +383,14 @@ player setVariable[QEGVAR(core,isPlacing), nil];
 GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
 
+// Re-enable collisions
 GVAR(nearestObjects) apply {
+    _x setVariable[QGVAR(collisionDisabled), nil];
+
     [_x, objNull, true] call EFUNC(util,enableCollision);
+    [_vehicle, _x, true] call EFUNC(util,enableCollision);
+
+    LOG_1("re-enabled collision with object %1",_x);
 };
 
 GVAR(validPlacement) = GVAR(validPlacement) && { !GVAR(placementAbort) };
