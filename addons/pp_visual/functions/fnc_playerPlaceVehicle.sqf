@@ -383,8 +383,14 @@ player setVariable[QEGVAR(core,isPlacing), nil];
 GVAR(placeVehicle) = nil;
 deleteMarker GVAR(marker);
 
+// Re-enable collisions
 GVAR(nearestObjects) apply {
+    _x setVariable[QGVAR(collisionDisabled), nil];
+
     [_x, objNull, true] call EFUNC(util,enableCollision);
+    [_vehicle, _x, true] call EFUNC(util,enableCollision);
+
+    LOG_1("re-enabled collision with object %1",_x);
 };
 
 GVAR(validPlacement) = GVAR(validPlacement) && { !GVAR(placementAbort) };
@@ -427,14 +433,6 @@ if !GVAR(validPlacement) then {
     if assert(_parameters get "callbackPlaced" params[["_callbackCode", nil, [{}]], ["_callbackParams", nil, [[]]]]) then {
         [_vehicle, GVAR(position), _vectorDirAndUp, _callbackParams] call _callbackCode;
     };
-};
-
-// Re-enable collisions
-_vicinity apply {
-    _x setVariable[QGVAR(collisionDisabled), nil];
-    [_vehicle, _x, true] call EFUNC(util,enableCollision);
-
-    LOG_1("re-enabled collision with object %1",_x);
 };
 
 nil;
