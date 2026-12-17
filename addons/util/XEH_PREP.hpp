@@ -1,9 +1,9 @@
 PREP(adjustDIK);
 PREP(bbCollides);
 PREP(broadcastEvent);
+PREP(callParentMethod);
 PREP(enableCollision);
 PREP(getClassModInfo);
-PREP(getParentMethod);
 PREP(interpolateColor);
 PREP(isVehicleArmed);
 PREP(new);

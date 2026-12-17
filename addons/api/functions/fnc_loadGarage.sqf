@@ -34,4 +34,6 @@ LOG("Loading garage data...");
 EGVAR(garage,garage) call["load", []];
 EGVAR(garage,garage) call["sync", []];
 
+[A3OVG_EVENT_GARAGE_LOADED_AFTER] call EFUNC(core,triggerLocalEvent);
+
 nil;

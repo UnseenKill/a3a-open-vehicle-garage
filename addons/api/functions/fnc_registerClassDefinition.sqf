@@ -16,7 +16,7 @@ Optional:
 Example:
     (begin example)
     [createHashMapFromArray[
-        ["#type", ["A3OVG_class_foobar"]],
+        ["#type", "A3OVG_class_foobar"],
         // Additional class definition entries...
     ]] call a3ovg_fnc_registerClassDefinition;
     (end example)

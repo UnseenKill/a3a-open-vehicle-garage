@@ -29,7 +29,7 @@ if !assert(params[
 
 _miniButtons pushBack[
     IDC_RSCGARAGEDIALOG_BTN_MINI_REARM, 10,
-    "\A3\Ui_F\data\IGUI\Cfg\Actions\reammo_ca.paa",
+    "\A3\Ui_F\data\IGUI\Cfg\Actions\reload_ca.paa",
     LLSTRING(GarageDialog_BtnMiniRearm_Label),
     LINKFUNC(onMiniButtonClicked),
     { (_this select 0) setVariable[QGVAR(resupplyType), A3OVG_RESUPPLY_AMMO] }

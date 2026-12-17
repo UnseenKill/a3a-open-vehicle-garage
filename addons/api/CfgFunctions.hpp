@@ -9,10 +9,10 @@ class CfgFunctions {
             PATHTO_FNC(openGarage);
             PATHTO_FNC(garageVehicle);
             PATHTO_FNC(getGarage);
-            PATHTO_FNC(ooGetParentMethod);
             PATHTO_FNC(purgePrefix);
             PATHTO_FNC(registerClassDefinition);
             PATHTO_FNC(setStoragePrefix);
+            PATHTO_FNC(subscribeToUiEvent);
             PATHTO_FNC(userActionOpenGarageAdd);
             PATHTO_FNC(userActionOpenGarageRemove);
             PATHTO_FNC(userActionVehicleGarageAdd);

@@ -16,7 +16,7 @@ Optional:
 Example:
     (begin example)
     [createHashMapFromArray[
-        ["#type", ["A3OVG_class_foobar"]],
+        ["#type", "A3OVG_class_foobar"],
         // Additional class definition entries...
     ]] call a3ovg_util_fnc_registerClassDefinition;
     (end example)
@@ -40,9 +40,6 @@ if !assert([_definition get "#type"] params[
 
 if (_className isEqualType []) then {
     _className = _className select 0;
-} else {
-    // Fix "Bad conversion array" RPT spam
-    _definition set["#type", [_className]];
 };
 
 if !assert(_className isEqualType "") exitWith {};

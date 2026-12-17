@@ -3,7 +3,6 @@
 
 // OO macros not for export
 #define REGISTER_CLASSDEF(generator) ([[] call(generator)] call EFUNC(util,registerClassDefinition))
-#define SUPER(methodName) ([_self, #methodName] call EFUNC(util,getParentMethod))
 
 // Utility A3OVG macros
 #define A3OVG_ADDON(name) DOUBLES(PREFIX,name)
@@ -28,7 +27,7 @@
     reverse _xst; \
     _xst apply { \
         _x params["_xfn", "_xln", "_xsn"]; \
-        private _xln = if (_xfn isEqualTo "") then { \
+        _xln = if (_xfn isEqualTo "") then { \
             format["<anonymous>:%1 %2", _xln, _xsn]; \
         } else { \
             format["%1:%2 %3", _xfn, _xln, _xsn]; \
