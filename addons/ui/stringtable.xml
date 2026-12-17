@@ -78,7 +78,7 @@
             <German>Du darfst die Garage nicht öffnen.</German>
         </Key>
         <Key ID="STR_A3OVG_UI_OpenGarageUA">
-            <Original>Open Garage</Original>
+            <Original>Open Vehicle Garage</Original>
             <German>Garage öffnen</German>
         </Key>
         <Key ID="STR_A3OVG_UI_VehicleCategoryCar">
