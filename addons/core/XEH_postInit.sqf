@@ -8,8 +8,10 @@ if !([] call FUNC(verifyConfig)) then {
     LOG("Configuration verified successfully.");
     GVAR(callbacks) = compileFinal([] call FUNC(compileCallbacks));
 
-    // Variable is initialize in preInit, but we publish in postInit
-    publicVariable QGVAR(garageObjects);
+    if (isServer) then {
+        // Variable is initialized in preInit, but we publish in postInit
+        publicVariable QGVAR(garageObjects);
+    };
 };
 
 #ifndef __A3OVG_PRODUCTION__
