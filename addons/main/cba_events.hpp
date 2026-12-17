@@ -1,29 +1,30 @@
 // --------- Garage events -----------------------------------------------------
+#define PREFIX_CONST A3OVG
 
 // All clients event; when something was added/removed/changed in the garage; params: None
-#define A3OVG_EVENT_GARAGE_CHANGED_AFTER QUOTE(TRIPLES(PREFIX,event,garageChangedAfter))
+#define A3OVG_EVENT_GARAGE_CHANGED_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageChangedAfter))
 // Client-to-server event; when client wants to commit changes to the garage; params: None
-#define A3OVG_EVENT_GARAGE_COMMIT_CHANGES QUOTE(TRIPLES(PREFIX,event,garageCommitChanges))
+#define A3OVG_EVENT_GARAGE_COMMIT_CHANGES QUOTE(TRIPLES(PREFIX_CONST,event,garageCommitChanges))
 // Client event; triggered on client machine after garage UI is opened; params: None
-#define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX,event,garageOpenAfter))
+#define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenAfter))
 // Client event; triggered on client machine before garage UI is opened; params: None
-#define A3OVG_EVENT_GARAGE_OPEN_BEFORE QUOTE(TRIPLES(PREFIX,event,garageOpenBefore))
+#define A3OVG_EVENT_GARAGE_OPEN_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenBefore))
 // Server local event; during garage singleton initialization; params: None
-#define A3OVG_EVENT_GARAGE_INIT_BEFORE QUOTE(TRIPLES(PREFIX,event,garageInitBefore))
+#define A3OVG_EVENT_GARAGE_INIT_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,garageInitBefore))
 // Server local event; during garage singleton initialization; params: [Garage _garageSingleton]
-#define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX,event,garageInitAfter))
+#define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageInitAfter))
 
 // Server broadcast event; when vehicle data is changed; params: [Vehicle _vehicle]
-#define A3OVG_EVENT_VEHICLE_DATA_CHANGED QUOTE(TRIPLES(PREFIX,event,vehicleDataChanged))
+#define A3OVG_EVENT_VEHICLE_DATA_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,vehicleDataChanged))
 // Server local event; after deleted from storage; params: [String _vehicleUUID]
-#define A3OVG_EVENT_VEHICLE_DELETE_AFTER QUOTE(TRIPLES(PREFIX,event,vehicleDeleteAfter))
+#define A3OVG_EVENT_VEHICLE_DELETE_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,vehicleDeleteAfter))
 // Server local event; after storing into storage, before object deletion; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
-#define A3OVG_EVENT_VEHICLE_GARAGE_AFTER QUOTE(TRIPLES(PREFIX,event,vehicleGarageAfter))
+#define A3OVG_EVENT_VEHICLE_GARAGE_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,vehicleGarageAfter))
 // Server local event; before putting into storage; params: [Vehicle _vehicle, Object _player]
-#define A3OVG_EVENT_VEHICLE_GARAGE_BEFORE QUOTE(TRIPLES(PREFIX,event,vehicleGarageBefore))
+#define A3OVG_EVENT_VEHICLE_GARAGE_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,vehicleGarageBefore))
 // Server local event; not put into storage; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
-#define A3OVG_EVENT_VEHICLE_GARAGE_FAILED QUOTE(TRIPLES(PREFIX,event,vehicleGarageFailed))
+#define A3OVG_EVENT_VEHICLE_GARAGE_FAILED QUOTE(TRIPLES(PREFIX_CONST,event,vehicleGarageFailed))
 // Global event; after placing vehicle down; params: [Object _object, Object _player]
-#define A3OVG_EVENT_VEHICLE_PLACED_AFTER QUOTE(TRIPLES(PREFIX,event,vehiclePlacedAfter))
+#define A3OVG_EVENT_VEHICLE_PLACED_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,vehiclePlacedAfter))
 // Global event; after creation, before placing vehicle down; params: [Vehicle _vehicle, Object _object, Object _player]
-#define A3OVG_EVENT_VEHICLE_PLACED_BEFORE QUOTE(TRIPLES(PREFIX,event,vehiclePlacedBefore))
+#define A3OVG_EVENT_VEHICLE_PLACED_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,vehiclePlacedBefore))
