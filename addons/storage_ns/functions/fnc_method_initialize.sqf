@@ -20,9 +20,8 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
+call EFUNC(storage,method_initialize);
 METHOD_PREAMBLE(initialize);
-
-call SUPER(initialize);
 
 private _ns = _self call["getNamespace", []];
 private _nsKey = _self get "_nsKey";

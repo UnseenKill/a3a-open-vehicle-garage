@@ -3,7 +3,6 @@
 
 // OO macros not for export
 #define REGISTER_CLASSDEF(generator) ([[] call(generator)] call EFUNC(util,registerClassDefinition))
-#define SUPER(methodName) ([_self, #methodName] call EFUNC(util,getParentMethod))
 
 // Utility A3OVG macros
 #define A3OVG_ADDON(name) DOUBLES(PREFIX,name)
