@@ -1,6 +1,11 @@
 #include "script_macros_common.hpp"
 #include "script_macros_oo.hpp"
 
+// OO macros not for export
+#define REGISTER_CLASSDEF(generator) ([[] call(generator)] call EFUNC(util,registerClassDefinition))
+#define SUPER(methodName) ([_self, #methodName] call EFUNC(util,getParentMethod))
+
+// Utility A3OVG macros
 #define A3OVG_ADDON(name) DOUBLES(PREFIX,name)
 #define A3OVG_ADDON_ACE A3OVG_ADDON(ace)
 #define A3OVG_ADDON_API A3OVG_ADDON(api)

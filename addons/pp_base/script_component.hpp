@@ -5,6 +5,7 @@
 // #define DISABLE_COMPILE_CACHE
 
 #ifdef DEBUG_ENABLED_PP_BASE
+    #undef DEBUG_MODE_NORMAL
     #define DEBUG_MODE_FULL
 #endif
 
