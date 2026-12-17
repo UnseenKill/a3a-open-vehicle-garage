@@ -51,9 +51,13 @@ if !assert(!isNil "_callbacks") exitWith {
     ERROR_1("no such compiled callback: %1",_key);
 };
 
+private _result = nil;
+
 try {
-    _callbacks findIf { !isNil { _params call _x } };
-    nil;
+    _callbacks findIf { 
+        _result = _params call _x;
+        !isNil "_result";
+    };
 } catch {
     LOG_2("Callback ""%1"" result: %2",_name,_exception);
 
@@ -61,5 +65,7 @@ try {
         ["%1", _exception] call EFUNC(ui,showHint);
     };
 
-    _exception;
+    _result = _exception;
 };
+
+_result;
