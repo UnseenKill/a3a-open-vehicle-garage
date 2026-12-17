@@ -5,14 +5,16 @@
 #define A3OVG_EVENT_GARAGE_CHANGED_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageChangedAfter))
 // Client-to-server event; when client wants to commit changes to the garage; params: None
 #define A3OVG_EVENT_GARAGE_COMMIT_CHANGES QUOTE(TRIPLES(PREFIX_CONST,event,garageCommitChanges))
-// Client event; triggered on client machine after garage UI is opened; params: None
-#define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenAfter))
-// Client event; triggered on client machine before garage UI is opened; params: None
-#define A3OVG_EVENT_GARAGE_OPEN_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenBefore))
 // Server local event; during garage singleton initialization; params: None
 #define A3OVG_EVENT_GARAGE_INIT_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,garageInitBefore))
 // Server local event; during garage singleton initialization; params: [Garage _garageSingleton]
 #define A3OVG_EVENT_GARAGE_INIT_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageInitAfter))
+// Client event; triggered on client machine after garage UI is opened; params: None
+#define A3OVG_EVENT_GARAGE_OPEN_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenAfter))
+// Client event; triggered on client machine before garage UI is opened; params: None
+#define A3OVG_EVENT_GARAGE_OPEN_BEFORE QUOTE(TRIPLES(PREFIX_CONST,event,garageOpenBefore))
+// Server local event; after garage data, TOC loaded, API ONLY; params: None
+#define A3OVG_EVENT_GARAGE_LOADED_AFTER QUOTE(TRIPLES(PREFIX_CONST,event,garageDataLoaded))
 
 // Server broadcast event; when vehicle data is changed; params: [Vehicle _vehicle]
 #define A3OVG_EVENT_VEHICLE_DATA_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,vehicleDataChanged))
