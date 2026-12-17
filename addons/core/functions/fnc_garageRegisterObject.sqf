@@ -24,7 +24,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(MAIN(garageRegisterObject)),_this);
+TRACE_1(QFUNC(garageRegisterObject),_this);
 A3OVG_VERIFY_SERVER();
 
 if !assert(params[

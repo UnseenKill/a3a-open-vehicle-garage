@@ -2,6 +2,7 @@
 
 FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscControlsGroup);
+FORWARD(RscControlsGroupNoVScrollbars);
 FORWARD(RscEdit);
 FORWARD(RscPicture);
 FORWARD(RscPictureKeepAspect);
@@ -59,7 +60,6 @@ class GVAR(TabControl): RscControlsGroup {
 
         class VehicleAuthorLogo: RscPictureKeepAspect {
             idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_PIC;
-            text = "\lxrf\data_rf\Logos\arma3_lxrf_logo_ca.paa";
             x = QUOTE(UI_TABHOSTCTL_WIDTH - 2 * UI_GRID_W);
             w = QUOTE(2 * UI_GRID_W);
             h = QUOTE(2 * UI_GRID_H);
@@ -90,7 +90,7 @@ class GVAR(TabControl): RscControlsGroup {
             sizeEx = QUOTE(safeZoneH * 0.02);
         };
 
-        class VehicleRenameGroup: RscControlsGroup {
+        class VehicleRenameGroup: RscControlsGroupNoVScrollbars {
             x = QUOTE(8 * UI_PADDING_X);
             w = QUOTE(16 * UI_GRID_W);
             h = QUOTE(1.5 * UI_LINE_HEIGHT);

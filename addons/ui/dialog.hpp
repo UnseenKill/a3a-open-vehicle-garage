@@ -3,6 +3,7 @@
 FORWARD(RscActivePictureKeepAspect);
 FORWARD(RscButton);
 FORWARD(RscControlsGroup);
+FORWARD(RscControlsGroupNoHScrollbars);
 FORWARD(RscPictureKeepAspect);
 FORWARD(RscText);
 FORWARD(RscToolbox);
@@ -108,7 +109,7 @@ class GVAR(Dialog) {
             };
         };
 
-        class MainControlHost: RscControlsGroup {
+        class MainControlHost: RscControlsGroupNoHScrollbars {
             x = QUOTE(UI_DIALOG_POS_X + UI_PADDING_X);
             y = QUOTE(UI_DIALOG_POS_Y + UI_LINE_HEIGHT + UI_PADDING_Y);
             w = QUOTE(UI_FULL_WIDTH - 2 * UI_PADDING_X);

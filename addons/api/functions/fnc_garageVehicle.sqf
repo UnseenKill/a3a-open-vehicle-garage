@@ -35,13 +35,11 @@ if !assert(params[
 if !assert(!isNull _vehicle) exitWith { false };
 if !assert(!isNull _player) exitWith { false };
 
-A3OVG_UI_PUSH_CONTEXT();
-if !(["canVehicleGarage", [_vehicle, _player]] call EFUNC(core,runCallback)) exitWith {
+if !(isNil { ["canVehicleGarage", [_vehicle, _player]] call EFUNC(core,runCallbackVerbose) }) exitWith {
     LOG_2("vehicle garaging of %1 denied by callback for %2",_vehicle,_player);
     [LELSTRING(UI,VehicleGarageDenied)] call EFUNC(ui,showHint);
     false;
 };
-A3OVG_UI_POP_CONTEXT();
 
 [_vehicle, _player] call EFUNC(vehicle,garageClient);
 

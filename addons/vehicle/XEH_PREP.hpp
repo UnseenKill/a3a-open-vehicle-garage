@@ -6,6 +6,7 @@ PREP(garageClient);
 PREP(garageServer);
 PREP(load);
 PREP(new);
+PREP(restoreInventory);
 PREP(restoreWeaponry);
 PREP(saveProperties);
 PREP(write);

@@ -37,13 +37,13 @@ private _callback = ["canVehicleLock", "canVehicleUnlock"] select _locked;
 
 INFO_3("Vehicle UUID %1: changed lock from %2 to %3",_uuid,_locked,_newLockState);
 
-A3OVG_UI_PUSH_CONTEXT();
-private _canDo = [_callback, [_vehicle, player]] call EFUNC(core,runCallback);
-private _stacked = A3OVG_UI_POP_CONTEXT();
+private _result = [_callback, [_vehicle, player]] call EFUNC(core,runCallback);
 
-if !(_canDo) then {
+if !(isNil "_result") then {
     [A3OVG_EVENT_UI_PUSHSTATUS, [LLSTRING(VehicleToggleLockDenied), true]] call EFUNC(core,triggerLocalEvent);
-    _stacked apply { [A3OVG_EVENT_UI_PUSHSTATUS, [_x, true]] call EFUNC(core,triggerLocalEvent) };
+    if (_result isEqualType "") then {
+        [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call EFUNC(core,triggerLocalEvent);
+    };
 } else {
     _vehicle call["setLocked", [_newLockState]];
     _vehicle call["saveProperties", []];

@@ -2,15 +2,17 @@
 class A3OVG_CONFIG_CLASS_BASE {
     scope = 0;
 
-    #define QCOND(condition,string) QUOTE((condition) || {[LQELSTRING(UI,string)] call FUNCMAIN(uiStackHint)})
+    #define QCOND(condition,string) QUOTE((condition) || {throw LQELSTRING(UI,string)};nil)
     #define __V (_this select 0)
     #define __P (_this select 1)
     class Callbacks {
-        // (Bool [Object player[, Object garage]]) Whether players can open the garage
-        canGarageOpen = QUOTE(true);
+        // (Bool [Object player]) Whether players can open the garage
+        canGarageOpen[] = {
+            QUOTE(!(_this select 0 getVariable[ARR_2(QQEGVAR(core,isPlacing),false)]) || {throw false};nil)
+        };
 
         // (Bool [Object attached]) Whether things attached to a vehicle can be ignored when garaging
-        canIgnoreAttached = QUOTE([ARR_3(QQUOTE(Chemlight_base),QQUOTE(IRStrobeBase),QQUOTE(ACE_IR_Strobe_Effect))] findIf {(_this select 0) isKindOf _x} != -1);
+        canIgnoreAttached = QUOTE(([ARR_3(QQUOTE(Chemlight_base),QQUOTE(IRStrobeBase),QQUOTE(ACE_IR_Strobe_Effect))] findIf {(_this select 0) isKindOf _x} != -1) || {throw false};nil);
 
         // (Bool [Object vehicle, Object player]) Whether players can store a vehicle in the garage
         canVehicleGarage[] = {

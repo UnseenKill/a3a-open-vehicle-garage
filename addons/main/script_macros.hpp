@@ -1,6 +1,11 @@
 #include "script_macros_common.hpp"
 #include "script_macros_oo.hpp"
 
+// OO macros not for export
+#define REGISTER_CLASSDEF(generator) ([[] call(generator)] call EFUNC(util,registerClassDefinition))
+#define SUPER(methodName) ([_self, #methodName] call EFUNC(util,getParentMethod))
+
+// Utility A3OVG macros
 #define A3OVG_ADDON(name) DOUBLES(PREFIX,name)
 #define A3OVG_ADDON_ACE A3OVG_ADDON(ace)
 #define A3OVG_ADDON_API A3OVG_ADDON(api)
@@ -57,11 +62,6 @@
 #define A3OVG_RESUPPLY_FUEL QUOTE(DOUBLES(PREFIX,fuel))
 #define A3OVG_RESUPPLY_REPAIR QUOTE(DOUBLES(PREFIX,repair))
 #define A3OVG_RESUPPLY_TYPES [A3OVG_RESUPPLY_AMMO, A3OVG_RESUPPLY_FUEL, A3OVG_RESUPPLY_REPAIR]
-
-#define A3OVG_UI_PUSH_CONTEXT() \
-    (EGVAR(ui,context) pushBack [])
-#define A3OVG_UI_POP_CONTEXT() \
-    (EGVAR(ui,context) deleteAt[-1])
 
 #define A3OVG_VERIFY_CLIENT() if !assert(hasInterface) exitWith {}
 #define A3OVG_VERIFY_SERVER() if !assert(isServer) exitWith {}

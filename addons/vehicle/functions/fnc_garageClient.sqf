@@ -34,24 +34,19 @@ if !assert(params[
 ]) exitWith {};
 
 if !assert(!isNull _vehicle) exitWith {};
-if !assert(!isNull _player) exitWith {};
-
-A3OVG_UI_PUSH_CONTEXT();
 
 private _attached = attachedObjects _vehicle select {
-    !(["canIgnoreAttached", [_x]] call EFUNC(core,runCallback));
+    !isNil { ["canIgnoreAttached", [_x]] call EFUNC(core,runCallback) };
 };
 
 private _index = _attached findIf {
-    !(["canVehicleGarage", [_x, _player]] call EFUNC(core,runCallback));
+    !isNil { ["canVehicleGarage", [_x, _player]] call EFUNC(core,runCallbackVerbose) };
 };
 
 if (_index != -1) exitWith {
     LOG_3("vehicle garaging of %1 denied by attached object %2 for %3",_vehicle,_attached select _index,_player);
     [format[LELSTRING(UI,VehicleGarageDeniedAttached), A3OVG_VEH_NAME(_attached select _index)]] call EFUNC(ui,showHint);
 };
-
-A3OVG_UI_POP_CONTEXT();
 
 [_attached + [_vehicle], _player] remoteExecCall[QFUNC(garageServer), 2];
 

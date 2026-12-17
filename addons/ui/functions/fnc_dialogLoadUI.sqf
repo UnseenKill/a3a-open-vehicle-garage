@@ -34,7 +34,7 @@ private _garage = _dialog getVariable QGVAR(garage);
     TRACE_1(QFUNC(dialogOnLoad),_toc);
 
     if (keys _toc isEqualTo []) exitWith {
-        [LLSTRING(GarageDialog_Status_NoVehiclesInGarage)] call FUNC(showHintSingle);
+        [LLSTRING(GarageDialog_Status_NoVehiclesInGarage)] call FUNC(showHint);
         while { dialog } do { closeDialog 1 };
     };
 

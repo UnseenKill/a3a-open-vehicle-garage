@@ -5,9 +5,6 @@ Function: a3ovg_ui_fnc_showHint
 Description:
     Show a hint to the player via callback.
 
-    Pops the UI context stack explicitly; no need to call A3OVG_UI_POP_CONTEXT
-    afterwards.
-
 Parameters:
     0: _formatText - String to use with `format` <STRING>
 
@@ -16,7 +13,14 @@ Optional:
 
 Example:
     (begin example)
+    // Will format
     ["Hello, %1", "world"] call a3ovg_ui_fnc_showHint;
+    // Will NOT format
+    ["Single string possibly not meant for formatting"] call a3ovg_ui_fnc_showHint;
+    // Localize, don't format
+    ["$STR_A3OVG_UI_Hello"] call a3ovg_ui_fnc_showHint;
+    // Localize, do format
+    ["$STR_A3OVG_UI_Hello", 1, 2, 3] call a3ovg_ui_fnc_showHint;
     (end example)
 
 Returns:
@@ -28,36 +32,30 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_FUNCTION_PREAMBLE(QFUNC(showHint));
-A3OVG_GET_CONFIG(_config);
+TRACE_1(QFUNC(showHint),_this);
 
 if !assert(params[
     ["_formatText", nil, [""]]
 ]) exitWith {};
 
-private _stacked = if (GVAR(context) isNotEqualTo []) then {
-    A3OVG_UI_POP_CONTEXT();
-} else {
-    WARNING("UI context stack underflow");
-    [];
-};
+private _message = if (count _this == 1) then {
+    private _str = _formatText;
 
-private _hints = if A3OVG_FEATURE_ENABLED(_config,uiHintsCollapse) then {
-    [flatten[
-        format _this,
-        _stacked
-    ] joinString "<br/>"]
-} else {
-    private _strings = [format _this] + _stacked;
-    if A3OVG_FEATURE_ENABLED(_config,uiHintsUncollapsedLIFO) then {
-        reverse _strings;
+    if (_str find "$STR_" isEqualTo 0) then {
+        _str = localize _str;
     };
 
-    _strings;
+    _str;
+} else {
+    private _format = +_this;
+
+    if (_format select 0 find "$STR_" isEqualTo 0) then {
+        _format set[0, localize(_format select 0)];
+    };
+
+    format _format;
 };
 
-_hints apply {
-    ["uiShowHint", [_x]] call EFUNC(core,runCallback);
-};
+["uiShowHint", [_message]] call EFUNC(core,runCallback);
 
 nil;

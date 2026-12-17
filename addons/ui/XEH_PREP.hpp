@@ -30,6 +30,5 @@ PREP(filterTOC);
 PREP(getCurrentTab);
 PREP(setCurrentTab);
 PREP(showHint);
-PREP(showHintSingle);
 PREP(subscribeToEvent);
 PREP(triggerServerLoadUUIDs);

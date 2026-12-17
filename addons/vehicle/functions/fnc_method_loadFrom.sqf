@@ -50,7 +50,7 @@ ADOPT_PROPERTY(_className,[""]);
 ADOPT_PROPERTY(_displayName,[""]);
 ADOPT_PROPERTY(_faction,[""]);
 ADOPT_PROPERTY_NIL(_isArmed,[true],true,false);
-ADOPT_PROPERTY(_owner,[""]);
+ADOPT_PROPERTY_NIL(_owner,[""],true,nil);
 ADOPT_PROPERTY_NIL(_ownerLock,[""],true,nil);
 ADOPT_PROPERTY(_uuid,[""]);
 

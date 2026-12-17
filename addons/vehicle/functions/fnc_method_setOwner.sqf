@@ -7,7 +7,7 @@ Description:
 
 Parameters:
     0: _player - Player object <OBJECT>
-    0: _playerUID - Player UID <STRING>
+    0: _playerUID - Player UID/object <STRING,OBJECT>
 
 Optional:
 
@@ -28,17 +28,15 @@ Author:
 METHOD_PREAMBLE(setOwner);
 
 if !assert(params[
-    ["_player", nil, [objNull,""]]
+    ["_player", nil, [objNull, ""]]
 ]) exitWith {};
 
 private _uid = switch true do {
     case (_player isEqualType ""): { _player };
-    case assert(!isNull _player): { getPlayerUID _player };
-    default { nil };
+    case (isNull _player): { nil };
+    default { getPlayerUID _player };
 };
 
-if !assert(!isNil "_uid") exitWith {};
-
-_self set["_owner", _uid];
+_self set["_owner", RETNIL(_uid)];
 
 nil;
