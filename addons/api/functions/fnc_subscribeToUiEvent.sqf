@@ -1,4 +1,5 @@
 #include "..\script_component.hpp"
+#include "\z\a3ovg\addons\ui\ui_define.hpp"
 /* ----------------------------------------------------------------------------
 Function: a3ovg_fnc_subscribeToUiEvent
 
@@ -28,5 +29,9 @@ Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNCMAIN(subscribeToUiEvent),_this);
+
+if !assert(!isNull findDisplay IDD_GARAGE_DIALOG) exitWith {
+    ERROR_1("%1(): cannot subscribe to UI event; garage dialog not found",QFUNCMAIN(subscribeToUiEvent));
+};
 
 call EFUNC(ui,subscribeToEvent);
