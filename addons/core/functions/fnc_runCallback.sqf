@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_api_fnc_runCallback
+Function: a3ovg_core_fnc_runCallback
 
 Description:
     Run callback code from config
@@ -15,8 +15,8 @@ Optional:
 
 Example:
     (begin example)
-    ["uiShowHint", ["Hello world (%1)!", 1337]] call a3ovg_api_fnc_runCallback;
-    private _canOpen = ["canGarageOpen", [player]] call a3ovg_api_fnc_runCallback;
+    ["uiShowHint", ["Hello world (%1)!", 1337]] call a3ovg_core_fnc_runCallback;
+    private _canOpen = ["canGarageOpen", [player]] call a3ovg_core_fnc_runCallback;
     (end example)
 
 Returns:
