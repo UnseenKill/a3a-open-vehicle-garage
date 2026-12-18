@@ -68,4 +68,4 @@ try {
     _result = _exception;
 };
 
-_result;
+RETNIL(_result);
