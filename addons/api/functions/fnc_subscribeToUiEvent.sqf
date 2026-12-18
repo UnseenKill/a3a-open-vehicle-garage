@@ -20,7 +20,7 @@ Example:
     (end example)
 
 Returns:
-    Nothing
+    <NUMBER> - CBA event id
 
 Environment:
     Client, Unscheduled
