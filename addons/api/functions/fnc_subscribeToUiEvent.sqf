@@ -30,7 +30,7 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNCMAIN(subscribeToUiEvent),_this);
 
-if !assert(!isNull findDisplay IDD_GARAGE_DIALOG) exitWith {
+if !assert(!isNull(uiNamespace getVariable[QEGVAR(ui,dialog), displayNull])) exitWith {
     ERROR_1("%1(): cannot subscribe to UI event; garage dialog not found",QFUNCMAIN(subscribeToUiEvent));
 };
 
