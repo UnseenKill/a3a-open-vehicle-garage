@@ -21,7 +21,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(openZenGarage),_dialog);
+TRACE_1(QFUNC(openZenGarage),_this);
 
 if !assert(params[
     ["_vehicle", nil, [objNull]],
@@ -74,13 +74,14 @@ missionNamespace setVariable["zen_garage_camDraw3D", addMissionEventHandler ["Dr
 
 [_vehicle, _callbackDone, _callbackParams] spawn {
     LOG("Waiting for Zen Garage display to close");
-    waitUntil { isNull uiNamespace getVariable QGVAR(display) };
+    waitUntil { isNull(uiNamespace getVariable QGVAR(display)) };
     LOG("Zen Garage display closed");
 
     TRACE_1(QFUNC(openZenGarage),_this);
     params["_vehicle", "_callbackDone", "_callbackParams"];
 
-    ([_vehicle] + [RETNIL(_callbackParams)]) call _callbackDone;
+    // Make unscheduled again
+    [_callbackDone, [_vehicle] + [RETNIL(_callbackParams)]] call CBA_fnc_directCall;
 };
 
 nil;
