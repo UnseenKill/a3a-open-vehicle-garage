@@ -43,6 +43,8 @@ private _garage = _dialog getVariable QGVAR(garage);
 
     [{ ctrlSetFocus _this }, _dialog getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;
 
+    [A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE] call EFUNC(core,triggerLocalEvent);
+
 }, [_dialog, _garage]] spawn FUNC(dialogAwaitSync);
 
 nil;
