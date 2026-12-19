@@ -1,8 +1,9 @@
 #include "RscDefine.hpp"
 
 FORWARD(EGVAR(ui,RscButtonDefault));
+FORWARD(RscControlsGroup);
 
-class EGVAR(ui_customize,TabControl) {
+class EGVAR(ui_customize,TabControl): RscControlsGroup {
     class Controls {
         class ButtonCustomizeInZenGarage: EGVAR(ui,RscButtonDefault) {
             idc = IDC_RSCGARAGEDIALOG_BUTTON_CUSTOMIZE_IN_ZEN_GARAGE;
