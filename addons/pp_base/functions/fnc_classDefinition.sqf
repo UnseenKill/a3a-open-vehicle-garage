@@ -53,7 +53,7 @@ createHashMapFromArray[
     /**
      * #str() -> String
      */
-    METHOD_DEFINE_BODY(#str,_self get "#type" select 0),
+    METHOD_DEFINE_BODY(#str,format[ARR_2("HASHMAPOBJECT<%1>",_self get "#type" select 0)]),
 
     /**
      * getPosition() -> Position3D
