@@ -32,6 +32,11 @@ if !assert(_thisArgs params[
 
 if !assert(!isNull _treeView) exitWith {};
 
+// Grab vehicle preselection UUID out of thin air
+private _preselectionPath = [];
+private _preselectionUUID = missionNamespace getVariable[QGVAR(vehiclePreselectionUUID), ""];
+missionNamespace setVariable[QGVAR(vehiclePreselectionUUID), nil];
+
 // Populate tree view with TOC data
 tvClear _treeView;
 private _sorted = [_toc] call EFUNC(garage,sortTOC);
@@ -65,9 +70,35 @@ _entries apply {
         _treeView tvSetTooltip[[_parentNode, _index], format[LLSTRING(GarageDialog_Status_VehicleClassUnknown), _data get "class"]];
     };
 
+    if (_uuid isEqualTo _preselectionUUID) then {
+        _preselectionPath = [_parentNode, _index];
+    };
+
     TRACE_3("TOC",_uuid,_index,_data get "displayName");
 };
 
 [_treeView, []] call FUNC(dialogTreeOnSelChanged);
+
+if (_preselectionPath isNotEqualTo []) then {
+    [{
+        params["_path", "_treeView"];
+
+        private _parent = +_path;
+        _parent deleteAt[-1];
+        
+        private _category = _treeView tvData _parent;
+
+        _treeView getVariable QGVAR(loading) set[_category, _treeView tvText _parent];
+
+        [_treeView, _parent, _category, {
+            params["_path", "_treeView"];
+            _treeView tvSetCurSel _path;
+
+            [FUNC(dialogSwitchTabIndex), [1]] call CBA_fnc_execNextFrame;
+        }, _this] call FUNC(dialogFetchCategory);
+
+        TRACE_3("TOC Preselection",_category,_parent,_treeView);
+    }, [_preselectionPath, _treeView]] call CBA_fnc_execNextFrame;
+};
 
 nil;

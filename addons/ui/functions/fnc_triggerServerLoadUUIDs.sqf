@@ -14,6 +14,8 @@ Parameters:
     3: _category - category name <STRING>
 
 Optional:
+    4: _callback - callback function when category data loaded <CODE>
+    5: _callbackParams - parameters to pass to the callback function <ANY>
 
 Returns:
     Nothing
@@ -80,5 +82,12 @@ _data apply {
 _treeView tvSetText[_selectionPath, _treeView getVariable QGVAR(loading) get _category];
 _treeView getVariable QGVAR(loading) deleteAt _category;
 _treeView getVariable QGVAR(loaded) set[_category, true];
+
+private _callback = param[4, nil, [{}]];
+private _callbackParams = param[5, nil];
+
+if (!isNil "_callback") then {
+    [_callback, RETNIL(_callbackParams)] call CBA_fnc_directCall;
+};
 
 nil;

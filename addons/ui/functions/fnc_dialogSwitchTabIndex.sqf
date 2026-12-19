@@ -50,6 +50,8 @@ if !(isNil "_result") exitWith {
 _dialog setVariable[QGVAR(previousTabIndex), RETDEF(_dialog getVariable QGVAR(currentTabIndex),_tabIndex)];
 _dialog setVariable[QGVAR(currentTabIndex), _tabIndex];
 
+_toolbox lbSetCurSel(_dialog getVariable QGVAR(currentTabIndex));
+
 _tabHosts apply {
     private _isActive = (_x isEqualTo _tabHostCtrl);
     _x setVariable[QGVAR(isActiveTab), _isActive];
