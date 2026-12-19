@@ -96,15 +96,15 @@ class GVAR(TabControl): RscControlsGroup {
         class ColorGroup: RscControlsGroup {
             idc = IDC_RSCGARAGEDIALOG_GROUP_COLORS;
             x = QUOTE(UI_PADDING_X);
-            y = QUOTE(UI_TABHOSTCTL_HEIGHT - 7 * UI_LINE_HEIGHT);
-            w = QUOTE(10 * UI_GRID_W);
+            y = QUOTE(UI_TABHOSTCTL_HEIGHT - 8 * UI_LINE_HEIGHT);
+            w = QUOTE(6 * UI_GRID_W);
             h = QUOTE(3.5 * UI_LINE_HEIGHT);
 
             class Controls {
                 class ColorFrame: GVAR(RscFrame) {
                     text = CSTRING(Colors_Label);
 
-                    w = QUOTE(10 * UI_GRID_W);
+                    w = QUOTE(6 * UI_GRID_W);
                     h = QUOTE(3.5 * UI_LINE_HEIGHT);
                 };
 
@@ -112,7 +112,7 @@ class GVAR(TabControl): RscControlsGroup {
                     idc = IDC_RSCGARAGEDIALOG_COMBO_TAB_PREVIEW_COLORS;
                     x = QUOTE(2 * UI_PADDING_X);
                     y = QUOTE(UI_LINE_HEIGHT);
-                    w = QUOTE(10 * UI_GRID_W - 4 * UI_PADDING_X);
+                    w = QUOTE(6 * UI_GRID_W - 4 * UI_PADDING_X);
                     h = QUOTE(UI_LINE_HEIGHT);
                 };
 
@@ -121,14 +121,14 @@ class GVAR(TabControl): RscControlsGroup {
                     text = "<<<";
                     x = QUOTE(2 * UI_PADDING_X);
                     y = QUOTE(2 * UI_LINE_HEIGHT + UI_PADDING_Y);
-                    w = QUOTE(3 * UI_GRID_W);
+                    w = QUOTE(2.5 * UI_GRID_W);
                     h = QUOTE(UI_LINE_HEIGHT);
                 };
 
                 class ColorNextBtn: ColorPreviousBtn {
                     idc = IDC_RSCGARAGEDIALOG_BTN_TAB_PREVIEW_NEXT_COLOR;
                     text = ">>>";
-                    x = QUOTE(7 * UI_GRID_W - 2 * UI_PADDING_X);
+                    x = QUOTE(3.5 * UI_GRID_W - 2 * UI_PADDING_X);
                 };
             };
         };
