@@ -26,7 +26,7 @@ if !assert(params[
     ["_callback", nil, [{}]]
 ]) exitWith {};
 
-private _vehicleClass = _self get "_vehicle" get "_className";
+private _vehicleClass = _self get "_vehicle" call["getClassName", []];
 
 [_vehicleClass, createHashMapFromArray[
     ["callbackAbort", [LINKFUNC(getPositionAsyncOnAbort), [_self get "_vehicle" call["getUUID", []]]]],

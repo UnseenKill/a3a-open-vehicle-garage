@@ -28,5 +28,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
+[IDC_RSCGARAGEDIALOG_BUTTON_CUSTOMIZE_IN_ZEN_GARAGE, "ButtonClick", A3OVG_EVENT_UI_CUSTOMIZE_ZEN_OPEN_GARAGE] call EFUNC(ui,ctrlTieEventToEvent);
+[A3OVG_EVENT_UI_CUSTOMIZE_ZEN_OPEN_GARAGE, LINKFUNC(prepareVehicle)] call EFUNC(ui,subscribeToEvent);
 
 nil;

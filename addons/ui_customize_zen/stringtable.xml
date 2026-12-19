@@ -13,5 +13,9 @@
             <Original>A3OVG - UI Component (ZEN Garage)</Original>
             <German>A3OVG - Benutzeroberfläche (ZEN Garage)</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Customize_ZEN_PlacementHint">
+            <Original>Place this temporary copy of the vehicle for customization.</Original>
+            <German>Platziere die temporäre Kopie des Fahrzeugs, um es anzupassen.</German>
+        </Key>
     </Package>
 </Project>

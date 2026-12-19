@@ -6,8 +6,11 @@ Description:
     Opens Zeus Enhanced Garage to customize vehicle in full screen
 
 Parameters:
+    0: _vehicle - The vehicle to be customized in the garage <OBJECT>
+    1: _callbackDone - The callback function to be executed after customization <CODE>
 
 Optional:
+    2: _callbackParams - The parameters to be passed to the callback function <ANY>
 
 Returns:
     Nothing
@@ -20,16 +23,19 @@ Author:
 ---------------------------------------------------------------------------- */
 A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(openZenGarage),_dialog);
 
-private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
-
+if !assert(params[
+    ["_vehicle", nil, [objNull]],
+    ["_callbackDone", nil, [{}]]
+]) exitWith {};
 if !assert(!isNil "_vehicle") exitWith {};
 
+private _callbackParams = param[2, nil];
 private _display = [] call (uiNamespace getVariable "BIS_fnc_displayMission");
 
 missionNamespace setVariable["zen_garage_center", _vehicle];
 missionNamespace setVariable["zen_garage_curatorCameraData", [getPosASL player, [vectorDir player, vectorUp player]]];
 
-_display createDisplay "zen_garage_display";
+uiNamespace setVariable[QGVAR(display), _display createDisplay "zen_garage_display"];
 
 private _buttonApplyToAll = findDisplay 10500 displayCtrl 341;
 if !(isNull _buttonApplyToAll) then {
@@ -65,5 +71,16 @@ showCinemaBorder false;
 
 // Add camera update handler
 missionNamespace setVariable["zen_garage_camDraw3D", addMissionEventHandler ["Draw3D", {call zen_garage_fnc_updateCamera}]];
+
+[_vehicle, _callbackDone, _callbackParams] spawn {
+    LOG("Waiting for Zen Garage display to close");
+    waitUntil { isNull uiNamespace getVariable QGVAR(display) };
+    LOG("Zen Garage display closed");
+
+    TRACE_1(QFUNC(openZenGarage),_this);
+    params["_vehicle", "_callbackDone", "_callbackParams"];
+
+    ([_vehicle] + [RETNIL(_callbackParams)]) call _callbackDone;
+};
 
 nil;
