@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3OVG">
+    <Package name="UI_Customize_ZEN">
+        <Key ID="STR_A3OVG_UI_Customize_ZEN_ButtonCustomizeInZenGarage_Label">
+            <Original>Customize in ZEN Garage</Original>
+            <German>Im ZEN Garage anpassen</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_ZEN_ButtonCustomizeInZenGarage_Tooltip">
+            <Original>Opens Zeus Enhanced Garage to customize vehicle in full screen instead of PiP.</Original>
+            <German>Öffnet den Zeus Enhanced Garage, um das Fahrzeug im Vollbildmodus anstelle von PiP anzupassen.</German>
+        </Key>
+        <Key ID="STR_A3OVG_UI_Customize_ZEN_Component">
+            <Original>A3OVG - UI Component (ZEN Garage)</Original>
+            <German>A3OVG - Benutzeroberfläche (ZEN Garage)</German>
+        </Key>
+    </Package>
+</Project>
