@@ -25,7 +25,11 @@ private _filters = createHashMapFromArray[
     ["filters", createHashMap]
 ];
 
-(QUOTE(getNumber(_x >> QQUOTE(scope)) > 0) configClasses(_config >> "Categories")) apply {
+TRACE_1(QFUNC(compileCategoryFilters),_config);
+
+configClasses[_config >> "Categories", 0, true, true, false] apply {
+    if (getNumber(_x >> "scope") isEqualTo 0) then { continue };
+
     private _categoryName = toLowerANSI configName _x;
     private _filterStatements = getArray(_x >> "filter");
     private _compiledFilter = [_filterStatements] call EFUNC(core,compileStatements);
