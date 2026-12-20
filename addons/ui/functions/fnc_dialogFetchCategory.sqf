@@ -12,6 +12,8 @@ Parameters:
     2: _category - category name <STRING>
 
 Optional:
+    3: _callback - callback function when category data loaded <CODE>
+    4: _callbackParams - parameters to pass to the callback function <ANY>
 
 Returns:
     Nothing
@@ -45,6 +47,6 @@ for "_n" from 0 to (_count - 1) do {
     };
 };
 
-[_vehicleUUIDs, _treeView, _selectionPath, _category] spawn FUNC(triggerServerLoadUUIDs);
+[_vehicleUUIDs, _treeView, _selectionPath, _category, param[3, nil, [{}]], param[4, nil]] spawn FUNC(triggerServerLoadUUIDs);
 
 nil;

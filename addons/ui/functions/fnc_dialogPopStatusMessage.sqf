@@ -22,7 +22,7 @@ Author:
 ---------------------------------------------------------------------------- */
 // Messages might still be queued but the dialog closed in frustration before.
 // Don't bother spooling up the function in that case.
-if !(uiNamespace getVariable QGVAR(dialog) isEqualType displayNull) exitWith {};
+if (isNull(uiNamespace getVariable[QGVAR(dialog), displayNull])) exitWith {};
 
 A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogPopStatusMessage),_dialog);
 

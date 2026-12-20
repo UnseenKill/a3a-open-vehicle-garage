@@ -26,10 +26,10 @@ if !assert(params[
     ["_callback", nil, [{}]]
 ]) exitWith {};
 
-private _vehicleClass = _self get "_vehicle" get "_className";
+private _vehicleClass = _self get "_vehicle" call["getClassName", []];
 
 [_vehicleClass, createHashMapFromArray[
-    ["callbackAbort", [LINKFUNC(getPositionAsyncOnAbort), [_self get "_vehicle" call["getUUID", []]]]],
+    ["callbackAbort", [LINKFUNC(getPositionAsyncOnAbort), [_self get "_vehicle" call["getUUID", []], _self call["getRequest", []]]]],
     ["callbackStart", [LINKFUNC(getPositionAsyncOnStart), [_self]]],
     ["callbackPlaced", [LINKFUNC(getPositionAsyncOnPlaced), [_self, _callback]]]
 ]] call FUNC(playerPlaceVehicle);

@@ -25,7 +25,7 @@ METHOD_PREAMBLE(DTOR);
 if !(_self get "_autoCommit") then {
     private _nsKeyTemp = _self get "_nsKeyTemp";
     LOG_1("cleaning up temporary storage key %1",str _nsKeyTemp);
-    profileNamespace setVariable[_nsKeyTemp, nil];
+    _self call["getNamespace", []] setVariable[_nsKeyTemp, nil];
 };
 
 nil;

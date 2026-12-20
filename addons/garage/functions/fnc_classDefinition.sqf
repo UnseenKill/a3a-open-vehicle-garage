@@ -88,11 +88,38 @@ createHashMapFromArray[
     METHOD_DEFINE_BODY(canResupplyRepair,{ [ARR_2(_self,[A3OVG_RESUPPLY_REPAIR])] call FUNC(method_canResupply) }),
 
     /**
+     * count(Code callback) -> Number
+     *
+     * Iterate over vehicles like `count` does.
+     *
+     * Return value is number of items matching the callback.
+     */
+    METHOD_DEFINE(count),
+
+    /**
      * doResupply(Hashmap stock, String type, Vehicle vehicle) -> Bool
      *
      * Perform resupply on the given vehicle.
      */
     METHOD_DEFINE(doResupply),
+
+    /**
+     * find(Code callback) -> Array
+     *
+     * Iterate over vehicles like `select` does.
+     *
+     * Return value is array of matched values from callback.
+     */
+    METHOD_DEFINE(find),
+
+    /**
+     * findFirst(Code callback) -> Value
+     *
+     * Iterate over vehicles like `findIf` does.
+     *
+     * Return value is first matched value from callback or `nil` if none found.
+     */
+    METHOD_DEFINE(findFirst),
 
     /**
      * generateSyncUUID() -> Nothing     

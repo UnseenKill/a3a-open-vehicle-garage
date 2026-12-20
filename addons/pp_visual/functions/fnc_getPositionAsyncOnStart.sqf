@@ -36,4 +36,6 @@ if !assert(_params params[
 
 _pp call["hydrateVehicle", [_vehicle]];
 
+[A3OVG_EVENT_VEHICLE_PLACEMENT_START, [_pp call["getRequest", []], _vehicle, player]] call EFUNC(core,triggerLocalEvent);
+
 nil;

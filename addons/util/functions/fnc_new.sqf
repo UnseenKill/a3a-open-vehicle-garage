@@ -38,5 +38,26 @@ if !assert(_className in GVAR(classRegistry)) exitWith {
 };
 
 private _classDef = GVAR(classRegistry) get _className;
-
+#ifndef GETTING_A_SUPER_CALL_TO_WORK_IS_IMPOSSIBLE_WITH_THIS_BUGGY_ENGINE
 createHashMapObject[_classDef, _ctorArguments];
+#else
+private _object = createHashMapObject[_classDef, _ctorArguments];
+
+// We've seen instances of object instances having a "#type" property of:
+// ["classC","classB","classA","classB","classA"]
+// which kind of sends a3ovg_util_fnc_getParentMethod into recursion hell.
+// Try to clean the "#type" array from left to right, discarding things we've
+// already seen on the way.
+
+private _typeArray = _object get "#type";
+private _cleanedTypeArray = [];
+_typeArray apply { _cleanedTypeArray pushBackUnique _x };
+
+if (_typeArray isNotEqualTo _cleanedTypeArray) then {
+    WARNING_4("%1(): cleaned #type array for object of class %2 (from=%3;to=%4)",QFUNC(new),str _className,_typeArray,_cleanedTypeArray);
+};
+
+_object set["#type", _cleanedTypeArray];
+
+_object;
+#endif

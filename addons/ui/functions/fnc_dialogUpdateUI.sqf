@@ -50,15 +50,15 @@ if (_queueUpdate) exitWith {
     GVAR(delayUpdateUI) = [diag_frameNo + 5, _this];
 };
 
-GVAR(delayUpdateUI) params["_frame","_args"];
+RETDEF(GVAR(delayUpdateUI),[ARR_2(0,_this)]) params["_frame","_args"];
 if (_frame > diag_frameNo) exitWith {
     [FUNC(dialogUpdateUI), []] call CBA_fnc_execNextFrame;
 };
+GVAR(delayUpdateUI) = nil;
 
 _isUiAvailable = _args select 0;
 private _hardLock = _args param[1, false, [true]];
 
-GVAR(delayUpdateUI) = nil;
 TRACE_2(QFUNC(dialogUpdateUI),_isUiAvailable,_hardLock);
 
 private _controls = _dialog getVariable QGVAR(controls);

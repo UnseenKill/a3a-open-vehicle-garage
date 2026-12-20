@@ -19,7 +19,7 @@ Example:
     (end example)
 
 Returns:
-    Nothing
+    <NUMBER> - CBA event id
 
 Environment:
     Client, Unscheduled
@@ -35,11 +35,12 @@ if !assert(params[
 ]) exitWith {};
 
 private _args = param[2, nil, [[]]];
-
-if !(isNil "_args") then {
-    uiNamespace getVariable QGVAR(events) pushBack[_event, [_event, _handler, _args] call CBA_fnc_addEventHandlerArgs];
+private _eventId = if !(isNil "_args") then {
+    [_event, _handler, _args] call CBA_fnc_addEventHandlerArgs;
 } else {
-    uiNamespace getVariable QGVAR(events) pushBack[_event, [_event, _handler] call CBA_fnc_addEventHandler];
+    [_event, _handler] call CBA_fnc_addEventHandler;
 };
 
-nil;
+uiNamespace getVariable QGVAR(events) pushBack[_event, _eventId];
+
+_eventId;
