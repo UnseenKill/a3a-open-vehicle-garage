@@ -8,19 +8,11 @@ class A3OVG_Config_Base {
 
     class Categories {
         class Base;
-        class Car;
-        class Default;
-        class Helicopter;
-        class Plane;
-        class Ship;
-        class Tank;
     };
 
     class Features;
 
     class Storage {
         class Adapter;
-        class Adapter_INIDBI2;
-        class Adapter_NS;
     };
 };
