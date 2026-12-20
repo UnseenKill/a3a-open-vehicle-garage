@@ -39,6 +39,10 @@ if !(isNil "_camera") then {
 private _vehicle = uiNamespace getVariable[QGVAR(previewVehicle), objNull];
 if !(isNull _vehicle) then {
     TRACE_1(QFUNC(dialogOnUnload),_vehicle);
+    attachedObjects _vehicle apply {
+        detach _x;
+        deleteVehicle _x;
+    };
     deleteVehicle _vehicle;
     uiNamespace setVariable[QGVAR(previewVehicle), nil];
 };

@@ -38,7 +38,7 @@ private _garage = _dialog getVariable QGVAR(garage);
         while { dialog } do { closeDialog 1 };
     };
 
-    [] call FUNC(dialogOnUpdateTOC);
+    [] call FUNC(dialogUpdateTOC);
     [false] call FUNC(dialogSetLoading);
 
     [{ ctrlSetFocus _this }, _dialog getVariable QGVAR(controls) get "treeView", 10] call CBA_fnc_execAfterNFrames;

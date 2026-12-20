@@ -49,13 +49,13 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
         params["_uuid","_vehicle"];
 
         private _request = createHashMapFromArray[
-            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
+            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual))],
             ["_vehicle", _vehicle]
         ];
 
         [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,triggerLocalEvent);
 
-        while { dialog } do { closeDialog 0 };
+        while { dialog } do { closeDialog 1 };
         [_request] call EFUNC(core,vehicleSelect);
     },
     [_uuid, _vehicle]

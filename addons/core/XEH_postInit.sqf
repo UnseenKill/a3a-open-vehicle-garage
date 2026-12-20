@@ -16,7 +16,7 @@ if !([] call FUNC(verifyConfig)) then {
 
 #ifndef __A3OVG_PRODUCTION__
 [A3OVG_EVENT_VEHICLE_PLACED_AFTER, {
-    params["_object", "_player"];
+    params["", "_object", "_player"];
     LOG_2("Vehicle placed event triggered; vehicle=%1, player=%2",typeOf _object,name _player);
 
     allCurators apply {
