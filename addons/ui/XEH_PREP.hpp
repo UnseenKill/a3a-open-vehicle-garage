@@ -10,7 +10,7 @@ PREP(dialogOnEventVehicleDataChanged);
 PREP(dialogOnEventVehicleSelectionChanged);
 PREP(dialogOnLoad);
 PREP(dialogOnUnload);
-PREP(dialogOnUpdateTOC);
+PREP(dialogUpdateTOC);
 PREP(dialogPopStatusMessage);
 PREP(dialogPushStatus);
 PREP(dialogRegisterMiniButtons);

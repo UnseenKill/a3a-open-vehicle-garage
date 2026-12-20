@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 #include "..\ui_define.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_ui_fnc_dialogOnUpdateTOC
+Function: a3ovg_ui_fnc_dialogUpdateTOC
 
 Description:
     Populate vehicle list after TOC update
@@ -19,7 +19,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogOnUpdateTOC),_dialog);
+A3OVG_UI_FUNCTION_PREAMBLE(QFUNC(dialogUpdateTOC),_dialog);
 
 private _toc = _dialog getVariable QGVAR(toc);
 
