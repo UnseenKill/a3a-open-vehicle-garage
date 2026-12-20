@@ -55,7 +55,7 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
 
         [A3OVG_EVENT_UI_VEHICLE_SELECTED_PLACEMENT, [_vehicle, _request]] call EFUNC(core,triggerLocalEvent);
 
-        while { dialog } do { closeDialog 0 };
+        while { dialog } do { closeDialog 1 };
         [_request] call EFUNC(core,vehicleSelect);
     },
     [_uuid, _vehicle]

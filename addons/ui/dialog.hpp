@@ -254,7 +254,7 @@ class GVAR(Dialog) {
                     x = QUOTE(UI_FULL_WIDTH - 4 * UI_GRID_W);
                     w = QUOTE(4 * UI_GRID_W);
                     h = QUOTE(UI_LINE_HEIGHT);
-                    action = "closeDialog 0";
+                    action = "closeDialog 1";
                 };
             };
         };
