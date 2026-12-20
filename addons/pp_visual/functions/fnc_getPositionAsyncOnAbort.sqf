@@ -38,6 +38,6 @@ if !assert(_params params[
 LOG_2("Placement of vehicle class %1 aborted; resetting mutex for UUID %2.",_vehicleClass,_uuid);
 [_uuid, objNull] remoteExec[QEFUNC(core,setMutex), 2];
 
-[A3OVG_EVENT_VEHICLE_PLACED_ABORT, [_request, _uuid, player]] call EFUNC(core,triggerLocalEvent);
+[A3OVG_EVENT_VEHICLE_PLACEMENT_ABORT, [_request, _uuid, player]] call EFUNC(core,triggerLocalEvent);
 
 nil;
