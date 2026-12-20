@@ -28,6 +28,10 @@ if (isNil "_vehicle") exitWith {};
 private _previewVehicle = uiNamespace getVariable[QGVAR(previewVehicle), objNull];
 
 if !isNull(_previewVehicle) then {
+    attachedObjects _previewVehicle apply {
+        detach _x;
+        deleteVehicle _x;
+    };
     deleteVehicle _previewVehicle;
     uiNamespace setVariable[QGVAR(previewVehicle), nil];
 };
