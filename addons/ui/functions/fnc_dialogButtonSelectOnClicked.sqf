@@ -49,7 +49,7 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
         params["_uuid","_vehicle"];
 
         private _request = createHashMapFromArray[
-            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual)), [""]],
+            ["_pp", QUOTE(DOUBLES(PREFIX,pp_visual))],
             ["_vehicle", _vehicle]
         ];
 
