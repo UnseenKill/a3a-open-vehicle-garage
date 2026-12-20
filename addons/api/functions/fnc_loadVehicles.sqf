@@ -42,7 +42,7 @@ private _responseKey = [] call CBA_fnc_createUUID;
 
 private _result = waitUntil[{
     !isNil { missionNamespace getVariable _responseKey }
-}, 10, 1];
+}, 10, 0.01];
 
 if (isNil "_result") throw format["request %1 timed out", _responseKey];
 
