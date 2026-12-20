@@ -14,6 +14,7 @@ class CfgFunctions {
             PATHTO_FNC(registerClassDefinition);
             PATHTO_FNC(setStoragePrefix);
             PATHTO_FNC(subscribeToUiEvent);
+            PATHTO_FNC(tieUiEventToEvent);
             PATHTO_FNC(userActionOpenGarageAdd);
             PATHTO_FNC(userActionOpenGarageRemove);
             PATHTO_FNC(userActionVehicleGarageAdd);
