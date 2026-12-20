@@ -31,10 +31,13 @@ if !assert(params[
 ]) exitWith {};
 
 if !assert(_params params[
-    ["_uuid", nil, [""]]
+    ["_uuid", nil, [""]],
+    ["_request", nil, [createHashMap]]
 ]) exitWith {};
 
 LOG_2("Placement of vehicle class %1 aborted; resetting mutex for UUID %2.",_vehicleClass,_uuid);
 [_uuid, objNull] remoteExec[QEFUNC(core,setMutex), 2];
+
+[A3OVG_EVENT_VEHICLE_PLACED_ABORT, [_request, _uuid, player]] call EFUNC(core,triggerLocalEvent);
 
 nil;
