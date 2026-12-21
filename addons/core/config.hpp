@@ -22,7 +22,10 @@ class A3OVG_CONFIG_CLASS_BASE {
             QCOND(alive __V,VehicleGarageDeniedDead),
             QCOND(locked __V <= 1,VehicleGarageDeniedLocked),
             QCOND(crew __V isEqualTo [],VehicleGarageDeniedCrewed),
-            QCOND(isNull attachedTo __V || {attachedTo __V isEqualTo (_this param[ARR_3(2,objNull,[objNull])])},VehicleGarageDeniedAttachedToSomething)
+            // Called "normally" (with args vehicle+player), we don't want the vehicle attached to anything
+            QCOND((count _this isNotEqualTo 2) || { isNull attachedTo __V },VehicleGarageDeniedAttachedToSomething),
+            // Called alternatively (with args vehicle+player+parentVehicle), we _want_ the vehicle attached to parentVehicle
+            QCOND((count _this isNotEqualTo 3) || { !isNull attachedTo __V && { attachedTo __V isEqualTo (_this select 2) } },VehicleGarageDeniedAttachedToSomething)
         };
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage

@@ -10,7 +10,7 @@ Parameters:
 
 Optional:
     1: _params - Optional parameters <ARRAY>
-    2: _canShowError - if a callback fails, whether to show immediately 
+    2: _canShowError - if a callback fails, whether to show immediately
         (default: false) <BOOL>
 
 Example:
@@ -49,7 +49,7 @@ if !assert(!isNil "_callbacks") exitWith {
 private _result = nil;
 
 try {
-    _callbacks findIf { 
+    _callbacks findIf {
         _result = _params call _x;
         !isNil "_result";
     };
