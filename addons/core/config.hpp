@@ -15,12 +15,14 @@ class A3OVG_CONFIG_CLASS_BASE {
         canIgnoreAttached = QUOTE(([ARR_3(QQUOTE(Chemlight_base),QQUOTE(IRStrobeBase),QQUOTE(ACE_IR_Strobe_Effect))] findIf {(_this select 0) isKindOf _x} != -1) || {throw false};nil);
 
         // (Bool [Object vehicle, Object player]) Whether players can store a vehicle in the garage
+
+        // (Bool [Object vehicle, Object player[, Object parentVehicle]]) Whether players can store a vehicle in the garage
         canVehicleGarage[] = {
             QCOND([ARR_3(QQUOTE(LandVehicle),QQUOTE(Ship),QQUOTE(Air))] findIf {__V isKindOf _x} != -1,VehicleGarageDeniedNotAVehicle),
             QCOND(alive __V,VehicleGarageDeniedDead),
             QCOND(locked __V <= 1,VehicleGarageDeniedLocked),
             QCOND(crew __V isEqualTo [],VehicleGarageDeniedCrewed),
-            QCOND(isNull attachedTo __V,VehicleGarageDeniedAttachedToSomething)
+            QCOND(isNull attachedTo __V || {attachedTo __V isEqualTo (_this param[ARR_3(2,objNull,[objNull])])},VehicleGarageDeniedAttachedToSomething)
         };
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage
