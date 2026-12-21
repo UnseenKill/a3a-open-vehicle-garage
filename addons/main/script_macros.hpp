@@ -19,10 +19,10 @@
 #define A3OVG_CONFIG_CLASS_BASE TRIPLES(PREFIX,Config,Base)
 #define A3OVG_CONFIG_CLASS DOUBLES(PREFIX,Config)
 
-#define A3OVG_DUMP_TRACE() (if true then { \
+#define A3OVG_DUMP_TRACE(function) (if true then { \
     private _xnn = 0; \
     private _xst = diag_stacktrace; \
-    diag_log text "--------------------------------------------------------"; \
+    diag_log text format["[%1]--------------------------------------------------------", function]; \
     diag_log text format["Stack trace (called @%1:%2):", __FILE__, __LINE__]; \
     reverse _xst; \
     _xst apply { \

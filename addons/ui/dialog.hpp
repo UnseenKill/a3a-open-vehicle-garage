@@ -122,6 +122,7 @@ class GVAR(Dialog) {
 
                     class Controls {
                         class PanelTitle: GVAR(RscTextTitle) {
+                            idc = IDC_RSCGARAGEDIALOG_TEXT_LEFT_PANEL_TITLE;
                             text = CSTRING(GarageDialog_PanelLeftTitle_Label);
                             w = QUOTE(8 * UI_GRID_W);
                             h = QUOTE(UI_GRID_H);

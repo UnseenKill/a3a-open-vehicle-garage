@@ -36,7 +36,7 @@ if !assert(params[
     ["_args", nil]
 ]) exitWith {};
 
-A3OVG_DUMP_TRACE();
+A3OVG_DUMP_TRACE(QFUNC(callParentMethod));
 
 private _types = +(_self get "#type");
 private _origTypes = +_types;
