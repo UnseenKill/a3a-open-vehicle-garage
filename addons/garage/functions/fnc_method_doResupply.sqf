@@ -47,9 +47,9 @@ if (_consumption < 0) exitWith {
 };
 
 private _isRealVehicle = (_vehicle isEqualType objNull);
-private _data = _vehicle get "_serialized";
+private _data = if (_isRealVehicle) then[{ nil }, { _vehicle get "_serialized" }];
 
-if (_vehicle isEqualType objNull) then {
+if (_isRealVehicle) then {
     _vehicle setOwner 2;
 };
 

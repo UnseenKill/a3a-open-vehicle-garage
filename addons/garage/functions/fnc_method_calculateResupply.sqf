@@ -49,7 +49,7 @@ _resupply apply {
         if (_vehicle isEqualTo false) then { continue };
         private _gauge = _vehicle call["getResupplyGauge", [_type]];
         if !assert(_gauge isNotEqualTo false) then { continue };
-        _gauge params [["_current", 0], ["_max", 0], ["_vanilla", true]];
+        _gauge params[["_current", 0], ["_max", 0], ["_vanilla", true]];
 
         _totalCurrent = _totalCurrent + _current;
         _totalMax = _totalMax + _max;

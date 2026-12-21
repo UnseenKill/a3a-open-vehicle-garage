@@ -14,7 +14,7 @@ Example:
     (begin example)
     private _gauge = _vehicle call["getResupplyGauge", [A3OVG_RESUPPLY_AMMO]];
 
-    _gauge params [["_current", 0], ["_max", 0], ["_isVanilla", true]];
+    _gauge params[["_current", 0], ["_max", 0], ["_isVanilla", true]];
     (end example)
 
 Returns:
