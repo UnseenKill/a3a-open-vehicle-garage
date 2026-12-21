@@ -20,7 +20,7 @@ class A3OVG_CONFIG_CLASS_BASE {
             QCOND(alive __V,VehicleGarageDeniedDead),
             QCOND(locked __V <= 1,VehicleGarageDeniedLocked),
             QCOND(crew __V isEqualTo [],VehicleGarageDeniedCrewed),
-            QCOND(isNull attachedTo __V,VehicleGarageDeniedAttachedToSomething)
+            QCOND(isNull attachedTo __V || {attachedTo __V isEqualTo (_this param[ARR_3(2,objNull,[objNull])])},VehicleGarageDeniedAttachedToSomething)
         };
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage

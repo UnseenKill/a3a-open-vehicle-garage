@@ -40,7 +40,7 @@ private _attached = attachedObjects _vehicle select {
 };
 
 private _index = _attached findIf {
-    !isNil { ["canVehicleGarage", [_x, _player]] call EFUNC(core,runCallbackVerbose) };
+    !isNil { ["canVehicleGarage", [_x, _player, _vehicle]] call EFUNC(core,runCallbackVerbose) };
 };
 
 if (_index != -1) exitWith {
