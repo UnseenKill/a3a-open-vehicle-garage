@@ -26,12 +26,7 @@ Returns:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-// Avoid RPT spam and don't log "can*" callbacks
-#ifdef DEBUG_MODE_FULL
-if (_this isNotEqualTo [] && {_this select 0 isEqualType "" && {toLowerANSI(_this select 0) find "can" != 0}}) then {
-    TRACE_1(QFUNC(runCallback),_this);
-};
-#endif
+TRACE_1(QFUNC(runCallback),_this);
 
 if !assert(params[
     ["_name", nil, [""]]
