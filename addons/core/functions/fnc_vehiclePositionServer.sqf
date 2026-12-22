@@ -35,10 +35,11 @@ private _vehicle = _positionProvider call["getVehicle", []];
 private _position = _positionProvider call["getPosition", []];
 private _request = _positionProvider call["getRequest", []];
 private _vectorDirAndUp = _positionProvider call["getVectorDirAndUp", []];
+private _className = _vehicle call["getClassName", []];
 
-LOG_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
+LOG_2("Received vehicle position request; type=%1, position=%2",_className,_position);
 
-private _object = (_vehicle get "_className") createVehicle[0,0,1000];
+private _object = _className createVehicle[0,0,1000];
 private _pylonMagazines = _request get "pylons";
 
 try {
@@ -56,7 +57,7 @@ try {
         deleteVehicle _object;
     };
 
-    ERROR_2("Failed to create vehicle of type %1: %2",_vehicle get "_className",_exception);
+    ERROR_2("Failed to create vehicle of type %1: %2",_className,_exception);
 };
 
 [_vehicle call["getUUID", []], objNull] call FUNC(setMutex);

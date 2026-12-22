@@ -98,6 +98,13 @@ createHashMapFromArray[
     METHOD_DEFINE(delete),
 
     /**
+     * getCanShowPlates() -> Boolean
+     *
+     * Check if the vehicle can show license plates.
+     */
+    METHOD_DEFINE_GETTER(getCanShowPlates,_canShowPlates),
+
+    /**
      * getCategory() -> Hashmap
      *
      * Get vehicle category metadata.

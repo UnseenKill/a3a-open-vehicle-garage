@@ -89,7 +89,7 @@ private["_gauge"];
 
 _items pushBack [LLSTRING(GarageDialog_PreviewDynamic_Inventory_Label), localize([LSTRING(GarageDialog_PreviewDynamic_InventorySaved_Text), LSTRING(GarageDialog_PreviewDynamic_InventoryEmpty_Text)] select([] isEqualTo(flatten(values(_data get "inventory")))))];
 
-if (_vehicle get "_canShowPlates") then {
+if (_vehicle call["getCanShowPlates", []]) then {
     if ((!isNil { _data get "misc" }) && { false isNotEqualTo(_data get "misc" get "plate") }) then {
         private _plate = _data get "misc" get "plate";
         if (_plate isEqualTo "") then {

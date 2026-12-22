@@ -38,7 +38,7 @@ _dialog setVariable[QGVAR(pylonMagazines), nil];
 private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 
-private _aircraft = _vehicle get "_className";
+private _aircraft = _vehicle call["getClassName", []];
 
 if !(_aircraft isKindOf "Air") exitWith {};
 
