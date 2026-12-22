@@ -100,29 +100,31 @@ if (_vehicle get "_canShowPlates") then {
     };
 };
 
-if (_data get "cargo" get "repair" get "cargo" > 0) then {
-    _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RepairCapacity_Label), PERCENT(_data get "cargo" get "repair" get "cargo")];
+private _resupply = _data get "resupply";
+
+if (_resupply get A3OVG_RESUPPLY_REPAIR get "cargo" > 0) then {
+    _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RepairCapacity_Label), PERCENT(_resupply get A3OVG_RESUPPLY_REPAIR get "cargo")];
 };
 
-if (_data get "cargo" get "rearm" get "aceMax" > 0) then {
+if ("aceMax" in (_resupply get A3OVG_RESUPPLY_AMMO) && {(_resupply get A3OVG_RESUPPLY_AMMO get "aceMax") > 0}) then {
     _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RearmCapacity_Label), format["%1 of %2 (%3)",
-        _data get "cargo" get "rearm" get "aceCurrent",
-        _data get "cargo" get "rearm" get "aceMax",
-        PERCENT((_data get "cargo" get "rearm" get "aceCurrent") / (_data get "cargo" get "rearm" get "aceMax"))]];
+        _resupply get A3OVG_RESUPPLY_AMMO get "aceCurrent",
+        _resupply get A3OVG_RESUPPLY_AMMO get "aceMax",
+        PERCENT((_resupply get A3OVG_RESUPPLY_AMMO get "aceCurrent") / (_resupply get A3OVG_RESUPPLY_AMMO get "aceMax"))]];
 } else {
-    if (_data get "cargo" get "rearm" get "cargo" > 0) then {
-        _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RearmCapacity_Label), PERCENT(_data get "cargo" get "rearm" get "cargo")];
+    if (_resupply get A3OVG_RESUPPLY_AMMO get "cargo" > 0) then {
+        _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RearmCapacity_Label), PERCENT(_resupply get A3OVG_RESUPPLY_AMMO get "cargo")];
     };
 };
 
-if (_data get "cargo" get "refuel" get "aceMax" > 0) then {
+if ("aceMax" in (_resupply get A3OVG_RESUPPLY_FUEL) && {(_resupply get A3OVG_RESUPPLY_FUEL get "aceMax") > 0}) then {
     _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RefuelCapacity_Label), format["%1l of %2l (%3)",
-        _data get "cargo" get "refuel" get "aceCurrent",
-        _data get "cargo" get "refuel" get "aceMax",
-        PERCENT((_data get "cargo" get "refuel" get "aceCurrent") / (_data get "cargo" get "refuel" get "aceMax"))]];
+        _resupply get A3OVG_RESUPPLY_FUEL get "aceCurrent",
+        _resupply get A3OVG_RESUPPLY_FUEL get "aceMax",
+        PERCENT((_resupply get A3OVG_RESUPPLY_FUEL get "aceCurrent") / (_resupply get A3OVG_RESUPPLY_FUEL get "aceMax"))]];
 } else {
-    if (_data get "cargo" get "refuel" get "cargo" > 0) then {
-        _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RefuelCapacity_Label), PERCENT(_data get "cargo" get "refuel" get "cargo")];
+    if (_resupply get A3OVG_RESUPPLY_FUEL get "cargo" > 0) then {
+        _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RefuelCapacity_Label), PERCENT(_resupply get A3OVG_RESUPPLY_FUEL get "cargo")];
     };
 };
 
