@@ -21,7 +21,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_2(QFUNC(resupplyObject),_vehicle,_type);
+TRACE_1(QFUNC(resupplyObject),_this);
 
 if !assert(params[
     ["_vehicle", nil, [objNull]],
