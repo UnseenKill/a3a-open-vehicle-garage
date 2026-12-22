@@ -6,7 +6,7 @@ Description:
     Perform resupply on the given vehicle.
 
 Parameters:
-    0: _stock - resupply stock hashmap <HASHMAP>
+    0: _stock - resupply stock hashmap (from: getSupply) <HASHMAP>
     1: _type - resupply type <STRING>
     2: _updates - hashmap w/ UUIDs of changed vehicles <HASHMAP>
     3: _vehicle - vehicle to resupply <VEHICLE,OBJECT>
@@ -35,27 +35,23 @@ if !assert(params[
 TRACE_2(QFUNC(method_doResupply),_stock,_type);
 A3OVG_GET_CONFIG(_config);
 
-private _consumption = if (_stock get "vanilla") then {
-    [_config >> "Garage" >> "Resupply" >> "VanillaConsumption" >> _type, "NUMBER", -1] call CBA_fnc_getConfigEntry;
-} else {
-    -1;
-};
-
-if (_consumption < 0) exitWith {
-    WARNING_2("Cannot resupply vehicle %1: unknown consumption for type %2",_vehicle,_type);
-    false;
-};
-
 private _isRealVehicle = (_vehicle isEqualType objNull);
-private _data = if (_isRealVehicle) then[{ nil }, { _vehicle get "_serialized" }];
+private _data = nil;
+private _rawConsumption = nil;
+
+if !(_isRealVehicle) then {
+    _data = _vehicle get "_serialized";
+};
 
 TRACE_2(QFUNC(method_doResupply),_isRealVehicle,_vehicle);
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
         if (_isRealVehicle) then {
+            _rawConsumption = 1 - fuel _vehicle;
             [_vehicle, 1] remoteExecCall["setFuel", _vehicle];
         } else {
+            _rawConsumption = 1 - (_data get "fuel" get "fuel");
             _data get "fuel" set["fuel", 1];
         };
     };
