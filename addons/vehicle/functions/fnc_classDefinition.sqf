@@ -231,11 +231,18 @@ createHashMapFromArray[
     METHOD_DEFINE(restoreWeaponry),
 
     /**
-     * resupply(String type) -> Nothing
+     * resupply(String type[, Number fuel]) -> Nothing
      *
-     * Resupply the serialized vehicle data of the given type.
+     * Resupply the serialized vehicle data of the given type. Fuel is set to the given level, 0 to 1.
      */
     METHOD_DEFINE(resupply),
+
+    /**
+     * drawResupply(String type, Boolean vanilla, Number amount) -> Number
+     *
+     * Draw up to the given amount from the resupply stock of this vehicle. Returns the amount drawn.
+     */
+    METHOD_DEFINE(drawResupply),
 
     /**
      * saveProperties() -> Nothing

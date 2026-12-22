@@ -9,6 +9,7 @@ Parameters:
     0: _type - Resupply type <STRING>
 
 Optional:
+    1: _fuel - Fuel level to set, 0 to 1 <NUMBER> (default: 1)
 
 Returns:
     Nothing
@@ -25,11 +26,12 @@ if !assert(params[
     ["_type", nil, [""]]
 ]) exitWith {};
 
+private _fuel = param[1, 1, [0]];
 private _data = _self get "_serialized";
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
-        _data get "fuel" set["fuel", 1];
+        _data get "fuel" set["fuel", _fuel];
     };
 
     case A3OVG_RESUPPLY_REPAIR: {

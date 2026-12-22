@@ -14,7 +14,7 @@ Example:
     (begin example)
     private _gauge = _vehicle call["getResupplyGauge", [A3OVG_RESUPPLY_AMMO]];
 
-    _gauge params [["_current", 0], ["_max", 0], ["_isVanilla", true]];
+    _gauge params[["_current", 0], ["_max", 0], ["_isVanilla", true]];
     (end example)
 
 Returns:
@@ -37,27 +37,27 @@ if !assert(params[
 if !(_self call["hasResupplyCapability", [_supplyType]]) exitWith { false };
 
 private _serialized = _self get "_serialized";
-private _resupplyData = _serialized get "cargo";
+private _resupplyData = _serialized get "resupply";
 
 switch _supplyType do {
     case A3OVG_RESUPPLY_AMMO: {
-        if (_resupplyData get "rearm" get "aceCurrent" isNotEqualTo -1) then {
-            [_resupplyData get "rearm" get "aceCurrent", _resupplyData get "rearm" get "aceMax", false];
+        if ("aceCurrent" in (_resupplyData get A3OVG_RESUPPLY_AMMO)) then {
+            [_resupplyData get A3OVG_RESUPPLY_AMMO get "aceCurrent", _resupplyData get A3OVG_RESUPPLY_AMMO get "aceMax", false];
         } else {
-            [_resupplyData get "rearm" get "cargo", 1, true];
+            [_resupplyData get A3OVG_RESUPPLY_AMMO get "cargo", 1, true];
         };
     };
 
     case A3OVG_RESUPPLY_FUEL: {
-        if (_resupplyData get "refuel" get "aceCurrent" isNotEqualTo -1) then {
-            [_resupplyData get "refuel" get "aceCurrent", _resupplyData get "refuel" get "aceMax", false];
+        if ("aceCurrent" in (_resupplyData get A3OVG_RESUPPLY_FUEL)) then {
+            [_resupplyData get A3OVG_RESUPPLY_FUEL get "aceCurrent", _resupplyData get A3OVG_RESUPPLY_FUEL get "aceMax", false];
         } else {
-            [_resupplyData get "refuel" get "cargo", 1, true];
+            [_resupplyData get A3OVG_RESUPPLY_FUEL get "cargo", 1, true];
         };
     };
 
     case A3OVG_RESUPPLY_REPAIR: {
-        [_resupplyData get "repair" get "cargo", 1, true];
+        [_resupplyData get A3OVG_RESUPPLY_REPAIR get "cargo", 1, true];
     };
 
     default {

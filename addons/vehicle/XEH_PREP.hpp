@@ -22,6 +22,7 @@ PREP_METHOD(CTOR);
 PREP_METHOD(canLock);
 PREP_METHOD(canUnlock);
 PREP_METHOD(delete);
+PREP_METHOD(drawResupply);
 PREP_METHOD(isLocked);
 PREP_METHOD(createUUID);
 PREP_METHOD(getCategory);

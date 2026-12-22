@@ -34,17 +34,16 @@ if !assert(!isNull _vehicle) exitWith {};
     }; \
 }
 
-RESTORE_CARGO(QUOTE(rearm),setAmmoCargo);
-RESTORE_CARGO(QUOTE(refuel),setFuelCargo);
-RESTORE_CARGO(QUOTE(repair),setRepairCargo);
-#undef RESTORE_CARGO
+RESTORE_CARGO(A3OVG_RESUPPLY_AMMO,setAmmoCargo);
+RESTORE_CARGO(A3OVG_RESUPPLY_FUEL,setFuelCargo);
+RESTORE_CARGO(A3OVG_RESUPPLY_REPAIR,setRepairCargo);
 
 if (A3OVG_HAVE_ACE()) then {
-    if (_data get "rearm" get "aceCurrent" isNotEqualTo -1) then {
-        [_vehicle, _data get "rearm" get "aceCurrent"] call ace_rearm_fnc_setSupplyCount;
+    if (_data get A3OVG_RESUPPLY_AMMO get "aceCurrent" isNotEqualTo -1) then {
+        [_vehicle, _data get A3OVG_RESUPPLY_AMMO get "aceCurrent"] call ace_rearm_fnc_setSupplyCount;
     };
-    if (_data get "refuel" get "aceCurrent" isNotEqualTo -1) then {
-        _vehicle setVariable["ace_refuel_currentFuelCargo", _data get "refuel" get "aceCurrent", true];
+    if (_data get A3OVG_RESUPPLY_FUEL get "aceCurrent" isNotEqualTo -1) then {
+        _vehicle setVariable["ace_refuel_currentFuelCargo", _data get A3OVG_RESUPPLY_FUEL get "aceCurrent", true];
     };
 };
 

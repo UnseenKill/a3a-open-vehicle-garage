@@ -24,32 +24,32 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(method_hasResupplyCapability);
+METHOD_PREAMBLE(hasResupplyCapability);
 
 if !assert(params[
     ["_resupplyType", nil, [""]]
 ]) exitWith { false };
 
 private _serialized = _self get "_serialized";
-private _resupplyData = _serialized get "cargo";
+private _resupplyData = _serialized get "resupply";
 
 switch _resupplyType do {
     case A3OVG_RESUPPLY_AMMO: {
         if A3OVG_HAVE_ACE() then {
-            (-1 isNotEqualTo(_resupplyData get "rearm" get "aceCurrent"));
+            (-1 isNotEqualTo(_resupplyData get A3OVG_RESUPPLY_AMMO get "aceCurrent"));
         } else {
-            (-1 isNotEqualTo(_resupplyData get "rearm" get "cargo"));
+            (-1 isNotEqualTo(_resupplyData get A3OVG_RESUPPLY_AMMO get "cargo"));
         };
     };
     case A3OVG_RESUPPLY_FUEL: {
         if A3OVG_HAVE_ACE() then {
-            (-1 isNotEqualTo(_resupplyData get "refuel" get "aceCurrent"));
+            (-1 isNotEqualTo(_resupplyData get A3OVG_RESUPPLY_FUEL get "aceCurrent"));
         } else {
-            (-1 isNotEqualTo(_resupplyData get "refuel" get "cargo"));
+            (-1 isNotEqualTo(_resupplyData get A3OVG_RESUPPLY_FUEL get "cargo"));
         };
     };
     case A3OVG_RESUPPLY_REPAIR: {
-        (-1 isNotEqualTo(_resupplyData get "repair" get "cargo"));
+        (-1 isNotEqualTo(_resupplyData get A3OVG_RESUPPLY_REPAIR get "cargo"));
     };
     default {
         ERROR_1("unknown resupply type: %1",_resupplyType);

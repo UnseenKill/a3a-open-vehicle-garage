@@ -3,13 +3,14 @@
 Function: a3ovg_vehicle_fnc_resupplyObject
 
 Description:
-    Resupply a live vehicle object of the given type.
+    Resupply a live vehicle object of the given type. Changes are sent to the owner.
 
 Parameters:
     0: _vehicle - Vehicle object <OBJECT>
     1: _type - Resupply type <STRING>
 
 Optional:
+    2: _fuel - Fuel level to set, 0 to 1 <NUMBER> (default: 1)
 
 Returns:
     Nothing
@@ -27,15 +28,15 @@ if !assert(params[
     ["_type", nil, [""]]
 ]) exitWith {};
 
-_vehicle setOwner 2;
+private _fuel = param[2, 1, [0]];
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
-        _vehicle setFuel 1;
+        [_vehicle, _fuel] remoteExecCall["setFuel", _vehicle];
     };
 
     case A3OVG_RESUPPLY_REPAIR: {
-        _vehicle setDamage 0;
+        [_vehicle, 0] remoteExecCall["setDamage", _vehicle];
     };
 
     case A3OVG_RESUPPLY_AMMO: {
