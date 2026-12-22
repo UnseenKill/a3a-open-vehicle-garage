@@ -22,7 +22,7 @@ Author:
 ---------------------------------------------------------------------------- */
 createHashMapFromArray[
     ["#type", QADDON],
-    ["#flags", ["sealead", "unscheduled"]],
+    ["#flags", ["sealed", "unscheduled"]],
 
     // Properties
 
