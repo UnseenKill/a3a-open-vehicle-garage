@@ -97,7 +97,7 @@ createHashMapFromArray[
     METHOD_DEFINE(count),
 
     /**
-     * doResupply(Hashmap stock, String type, Vehicle vehicle) -> Bool
+     * doResupply(Hashmap stock, String type, Hashmap updates, Vehicle vehicle) -> Bool
      *
      * Perform resupply on the given vehicle.
      */

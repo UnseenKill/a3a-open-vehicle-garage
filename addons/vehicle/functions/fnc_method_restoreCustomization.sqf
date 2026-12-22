@@ -28,6 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-([_vehicle] + _data) call BIS_fnc_initVehicle;
+call FUNC(restoreCustomization);
 
 nil;

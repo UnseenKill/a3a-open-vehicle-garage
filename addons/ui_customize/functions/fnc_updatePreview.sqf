@@ -36,7 +36,7 @@ if !isNull(_previewVehicle) then {
     uiNamespace setVariable[QGVAR(previewVehicle), nil];
 };
 
-private _data = _vehicle get "_serialized";
+private _data = _vehicle call["getSerialized", []];
 
 if !assert((!isNil "_data") && { _data isEqualType createHashMap}) exitWith {};
 

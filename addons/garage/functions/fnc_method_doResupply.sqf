@@ -46,62 +46,10 @@ if (_consumption < 0) exitWith {
     false;
 };
 
-private _isRealVehicle = (_vehicle isEqualType objNull);
-private _data = _vehicle get "_serialized";
-
 if (_vehicle isEqualType objNull) then {
-    _vehicle setOwner 2;
-};
-
-TRACE_2(QFUNC(method_doResupply),_isRealVehicle,_vehicle);
-
-switch _type do {
-    case A3OVG_RESUPPLY_FUEL: {
-        if (_isRealVehicle) then {
-            _vehicle setFuel 1;
-        } else {
-            _data get "fuel" set["fuel", 1];
-        };
-    };
-
-    case A3OVG_RESUPPLY_REPAIR: {
-        if (_isRealVehicle) then {
-            _vehicle setDamage 0;
-        } else {
-            _data get "damage" set["damage", 0];
-            _data get "damage" get "hitPoints" set[2, _data get "damage" get "hitPoints" select 2 apply { 0 }];
-        };
-    };
-
-    case A3OVG_RESUPPLY_AMMO: {
-        private _loadout = if (_isRealVehicle) then {
-            [magazinesAllTurrets _vehicle, getAllPylonsInfo _vehicle];
-        } else {
-            [_data get "weaponry" get "magazines", _data get "weaponry" get "pylons"];
-        };
-
-        _loadout params["_magazines","_pylons"];
-
-        {
-            _x params["_className","","_count"];
-            _magazines select _foreachIndex set[2, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
-        } forEach _magazines;
-
-        {
-            _x params["","","","_className","_count"];
-            _pylons select _foreachIndex set[4, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
-        } forEach _pylons;
-
-        if (_isRealVehicle) then {
-            [_vehicle, createHashMapFromArray[
-                ["magazines", _magazines],
-                ["pylons", _pylons]
-            ]] call EFUNC(vehicle,restoreWeaponry);
-        };
-    };
-};
-
-if !(_isRealVehicle) then {
+    [_vehicle, _type] call EFUNC(vehicle,resupplyObject);
+} else {
+    _vehicle call["resupply", [_type]];
     _updates set[_vehicle call["getUUID", []], _vehicle];
 };
 

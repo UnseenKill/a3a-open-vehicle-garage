@@ -50,6 +50,10 @@ createHashMapFromArray[
     ["_vehicle", nil],
 
     // Methods
+    //
+    // Methods that persist (write, saveProperties, delete) run on the server only.
+    // Clients call the free functions EFUNC(vehicle,write), EFUNC(vehicle,saveProperties)
+    // and EFUNC(vehicle,delete), which route the request to the server.
 
     /**
      * CTOR(Object vehicle[, String uuid]) -> Nothing
@@ -129,6 +133,13 @@ createHashMapFromArray[
     METHOD_DEFINE(getResupplyGauge),
 
     /**
+     * getSerialized() -> HashMap
+     *
+     * Get a deep copy of the serialized vehicle data. Changes to the copy do not persist.
+     */
+    METHOD_DEFINE(getSerialized),
+
+    /**
      * getStateGauge(String supplyType) -> Number
      *
      * Get vehicle state gauge information (ammo/fuel/damage) [0-1].
@@ -185,7 +196,7 @@ createHashMapFromArray[
     METHOD_DEFINE(restoreDamage),
 
     /**
-     * restoreFuel(Object vehicle, Number data) -> Nothing
+     * restoreFuel(Object vehicle, HashMap data) -> Nothing
      *
      * Restore vehicle fuel from serialized data.
      */
@@ -218,6 +229,13 @@ createHashMapFromArray[
      * Restore vehicle weaponry from serialized data.
      */
     METHOD_DEFINE(restoreWeaponry),
+
+    /**
+     * resupply(String type) -> Nothing
+     *
+     * Resupply the serialized vehicle data of the given type.
+     */
+    METHOD_DEFINE(resupply),
 
     /**
      * saveProperties() -> Nothing
@@ -295,6 +313,13 @@ createHashMapFromArray[
      * Set the display name of the vehicle.
      */
     METHOD_DEFINE_SETTER(setDisplayName,_displayName),
+
+    /**
+     * setCustomization(Array customization) -> Nothing
+     *
+     * Set the customization of the serialized vehicle data. Persisting is up to the caller.
+     */
+    METHOD_DEFINE(setCustomization),
 
     /**
      * setFaction(Side faction) -> Nothing

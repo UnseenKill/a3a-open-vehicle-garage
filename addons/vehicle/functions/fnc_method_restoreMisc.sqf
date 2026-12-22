@@ -27,13 +27,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-// Backwards compatibility: allow _data to be nil
-private _data = param[1, nil, [createHashMap]];
-
-if (isNil "_data") exitWith {};
-
-if (false isNotEqualTo(_data get "plate")) then {
-    _vehicle setPlateNumber(_data get "plate");
-};
+call FUNC(restoreMisc);
 
 nil;

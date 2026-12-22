@@ -55,7 +55,7 @@ if (isNil "_vehicle") exitWith {
     _ctrl ctrlSetText format["Vehicle UUID %1 is still being loaded...", _uuid];
 };
 
-private _data = _vehicle get "_serialized";
+private _data = _vehicle call["getSerialized", []];
 
 if !assert((!isNil "_data") && { _data isEqualType createHashMap}) exitWith {};
 
