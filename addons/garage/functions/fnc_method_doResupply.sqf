@@ -49,16 +49,12 @@ if (_consumption < 0) exitWith {
 private _isRealVehicle = (_vehicle isEqualType objNull);
 private _data = if (_isRealVehicle) then[{ nil }, { _vehicle get "_serialized" }];
 
-if (_isRealVehicle) then {
-    _vehicle setOwner 2;
-};
-
 TRACE_2(QFUNC(method_doResupply),_isRealVehicle,_vehicle);
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
         if (_isRealVehicle) then {
-            _vehicle setFuel 1;
+            [_vehicle, 1] remoteExecCall["setFuel", _vehicle];
         } else {
             _data get "fuel" set["fuel", 1];
         };
@@ -66,7 +62,7 @@ switch _type do {
 
     case A3OVG_RESUPPLY_REPAIR: {
         if (_isRealVehicle) then {
-            _vehicle setDamage 0;
+            [_vehicle, 0] remoteExecCall["setDamage", _vehicle];
         } else {
             _data get "damage" set["damage", 0];
             _data get "damage" get "hitPoints" set[2, _data get "damage" get "hitPoints" select 2 apply { 0 }];
