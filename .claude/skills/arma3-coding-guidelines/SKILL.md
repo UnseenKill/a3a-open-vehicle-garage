@@ -176,6 +176,27 @@ down in a comma separated list of its scope ("Client", or "Server", or
 "Client/Server" for scope-agnostic functions) and the environment
 ("Unscheduled", i.e.: no `sleep`; "Scheduled", suspension allowed).
 
+## Parameter selection
+
+Functions MUST extract their parameters using [`params`][biki-params].
+
+> **Do:**
+> ```sqf
+> params[
+>    ["_var1", nil, [objNull]],
+>    ["_var2", nil, [""]]
+> ];
+> ```
+>
+> **Don't:**
+> ```sqf
+> // Ugh
+> private _var1 = _this select 0;
+> private _var2 = _this select 1;
+> // Nooooooo, god, noooooo
+> _target = [_this, 0, objNull, [objNull,[]], [2,3]] call BIS_fnc_param;
+> ```
+
 ## Parameter validation
 
 A function MUST validate its parameters.
@@ -219,6 +240,33 @@ may have failed validation.
 You MUST NOT use parameter tracing for conditional callbacks that are called
 once every frame; e.g. the condition argument to [`addAction`][biki-addAction]
 MUST NOT have a parameter trace.
+
+> [!NOTE]
+> When asserting the return value of [`params`][biki-params], you cannot make
+> use of optional parameters. Assigning a default value will not work; thus,
+> the second element in a parameter array MUST be `nil`.
+
+## Parameter obligation
+
+Functions taking optional parameters MUST extract those using
+[`param`][biki-param].
+
+> **Do:**
+> ```sqf
+> // Obligatory parameters
+> if !assert(params[
+>    ["_var1", nil, [objNull]],
+>    ["_var2", nil, [""]]
+> ]) exitWith {};
+>
+> // Third parameter is _optional_
+> private _var3 = param[2, nil, [true]];
+> ```
+>
+> **Don't:**
+> ```sqf
+> private _var3 = if (count _this > 2) then { _this select 2 } else { true };
+> ```
 
 # Code conventions
 
@@ -707,6 +755,8 @@ unwanted special behaviors of `BIS_fnc_*` scripts, they SHALL be used.
 [biki-assert]: https://community.bistudio.com/wiki/assert
 [biki-bis_fnc_getcfgdata]: https://community.bistudio.com/wiki/BIS_fnc_getCfgData
 [biki-bis_fnc_getcfgdataarray]: https://community.bistudio.com/wiki/BIS_fnc_getCfgDataArray
+[biki-param]: https://community.bistudio.com/wiki/param
+[biki-params]: https://community.bistudio.com/wiki/params
 [editor-config]: https://editorconfig.org/#overview
 [rfc2119]: https://datatracker.ietf.org/doc/html/rfc2119
 [wiki-k_n_r]: https://en.wikipedia.org/wiki/Indentation_style#K&R
