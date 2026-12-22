@@ -8,7 +8,7 @@ Description:
 Parameters:
     0: _vehicle - Placed vehicle object <OBJECT>
     1: _params - Additional callback parameters <ARRAY>
-        [0] - _pp - Placement provider object <HASHMAP>
+        [0] - _positionProvider - Placement provider object <HASHMAP>
 
 Optional:
 
@@ -31,11 +31,11 @@ if !assert(params[
 ]) exitWith {};
 
 if !assert(_params params[
-    ["_pp", nil, [createHashMap]]
+    ["_positionProvider", nil, [createHashMap]]
 ]) exitWith {};
 
-_pp call["hydrateVehicle", [_vehicle]];
+_positionProvider call["hydrateVehicle", [_vehicle]];
 
-[A3OVG_EVENT_VEHICLE_PLACEMENT_START, [_pp call["getRequest", []], _vehicle, player]] call EFUNC(core,triggerLocalEvent);
+[A3OVG_EVENT_VEHICLE_PLACEMENT_START, [_positionProvider call["getRequest", []], _vehicle, player]] call EFUNC(core,triggerLocalEvent);
 
 nil;

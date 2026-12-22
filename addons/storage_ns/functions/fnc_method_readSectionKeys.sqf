@@ -25,6 +25,6 @@ if !assert(params[
     ["_section", nil, [""]]
 ]) exitWith {[]};
 
-private _s = _self call["getStorage", []];
-if !(_section in _s) exitWith {[]};
-keys(_s get _section);
+private _storageData = _self call["getStorage", []];
+if !(_section in _storageData) exitWith {[]};
+keys(_storageData get _section);

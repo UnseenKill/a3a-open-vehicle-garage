@@ -204,12 +204,12 @@ GVAR(eachFrameEH_Preview) = addMissionEventHandler["EachFrame", {
         _marker setMarkerBrushLocal "FDiagonal";
 
         private _index = _vicinity findIf {
-            private _bb = 0 boundingBoxReal _x;
-            _bb set[0, _x modelToWorld(_bb select 0)];
-            _bb set[1, _x modelToWorld(_bb select 1)];
+            private _boundingBox = 0 boundingBoxReal _x;
+            _boundingBox set[0, _x modelToWorld(_boundingBox select 0)];
+            _boundingBox set[1, _x modelToWorld(_boundingBox select 1)];
 
-            private _markerCenter = ((_bb select 0) vectorAdd(_bb select 1)) vectorMultiply 0.5;
-            private _markerDimensions = (_bb select 1) vectorAdd((_bb select 0) vectorMultiply -1) vectorMultiply 0.5;
+            private _markerCenter = ((_boundingBox select 0) vectorAdd(_boundingBox select 1)) vectorMultiply 0.5;
+            private _markerDimensions = (_boundingBox select 1) vectorAdd((_boundingBox select 0) vectorMultiply -1) vectorMultiply 0.5;
 
             _marker setMarkerDirLocal getDir _x;
             _marker setMarkerPosLocal _markerCenter;
@@ -326,19 +326,19 @@ GVAR(eachFrameEH_Debug) = addMissionEventHandler["EachFrame", {
         //       0(0,0;0,1;0,2)  A                  B        1(1,0;0,1;0,2)
 
         private _vehicle = _x;
-        private _bb = _vehicle getVariable QGVAR(bbRelative);
+        private _boundingBox = _vehicle getVariable QGVAR(bbRelative);
         private _lines = [];
         private _bounds = [];
 
-        _bounds pushBack[_bb select 0 select 0, _bb select 0 select 1, _bb select 0 select 2]; // Min X,Y
-        _bounds pushBack[_bb select 1 select 0, _bb select 0 select 1, _bb select 0 select 2]; // Max X, Min Y
-        _bounds pushBack[_bb select 1 select 0, _bb select 1 select 1, _bb select 0 select 2]; // Max X,Y
-        _bounds pushBack[_bb select 0 select 0, _bb select 1 select 1, _bb select 0 select 2]; // Min X, Max Y
+        _bounds pushBack[_boundingBox select 0 select 0, _boundingBox select 0 select 1, _boundingBox select 0 select 2]; // Min X,Y
+        _bounds pushBack[_boundingBox select 1 select 0, _boundingBox select 0 select 1, _boundingBox select 0 select 2]; // Max X, Min Y
+        _bounds pushBack[_boundingBox select 1 select 0, _boundingBox select 1 select 1, _boundingBox select 0 select 2]; // Max X,Y
+        _bounds pushBack[_boundingBox select 0 select 0, _boundingBox select 1 select 1, _boundingBox select 0 select 2]; // Min X, Max Y
 
-        _bounds pushBack[_bb select 0 select 0, _bb select 0 select 1, _bb select 1 select 2]; // Min X,Y
-        _bounds pushBack[_bb select 1 select 0, _bb select 0 select 1, _bb select 1 select 2]; // Max X, Min Y
-        _bounds pushBack[_bb select 1 select 0, _bb select 1 select 1, _bb select 1 select 2]; // Max X,Y
-        _bounds pushBack[_bb select 0 select 0, _bb select 1 select 1, _bb select 1 select 2]; // Min X, Max Y
+        _bounds pushBack[_boundingBox select 0 select 0, _boundingBox select 0 select 1, _boundingBox select 1 select 2]; // Min X,Y
+        _bounds pushBack[_boundingBox select 1 select 0, _boundingBox select 0 select 1, _boundingBox select 1 select 2]; // Max X, Min Y
+        _bounds pushBack[_boundingBox select 1 select 0, _boundingBox select 1 select 1, _boundingBox select 1 select 2]; // Max X,Y
+        _bounds pushBack[_boundingBox select 0 select 0, _boundingBox select 1 select 1, _boundingBox select 1 select 2]; // Min X, Max Y
 
         _bounds = _bounds apply { _vehicle modelToWorld _x };
 

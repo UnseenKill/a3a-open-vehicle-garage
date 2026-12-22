@@ -6,7 +6,7 @@ Description:
     Spawn and position selected vehicle.
 
 Parameters:
-    0: _pp - Position provider object <HASHMAP>
+    0: _positionProvider - Position provider object <HASHMAP>
     1: _player - Player object <OBJECT>
 
 Optional:
@@ -24,17 +24,17 @@ A3OVG_FUNCTION_PREAMBLE(QFUNC(vehiclePositionServer));
 A3OVG_VERIFY_SERVER();
 
 if !assert(params[
-    ["_pp", nil, [createHashMap]],
+    ["_positionProvider", nil, [createHashMap]],
     ["_player", nil, [objNull]]
 ]) exitWith {};
 
-if !assert(VALIDATE_OBJECT(_pp,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
+if !assert(VALIDATE_OBJECT(_positionProvider,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
 if !assert(!isNull _player) exitWith {};
 
-private _vehicle = _pp call["getVehicle", []];
-private _position = _pp call["getPosition", []];
-private _request = _pp call["getRequest", []];
-private _vectorDirAndUp = _pp call["getVectorDirAndUp", []];
+private _vehicle = _positionProvider call["getVehicle", []];
+private _position = _positionProvider call["getPosition", []];
+private _request = _positionProvider call["getRequest", []];
+private _vectorDirAndUp = _positionProvider call["getVectorDirAndUp", []];
 
 LOG_2("Received vehicle position request; type=%1, position=%2",_vehicle get "_className",_position);
 

@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    private _oo = [_vehicle] call a3ovg_vehicle_fnc_new;
+    private _instance = [_vehicle] call a3ovg_vehicle_fnc_new;
     (end example)
 
 Returns:

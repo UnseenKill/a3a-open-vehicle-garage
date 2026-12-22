@@ -42,8 +42,8 @@ _camView params[
 TRACE_2(QFUNC(updateCamera),_camView,_camCommit);
 
 private _previewVehicle = uiNamespace getVariable QGVAR(previewVehicle);
-private _bb = 0 boundingBoxReal _previewVehicle;
-private _pos = [[(_bb select 2) * _viewDist, 0, 0], _viewY, 1] call BIS_fnc_rotateVector3D;
+private _boundingBox = 0 boundingBoxReal _previewVehicle;
+private _pos = [[(_boundingBox select 2) * _viewDist, 0, 0], _viewY, 1] call BIS_fnc_rotateVector3D;
 _pos = [_pos, _viewX] call BIS_fnc_rotateVector2D;
 _pos = _previewVehicle modelToWorldWorld _pos;
 

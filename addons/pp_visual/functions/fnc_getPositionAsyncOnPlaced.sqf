@@ -10,7 +10,7 @@ Parameters:
     1: _position - Position of the placed vehicle <ARRAY>
     2: _vectorDirAndUp - Vector direction and up of the placed vehicle <ARRAY>
     3: _params - Additional callback parameters <ARRAY>
-        [0] - _pp - Placement provider object <HASHMAP>
+        [0] - _positionProvider - Placement provider object <HASHMAP>
         [1] - _callback - Original `getPositionAsync` callback <CODE>
 
 Optional:
@@ -36,13 +36,13 @@ if !assert(params[
 ]) exitWith {};
 
 if !assert(_params params[
-    ["_pp", nil, [createHashMap]],
+    ["_positionProvider", nil, [createHashMap]],
     ["_callback", nil, [{}]]
 ]) exitWith {};
 
-_pp set["_position", _position];
-_pp set["_vdup", _vectorDirAndUp];
+_positionProvider set["_position", _position];
+_positionProvider set["_vdup", _vectorDirAndUp];
 
-[_callback, [_pp]] call CBA_fnc_execNextFrame;
+[_callback, [_positionProvider]] call CBA_fnc_execNextFrame;
 
 nil;
