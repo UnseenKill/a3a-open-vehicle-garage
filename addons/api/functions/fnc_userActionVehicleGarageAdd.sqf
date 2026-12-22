@@ -36,12 +36,9 @@ if !assert(!isNull _vehicle) exitWith {};
 
 A3OVG_GET_CONFIG(_config);
 
-_this deleteAt 0;
-params[
-    ["_priority", 6, [0]],
-    ["_range", getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]],
-    ["_actionRadius", getNumber(_config >> "Features" >> "vehicleUserActionRadius"), [0]]
-];
+private _priority = param[1, 6, [0]];
+private _range = param[2, getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]];
+private _actionRadius = param[3, getNumber(_config >> "Features" >> "vehicleUserActionRadius"), [0]];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
 
