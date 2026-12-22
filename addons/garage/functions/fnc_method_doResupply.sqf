@@ -33,7 +33,6 @@ if !assert(params[
 ]) exitWith {false};
 
 TRACE_2(QFUNC(method_doResupply),_stock,_type);
-A3OVG_GET_CONFIG(_config);
 
 private _isRealVehicle = (_vehicle isEqualType objNull);
 private _applied = false;
@@ -41,27 +40,12 @@ private _fuelLevel = 1;
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
+        private _className = if (_isRealVehicle) then { typeOf _vehicle } else { _vehicle call["getClassName", []] };
         private _currentFuel = if (_isRealVehicle) then { fuel _vehicle } else { (_vehicle call["getSerialized", []]) get "fuel" get "fuel" };
         private _rawConsumption = 1 - _currentFuel;
 
         // Amount to draw from the stock, in the stock's unit (cargo fraction or liters)
-        private _required = if (_stock get "vanilla") then {
-            [_config >> "Garage" >> "Resupply" >> "VanillaConsumption" >> _type, "NUMBER", -1] call CBA_fnc_getConfigEntry;
-        } else {
-            private _vehicleConfig = if (_isRealVehicle) then {
-                configOf _vehicle
-            } else {
-                configFile >> "CfgVehicles" >> (_vehicle get "_className")
-            };
-
-            // Same tank capacity lookup as ACE refuel, which falls back to the vanilla value
-            private _capacity = getNumber(_vehicleConfig >> "ace_refuel_fuelCapacity");
-            if (_capacity == 0) then {
-                _capacity = getNumber(_vehicleConfig >> "fuelCapacity");
-            };
-
-            if (_capacity > 0) then { _rawConsumption * _capacity } else { -1 };
-        };
+        private _required = [_className, _currentFuel, _stock get "vanilla"] call EFUNC(vehicle,fuelRequirement);
 
         if (_required < 0) then {
             WARNING_2("Cannot resupply vehicle %1: unknown consumption for type %2",_vehicle,_type);
@@ -89,10 +73,12 @@ switch _type do {
         };
     };
 
+    // Repair and ammo draw from unlimited stock, so nothing is taken from the stock vehicles
     case A3OVG_RESUPPLY_REPAIR: {
         _applied = true;
     };
 
+    // Ammo draws from unlimited stock, see repair above
     case A3OVG_RESUPPLY_AMMO: {
         _applied = true;
     };

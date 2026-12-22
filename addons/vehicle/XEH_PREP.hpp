@@ -2,6 +2,7 @@ PREP(classDefinition);
 PREP(compileCategoryFilters);
 PREP(delete);
 PREP(determineCategory);
+PREP(fuelRequirement);
 PREP(garageClient);
 PREP(garageServer);
 PREP(load);
