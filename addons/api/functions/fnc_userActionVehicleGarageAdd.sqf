@@ -40,6 +40,10 @@ private _priority = param[1, 6, [0]];
 private _range = param[2, getNumber(_config >> "Features" >> "vehicleUserActionRange"), [0]];
 private _actionRadius = param[3, getNumber(_config >> "Features" >> "vehicleUserActionRadius"), [0]];
 
+if (_vehicle getVariable[QEGVAR(core,isPlacing), false]) exitWith {
+    LOG_1("%1(): vehicle is currently being placed; not adding garage action",QFUNCMAIN(userActionVehicleGarageAdd));
+};
+
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
 
 private _actionId = _vehicle addAction[

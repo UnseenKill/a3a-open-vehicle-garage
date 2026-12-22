@@ -62,6 +62,7 @@ if !assert(_extract params[
     ["_vehicleClass", nil, [""]]
 ]) exitWith {};
 
+_vehicle setVariable[QEGVAR(core,isPlacing), true];
 _vehicle setVariable["BIS_enableRandomization", false];
 
 [_vehicle] call FUNCMAIN(userActionVehicleGarageRemove);
@@ -409,6 +410,7 @@ if (_canDelete || { !GVAR(validPlacement) }) then {
 
 // Clean up internal GVARs, reset things we forced upon the vehicle before
 if !(isNull _vehicle) then {
+    _vehicle setVariable[QEGVAR(core,isPlacing), false];
     _vehicle setVariable[QGVAR(bbRelative), nil];
     _vehicle setVariable[QGVAR(dir), nil];
     _vehicle setVariable[QGVAR(pos), nil];
