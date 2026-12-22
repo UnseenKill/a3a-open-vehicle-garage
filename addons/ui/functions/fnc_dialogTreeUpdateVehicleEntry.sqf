@@ -80,7 +80,7 @@ if (count _nodePath isEqualTo 1) then {
     _nodePath pushBack _index;
 };
 
-if !isClass(configFile >> "CfgVehicles" >> (_vehicle call["getClassName", []])) then {
+if (!isClass(configFile >> "CfgVehicles" >> (_vehicle call["getClassName", []]))) then {
     _treeView tvSetData[_nodePath, ""];
     _treeView tvSetColor[_nodePath, [0.5, 0.5, 0.5, 1]];
     _treeView tvSetTooltip[_nodePath, format[LLSTRING(GarageDialog_Status_VehicleClassUnknown), _vehicle call["getClassName", []]]];
