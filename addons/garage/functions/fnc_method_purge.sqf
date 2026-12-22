@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_storage_fnc_method_purge
+Function: a3ovg_garage_fnc_method_purge
 
 Description:
-    Purges items from storage based on defined criteria.
+    Purges vehicle data and TOC entries from storage based on defined criteria.
 
 Parameters:
 
@@ -23,15 +23,16 @@ METHOD_PREAMBLE(purge);
 A3OVG_VERIFY_SERVER();
 
 private _prefix = param[0, nil, [""]];
-private _keys = _self call["getSectionKeys", [SECTION_TOC, RETDEF(_prefix,_self call[ARR_2("getStoragePrefix",[])])]];
+private _storage = [] call EFUNC(core,getStorage);
+private _keys = _storage call["getSectionKeys", [A3OVG_SECTION_TOC, RETDEF(_prefix,_storage call[ARR_2("getStoragePrefix",[])])]];
 
 _keys apply {
     TRACE_1(QFUNC(method_purge),_x);
 
-    _self call["removeKey", [SECTION_TOC, _x]];
-    _self call["removeVehicle", [_x]];
+    _storage call["removeKey", [A3OVG_SECTION_TOC, _x]];
+    _storage call["removeRecord", [A3OVG_SECTION_VEHICLE, _x]];
 };
 
-_self call["commit", []];
+_storage call["commit", []];
 
 nil;

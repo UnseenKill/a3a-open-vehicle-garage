@@ -32,7 +32,7 @@ if !assert(params[
 ]) exitWith {};
 
 private _storage = [] call EFUNC(core,getStorage);
-private _data = _storage call["readVehicle", [_uuid]];
+private _data = _storage call["readRecord", [A3OVG_SECTION_VEHICLE, _uuid]];
 
 if (isNil "_data") exitWith {};
 

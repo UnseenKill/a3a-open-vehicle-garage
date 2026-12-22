@@ -179,6 +179,20 @@ createHashMapFromArray[
     METHOD_DEFINE(onVehicleGaraged),
 
     /**
+     * purge([String prefix]) -> Nothing
+     *
+     * Purge vehicle data and TOC entries from storage.
+     */
+    METHOD_DEFINE(purge),
+
+    /**
+     * readVehicleTOC() -> HASHMAP
+     *
+     * Read the Table of Contents (TOC) for vehicles from storage.
+     */
+    METHOD_DEFINE(readVehicleTOC),
+
+    /**
      * resupplyVehicles(String type, Array vehicles) -> Array
      *
      * Resupply vehicles with given resupply type in the garage.
@@ -206,5 +220,12 @@ createHashMapFromArray[
      *
      * Sync garage singleton object with clients. Trigger A3OVG_EVENT_GARAGE_CHANGED_AFTER on clients.
      */
-    METHOD_DEFINE(syncAndNotify)
+    METHOD_DEFINE(syncAndNotify),
+
+    /**
+     * updateVehicleTOC(String uuid, HashMap data, Bool create) -> Bool
+     *
+     * Update the Table of Contents (TOC) for vehicles in storage.
+     */
+    METHOD_DEFINE(updateVehicleTOC)
 ];

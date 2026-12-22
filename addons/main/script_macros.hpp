@@ -62,6 +62,9 @@
 #define A3OVG_RESUPPLY_REPAIR QUOTE(DOUBLES(PREFIX,repair))
 #define A3OVG_RESUPPLY_TYPES [A3OVG_RESUPPLY_AMMO, A3OVG_RESUPPLY_FUEL, A3OVG_RESUPPLY_REPAIR]
 
+#define A3OVG_SECTION_TOC QUOTE(toc)
+#define A3OVG_SECTION_VEHICLE QUOTE(vehicle)
+
 #define A3OVG_VERIFY_CLIENT() if !assert(hasInterface) exitWith {}
 #define A3OVG_VERIFY_SERVER() if !assert(isServer) exitWith {}
 
