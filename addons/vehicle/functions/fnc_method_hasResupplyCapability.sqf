@@ -24,7 +24,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(method_hasResupplyCapability);
+METHOD_PREAMBLE(hasResupplyCapability);
 
 if !assert(params[
     ["_resupplyType", nil, [""]]
