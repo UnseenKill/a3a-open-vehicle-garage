@@ -45,7 +45,12 @@ _resupply set["vehicles", createHashMapFromArray(_resupply get "vehicles" apply 
 _vehiclesToSupply apply {
     private _vehicleUUID = _x;
     private _vehicle = if (_vehicleUUID isEqualType "") then {
-        [_vehicleUUID] call EFUNC(vehicle,load);
+        // Reuse the stock instance if it is one, a second instance would overwrite its changes in _updates
+        if (_vehicleUUID in (_resupply get "vehicles")) then {
+            _resupply get "vehicles" get _vehicleUUID;
+        } else {
+            [_vehicleUUID] call EFUNC(vehicle,load);
+        };
     } else {
         _vehicleUUID;
     };
