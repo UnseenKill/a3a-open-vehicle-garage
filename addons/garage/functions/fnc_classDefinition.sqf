@@ -67,25 +67,25 @@ createHashMapFromArray[
     METHOD_DEFINE(canResupply),
 
     /**
-     * canResupplyAmmo() -> Bool
+     * canResupplyAmmo([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can resupply ammunition.
      */
-    METHOD_DEFINE_BODY(canResupplyAmmo,{ [ARR_2(_self,[A3OVG_RESUPPLY_AMMO])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyAmmo,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_AMMO,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
-     * canResupplyFuel() -> Bool
+     * canResupplyFuel([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can resupply fuel.
      */
-    METHOD_DEFINE_BODY(canResupplyFuel,{ [ARR_2(_self,[A3OVG_RESUPPLY_FUEL])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyFuel,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_FUEL,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
-     * canResupplyRepair() -> Bool
+     * canResupplyRepair([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can repair vehicles.
      */
-    METHOD_DEFINE_BODY(canResupplyRepair,{ [ARR_2(_self,[A3OVG_RESUPPLY_REPAIR])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyRepair,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_REPAIR,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
      * count(Code callback) -> Number
