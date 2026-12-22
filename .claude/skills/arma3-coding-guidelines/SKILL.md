@@ -226,7 +226,7 @@ To debug validation failure, you SHOULD prefix the parameter validation with a
 trace:
 
 ```sqf
-Trace_1(QFUNC(mySpeshialFunc),_this);
+TRACE_1(QFUNC(mySpeshialFunc),_this);
 
 // Now the parameter validation
 if !assert(params[
