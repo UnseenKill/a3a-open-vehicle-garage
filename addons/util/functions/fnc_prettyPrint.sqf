@@ -60,7 +60,7 @@ private _toStr = switch true do {
         if (_keys isEqualTo []) exitWith { [[_indent, "createHashMap"]] };
         _keys sort true;
         private _elements = [];
-        
+
         _keys apply {
             private _element = _value get _x;
             if (isNil "_element" || { IS_SCALAR(_element) }) then {

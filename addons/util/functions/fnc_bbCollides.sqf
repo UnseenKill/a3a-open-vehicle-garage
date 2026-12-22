@@ -69,7 +69,7 @@ private _project = {
 
 private _overlaps = {
     params["_projA","_projB"];
-    
+
     !(
         ((_projA select 1) < (_projB select 0)) ||
         {(_projB select 1) < (_projA select 0)}

@@ -32,7 +32,7 @@ private _weaponsPilot = getArray(configOf _vehicle >> "weapons");
 
 getAllPylonsInfo _vehicle apply {
     _x params["_index", "_name", "_turret", "_magazine", "_count"];
-    _vehicle weaponsTurret _turret 
+    _vehicle weaponsTurret _turret
         select { !(_x in _weaponsPilot) }
         apply { _vehicle removeWeaponTurret[_x, _turret] };
     _vehicle setPylonLoadout[_name, "", true, _turret];

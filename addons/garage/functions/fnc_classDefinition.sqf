@@ -122,7 +122,7 @@ createHashMapFromArray[
     METHOD_DEFINE(findFirst),
 
     /**
-     * generateSyncUUID() -> Nothing     
+     * generateSyncUUID() -> Nothing
      *
      * Generate a new server-side synchronization UUID for the garage object.
      * Clients are to consider themselves stale until their local UUID matches

@@ -40,7 +40,7 @@ private _idcTabActivate = param[1, -1, [0]];
 [!_isLoading, true] call FUNC(dialogUpdateUI);
 
 private _tabs = _dialog getVariable QGVAR(tabHosts);
-private _active = _tabs findIf { 
+private _active = _tabs findIf {
     if (_isLoading) then {
         _x getVariable[QGVAR(isActiveTab), false] isEqualTo true;
     } else {
