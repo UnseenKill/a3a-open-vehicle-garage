@@ -2,7 +2,7 @@
 class A3OVG_CONFIG_CLASS_BASE {
     scope = 0;
 
-    #define FEATURE_ENABLED(feature) ([configFile >> QQUOTE(A3OVG_Config) >> QQUOTE(Features) >>QQUOTE(feature), "NUMBER", 0] call CBA_fnc_getConfigEntry != 0)
+    #define FEATURE_ENABLED(feature) ([configFile >> QQUOTE(A3OVG_Config) >> QQUOTE(Features) >> QQUOTE(feature), QQUOTE(NUMBER), 0] call CBA_fnc_getConfigEntry != 0)
     #define QCOND(condition,string) QUOTE((condition) || {throw LQELSTRING(UI,string)};nil)
     #define __V (_this select 0)
     #define __P (_this select 1)
@@ -42,6 +42,7 @@ class A3OVG_CONFIG_CLASS_BASE {
     #undef __P
     #undef __V
     #undef QCOND
+    #undef FEATURE_ENABLED
 
     // Feature configurations
     class Features {
