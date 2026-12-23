@@ -52,8 +52,8 @@ if (A3OVG_HAVE_ACE()) then {
             ["aceMax", getNumber(configOf _vehicle >> "ace_rearm_defaultSupply")]
         ]],
         [A3OVG_RESUPPLY_FUEL, createHashMapFromArray[
-            ["aceCurrent", _vehicle getVariable["ace_refuel_currentFuelCargo", -1]],
-            ["aceMax", getNumber(configOf _vehicle >> "ace_refuel_fuelCargo")]
+            ["aceCurrent", [_vehicle] call ace_refuel_fnc_getFuel],
+            ["aceMax", [_vehicle] call ace_refuel_fnc_getFuelCargo]
         ]]
     ], true];
 };
