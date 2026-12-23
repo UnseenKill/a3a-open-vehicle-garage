@@ -3,7 +3,7 @@
 Function: a3ovg_pp_visual_fnc_classDefinition
 
 Description:
-    Return class definition hash map for simple position provider class.
+    Return class definition hash map for visual position provider class.
 
 Parameters:
 

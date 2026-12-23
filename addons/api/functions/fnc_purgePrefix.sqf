@@ -35,7 +35,10 @@ private _prefix = param[0, nil, [""]];
 
 LOG_1("Purging garage data with prefix: %1.",RETDEF(_prefix,"N/A"));
 
-private _storage = [] call EFUNC(core,getStorage);
-_storage call["purge", [RETNIL(_prefix)]];
+if !assert(!isNil QEGVAR(garage,garage)) exitWith {
+    ERROR("Garage system not initialized");
+};
+
+EGVAR(garage,garage) call["purge", [RETNIL(_prefix)]];
 
 nil;

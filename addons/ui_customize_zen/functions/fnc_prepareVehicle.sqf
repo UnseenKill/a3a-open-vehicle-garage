@@ -34,13 +34,13 @@ TRACE_2(QFUNC(prepareVehicle),_vehicle,_vehicleTemp);
 _vehicle call["setVehicle", [_vehicleTemp]];
 _vehicle call["serialize", []];
 
-private _pp = QUOTE(DOUBLES(PREFIX,pp_visual));
+private _positionProvider = QUOTE(DOUBLES(PREFIX,pp_visual));
 private _request = createHashMapFromArray[
     ["uuid", _vehicle call["getUUID", []]],
     ["className", _vehicle call["getClassName", []]],
     ["customization", _dialog getVariable QEGVAR(ui_customize,customization)]
 ];
-private _provider = [_pp, [_request, _vehicle]] call EFUNC(util,new);
+private _provider = [_positionProvider, [_request, _vehicle]] call EFUNC(util,new);
 
 if !assert(VALIDATE_OBJECT(_provider,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
 

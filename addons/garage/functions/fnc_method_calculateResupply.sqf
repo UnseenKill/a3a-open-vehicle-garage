@@ -5,6 +5,18 @@ Function: a3ovg_garage_fnc_method_calculateResupply
 Description:
     Calculate resupply status
 
+    Status is stored in the "_resupply" property.
+
+    Structure:
+        _resupply = {
+            _type => {
+                "vehicles" => [UUIDs of vehicles of this type],
+                "current" => total current resupply,
+                "max" => total max resupply,
+                "vanilla" => whether vanilla consumption is used
+            }
+        }
+
 Parameters:
 
 Optional:
@@ -45,18 +57,20 @@ _resupply apply {
     private _isVanilla = true;
 
     _resupply get _type apply {
-        private _vehicle = _vehicles getOrDefault[_x, false];
-        if (_vehicle isEqualTo false) then { continue };
+        if !(_x in _vehicles) then { continue };
+
+        private _vehicle = _vehicles get _x;
         private _gauge = _vehicle call["getResupplyGauge", [_type]];
+
         if !assert(_gauge isNotEqualTo false) then { continue };
-        _gauge params [["_current", 0], ["_max", 0], ["_vanilla", true]];
+        _gauge params[["_current", 0], ["_max", 0], ["_vanilla", true]];
 
         _totalCurrent = _totalCurrent + _current;
         _totalMax = _totalMax + _max;
         _isVanilla = _vanilla;
     };
 
-    _resupply set[_x, createHashMapFromArray([
+    _resupply set[_type, createHashMapFromArray([
         ["vehicles", _uuids],
         ["current", _totalCurrent],
         ["max", _totalMax],

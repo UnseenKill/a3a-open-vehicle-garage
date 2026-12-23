@@ -9,8 +9,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP>
 
@@ -120,25 +118,11 @@ createHashMapFromArray[
     METHOD_DEFINE_GETTER(getStoragePrefix,_storagePrefix),
 
     /**
-     * getVehicleTOC() -> Hashmap
-     *
-     * Retrieve the Table of Contents (TOC) for vehicles.
-     */
-    METHOD_DEFINE(getVehicleTOC),
-
-    /**
      * initialize() -> Nothing
      *
      * Initialize storage adapter instance. Called after construction.
      */
     METHOD_DEFINE(initialize),
-
-    /**
-     * purge([String prefix]) -> Nothing
-     *
-     * Clean storage data.
-     */
-    METHOD_DEFINE(purge),
 
     /**
      * read(String section, String key[, Array expectedDataTypes]) -> Any
@@ -148,11 +132,11 @@ createHashMapFromArray[
     METHOD_DEFINE(read),
 
     /**
-     * readVehicle(String uuid) -> HashMap
+     * readRecord(String section, String uuid) -> HashMap
      *
-     * Load serialized vehicle storage data from storage backend.
+     * Load serialized record data from storage backend.
      */
-    METHOD_DEFINE(readVehicle),
+    METHOD_DEFINE(readRecord),
 
     /**
      * removeKey(String uuid) -> Bool
@@ -162,11 +146,11 @@ createHashMapFromArray[
     METHOD_DEFINE(removeKey),
 
     /**
-     * removeVehicle(String uuid) -> Bool
+     * removeRecord(String section, String uuid) -> Bool
      *
-     * Remove vehicle storage data from storage backend.
+     * Remove all record data associated with given UUID from storage backend.
      */
-    METHOD_DEFINE(removeVehicle),
+    METHOD_DEFINE(removeRecord),
 
     /**
      * toStringExtra() -> Array
@@ -176,13 +160,6 @@ createHashMapFromArray[
     METHOD_DEFINE_BODY(toStringExtra,[]),
 
     /**
-     * updateTOC(String uuid, HashMap data, Bool create) -> Bool
-     *
-     * Update the Table of Contents (TOC) for vehicle storage.
-     */
-    METHOD_DEFINE(updateTOC),
-
-    /**
      * write(String section, String key, Any value) -> Bool
      *
      * Write value to storage backend.
@@ -190,9 +167,9 @@ createHashMapFromArray[
     METHOD_DEFINE(write),
 
     /**
-     * writeVehicle(String uuid, HashMap data) -> Bool
+     * writeRecord(String section, String uuid, HashMap data) -> Bool
      *
-     * Save serialized vehicle storage data to storage backend.
+     * Save serialized record data to storage backend.
      */
-    METHOD_DEFINE(writeVehicle)
+    METHOD_DEFINE(writeRecord)
 ];

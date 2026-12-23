@@ -47,10 +47,10 @@ private _substract = {
 };
 
 private _normalize = {
-    params["_v"];
-    private _length = sqrt((_v select x) ^ 2 + (_v select y) ^ 2);
+    params["_vector"];
+    private _length = sqrt((_vector select x) ^ 2 + (_vector select y) ^ 2);
     if (_length == 0) exitWith { [0,0] };
-    [(_v select x) / _length, (_v select y) / _length];
+    [(_vector select x) / _length, (_vector select y) / _length];
 };
 
 private _project = {
@@ -59,9 +59,9 @@ private _project = {
     private _max = _min;
 
     _rect select[1] apply {
-        private _d = [_x, _axis] call _dot;
-        if (_d < _min) then { _min = _d };
-        if (_d > _max) then { _max = _d };
+        private _projection = [_x, _axis] call _dot;
+        if (_projection < _min) then { _min = _projection };
+        if (_projection > _max) then { _max = _projection };
     };
 
     [_min, _max];
@@ -69,7 +69,7 @@ private _project = {
 
 private _overlaps = {
     params["_projA","_projB"];
-    
+
     !(
         ((_projA select 1) < (_projB select 0)) ||
         {(_projB select 1) < (_projA select 0)}

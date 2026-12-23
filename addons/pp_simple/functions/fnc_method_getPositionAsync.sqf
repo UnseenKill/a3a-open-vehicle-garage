@@ -29,7 +29,7 @@ private _vehicle = _self get "_vehicle";
 private _vector = player weaponDirection currentWeapon player;
 private _beg = ASLToAGL eyePos player;
 private _inFront = _beg vectorAdd (_vector vectorMultiply 15);
-private _position = _inFront findEmptyPosition[10, 5, _vehicle get "_className"];
+private _position = _inFront findEmptyPosition[10, 5, _vehicle call["getClassName", []]];
 
 if !assert(_position isNotEqualTo []) then { throw "Could not find empty position in front of player." };
 

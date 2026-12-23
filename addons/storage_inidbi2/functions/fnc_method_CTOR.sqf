@@ -14,8 +14,6 @@ Optional:
 
 Optional:
 
-Example:
-
 Returns:
     Nothing
 

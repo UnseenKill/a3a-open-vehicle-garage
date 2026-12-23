@@ -10,7 +10,7 @@ Parameters:
 
 Optional:
     1: _params - Optional parameters <ARRAY>
-    2: _canShowError - if a callback fails, whether to show immediately 
+    2: _canShowError - if a callback fails, whether to show immediately
         (default: false) <BOOL>
 
 Example:

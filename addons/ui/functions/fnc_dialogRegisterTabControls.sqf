@@ -10,8 +10,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     Nothing
 
@@ -53,7 +51,7 @@ private _tabHosts = [_tabControls, 1, { _x }] call EFUNC(util,sortAndApply) appl
     if !(isNil "_onActivateCallback") then {
         _control setVariable[QGVAR(onActivateCallback), _onActivateCallback];
     };
-    
+
     if !(isNil "_onBeforeActivateCallback") then {
         _control setVariable[QGVAR(onBeforeActivateCallback), _onBeforeActivateCallback];
     };

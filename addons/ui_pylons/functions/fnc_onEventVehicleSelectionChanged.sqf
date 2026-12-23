@@ -38,14 +38,14 @@ _dialog setVariable[QGVAR(pylonMagazines), nil];
 private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 
-private _aircraft = _vehicle get "_className";
+private _aircraft = _vehicle call["getClassName", []];
 
 if !(_aircraft isKindOf "Air") exitWith {};
 
 private _config = configFile >> "CfgVehicles" >> _aircraft;
 private _pylonsConfig = _config >> "Components" >> "TransportPylonsComponent";
 private _cfgMagazines = configFile >> "CfgMagazines";
-private _currentMagazines = _vehicle get "_serialized" get "weaponry" get "pylons" apply { _x select 3 };
+private _currentMagazines = (_vehicle call["getSerialized", []]) get "weaponry" get "pylons" apply { _x select 3 };
 private _configIndex = -1;
 private _doMirror = cbChecked(_controls get "pylonsCheckMirror");
 

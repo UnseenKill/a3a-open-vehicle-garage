@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_storage_fnc_method_getVehicleTOC
+Function: a3ovg_garage_fnc_method_readVehicleTOC
 
 Description:
-    Retrieves the Table of Contents (TOC) for vehicles.
+    Read the Table of Contents (TOC) for vehicles from storage.
 
 Parameters:
 
@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    private _toc = _storage call["getVehicleTOC", []];
+    private _toc = _garage call["readVehicleTOC", []];
     (end example)
 
 Returns:
@@ -23,11 +23,12 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(getVehicleTOC);
+METHOD_PREAMBLE(readVehicleTOC);
 A3OVG_VERIFY_SERVER();
 
-private _keys = _self call["getSectionKeys", [SECTION_TOC, _self call["getStoragePrefix", []]]];
+private _storage = [] call EFUNC(core,getStorage);
+private _keys = _storage call["getSectionKeys", [A3OVG_SECTION_TOC, _storage call["getStoragePrefix", []]]];
 
 createHashMapFromArray(_keys apply {
-    [_x, _self call["read", [SECTION_TOC, _x]]];
+    [_x, _storage call["read", [A3OVG_SECTION_TOC, _x]]];
 });

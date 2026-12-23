@@ -32,10 +32,10 @@ if !assert(params[
     ["_key", nil, [""]]
 ]) exitWith { false };
 
-private _s = _self call["getStorage", []];
+private _storageData = _self call["getStorage", []];
 
-if (_section in _s) then {
-    _s get _section deleteAt _key;
+if (_section in _storageData) then {
+    _storageData get _section deleteAt _key;
 };
 
 true;

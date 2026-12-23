@@ -11,8 +11,6 @@ Parameters:
 Optional:
     1: _uuid - Vehicle UUID <STRING>
 
-Example:
-
 Returns:
     Nothing
 

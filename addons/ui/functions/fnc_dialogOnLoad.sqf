@@ -39,10 +39,10 @@ _dialog setVariable[QGVAR(vehicleTocFilter), { true }];
 
 if (A3OVG_FEATURE_ENABLED(_config,perFactionStorage)) then {
     player setVariable[QGVAR(playerSide), switch(side player) do {
-        case west: { "west" }; 
-        case east: { "east" }; 
-        case independent: { "independent" }; 
-        case civilian: { "civilian" }; 
+        case west: { "west" };
+        case east: { "east" };
+        case independent: { "independent" };
+        case civilian: { "civilian" };
         default { "unknown" };
     }];
     _dialog setVariable[QGVAR(vehicleTocFilter), {

@@ -11,8 +11,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     Nothing
 
@@ -37,7 +35,7 @@ private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith {};
 
 private _controls = _dialog getVariable QEGVAR(ui,controls);
-private _data = _vehicle get "_serialized";
+private _data = _vehicle call["getSerialized", []];
 private _vehicleClass = _data get "class";
 private _customization = _data get "custom";
 

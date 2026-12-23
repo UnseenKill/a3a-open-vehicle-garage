@@ -34,12 +34,12 @@ if !assert(params[
     ["_value", nil]
 ]) exitWith { false };
 
-private _s = _self call["getStorage", []];
+private _storageData = _self call["getStorage", []];
 
-if !(_section in _s) then {
-    _s set[_section, createHashMap];
+if !(_section in _storageData) then {
+    _storageData set[_section, createHashMap];
 };
 
-_s get _section set[_key, _value];
+_storageData get _section set[_key, _value];
 
 true;

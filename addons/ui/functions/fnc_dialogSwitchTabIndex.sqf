@@ -10,8 +10,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <BOOL> indicating whether the tab switch was successful
 
