@@ -10,8 +10,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     Return description <TYPE>
 

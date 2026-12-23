@@ -12,8 +12,6 @@ Parameters:
 Optional:
     2: _prefix - Storage key prefix <STRING>
 
-Example:
-
 Returns:
     Nothing
 

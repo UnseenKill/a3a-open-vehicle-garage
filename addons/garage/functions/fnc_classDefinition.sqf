@@ -9,8 +9,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP> - Garage class definition
 

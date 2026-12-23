@@ -9,8 +9,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP> - Vehicle class definition
 

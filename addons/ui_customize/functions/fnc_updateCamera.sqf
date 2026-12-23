@@ -11,8 +11,6 @@ Optional:
     0: _delta - view axes delta (default: [0,0,0]) <ARRAY>
     1: _cameraCommitTime - argument to `cameraCommit` (default: 0) <SCALAR>
 
-Example:
-
 Returns:
     Nothing
 
