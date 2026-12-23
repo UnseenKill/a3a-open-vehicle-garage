@@ -23,6 +23,7 @@
 // Server local event; after storing into storage, before object deletion; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
 #define A3OVG_EVENT_VEHICLE_GARAGE_AFTER QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehicleGarageAfter))
 // Server local event; before putting into storage; params: [Vehicle _vehicle, Object _player]
+// Return nil to continue, or any non-nil value to skip this object.
 #define A3OVG_EVENT_VEHICLE_GARAGE_BEFORE QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehicleGarageBefore))
 // Server local event; not put into storage; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
 #define A3OVG_EVENT_VEHICLE_GARAGE_FAILED QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehicleGarageFailed))
