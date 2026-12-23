@@ -11,8 +11,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <ANY>
 
@@ -34,7 +32,7 @@ if !assert(!isNull _tabHostCtrl) exitWith { false };
 private _vehicle = _dialog getVariable QEGVAR(ui,vehicle);
 if (isNil "_vehicle") exitWith { false };
 
-private _aircraft = _vehicle get "_className";
+private _aircraft = _vehicle call["getClassName", []];
 if !(_aircraft isKindOf "Air") exitWith { false };
 
 nil;

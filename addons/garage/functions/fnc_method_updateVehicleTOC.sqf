@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: a3ovg_storage_fnc_method_updateTOC
+Function: a3ovg_garage_fnc_method_updateVehicleTOC
 
 Description:
-    Update the Table of Contents (TOC) for vehicle storage.
+    Update the Table of Contents (TOC) for vehicles in storage.
 
 Parameters:
     0: _uuid - Vehicle UUID <STRING>
@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    _storage call["updateTOC", [_uuid, _data, true]];
+    _garage call["updateVehicleTOC", [_uuid, _data, true]];
     (end example)
 
 Returns:
@@ -26,7 +26,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-METHOD_PREAMBLE(updateTOC);
+METHOD_PREAMBLE(updateVehicleTOC);
 A3OVG_VERIFY_SERVER();
 
 if !assert(params[
@@ -35,14 +35,15 @@ if !assert(params[
     ["_create", nil, [false]]
 ]) exitWith { false };
 
+private _storage = [] call EFUNC(core,getStorage);
 private _result = if !(_create) then {
-    _self call["removeKey", [SECTION_TOC, _uuid]];
+    _storage call["removeKey", [A3OVG_SECTION_TOC, _uuid]];
 } else {
-    _self call["write", [SECTION_TOC, _uuid, _data]];
+    _storage call["write", [A3OVG_SECTION_TOC, _uuid, _data]];
 };
 
 if (_result) then {
-    _self call["commit", []];
+    _storage call["commit", []];
 };
 
 _result;

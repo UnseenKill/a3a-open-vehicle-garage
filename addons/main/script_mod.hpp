@@ -15,7 +15,12 @@
 // Define DEBUG_MODE_FULL for full debug mode when not in production
 #ifndef __A3OVG_PRODUCTION__
     #define DEBUG_SYNCHRONOUS
-    //#define DEBUG_MODE_FULL
+    /*
+    #define DEBUG_MODE_FULL
+    #ifdef DEBUG_MODE_NORMAL
+        #undef DEBUG_MODE_NORMAL
+    #endif
+    */
     //#define DEBUG_WITH_TRACE
 #endif
 

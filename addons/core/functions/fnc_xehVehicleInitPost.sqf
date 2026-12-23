@@ -10,8 +10,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     Return description <TYPE>
 
@@ -35,7 +33,7 @@ if (hasInterface) exitWith {
     if (getNumber(_config >> "Features" >> "vehicleUserActionGlobal") == 0) exitWith {};
 
     if (_vehicle getVariable[QGVARMAIN(vehicleUserAction), true]) then {
-        [_vehicle] call FUNCMAIN(userActionVehicleGarageAdd);
+        [LINKFUNCMAIN(userActionVehicleGarageAdd), [_vehicle]] call CBA_fnc_execNextFrame;
     };
 };
 

@@ -19,10 +19,10 @@
 #define A3OVG_CONFIG_CLASS_BASE TRIPLES(PREFIX,Config,Base)
 #define A3OVG_CONFIG_CLASS DOUBLES(PREFIX,Config)
 
-#define A3OVG_DUMP_TRACE() (if true then { \
+#define A3OVG_DUMP_TRACE(function) (if true then { \
     private _xnn = 0; \
     private _xst = diag_stacktrace; \
-    diag_log text "--------------------------------------------------------"; \
+    diag_log text format["[%1]--------------------------------------------------------", function]; \
     diag_log text format["Stack trace (called @%1:%2):", __FILE__, __LINE__]; \
     reverse _xst; \
     _xst apply { \
@@ -61,6 +61,9 @@
 #define A3OVG_RESUPPLY_FUEL QUOTE(DOUBLES(PREFIX,fuel))
 #define A3OVG_RESUPPLY_REPAIR QUOTE(DOUBLES(PREFIX,repair))
 #define A3OVG_RESUPPLY_TYPES [A3OVG_RESUPPLY_AMMO, A3OVG_RESUPPLY_FUEL, A3OVG_RESUPPLY_REPAIR]
+
+#define A3OVG_SECTION_TOC QUOTE(toc)
+#define A3OVG_SECTION_VEHICLE QUOTE(vehicle)
 
 #define A3OVG_VERIFY_CLIENT() if !assert(hasInterface) exitWith {}
 #define A3OVG_VERIFY_SERVER() if !assert(isServer) exitWith {}

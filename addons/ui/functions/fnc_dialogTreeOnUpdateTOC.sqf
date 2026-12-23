@@ -11,6 +11,9 @@ Parameters:
 
 Optional:
 
+Injected parameters (_thisArgs):
+    0: _treeView - Vehicle tree control <CONTROL>
+
 Returns:
     Nothing
 
@@ -85,7 +88,7 @@ if (_preselectionPath isNotEqualTo []) then {
 
         private _parent = +_path;
         _parent deleteAt[-1];
-        
+
         private _category = _treeView tvData _parent;
 
         _treeView getVariable QGVAR(loading) set[_category, _treeView tvText _parent];

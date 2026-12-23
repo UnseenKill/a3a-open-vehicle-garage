@@ -32,10 +32,10 @@ private _weaponsPilot = getArray(configOf _vehicle >> "weapons");
 
 getAllPylonsInfo _vehicle apply {
     _x params["_index", "_name", "_turret", "_magazine", "_count"];
-    _vehicle weaponsTurret _turret 
+    _vehicle weaponsTurret _turret
         select { !(_x in _weaponsPilot) }
-        apply { _vehicle removeWeaponTurret[_x, _turret] };
-    _vehicle setPylonLoadout[_name, "", true, _turret];
+        apply { [_vehicle, [_x, _turret]] remoteExecCall["removeWeaponTurret", _vehicle] };
+    [_vehicle, [_name, "", true, _turret]] remoteExecCall["setPylonLoadout", _vehicle];
 };
 
 private _turretsReset = [];
@@ -44,11 +44,11 @@ _data get "magazines" apply {
     TRACE_3(QFUNC(restoreWeaponry),_magazine,_count,_turret);
 
     if !(_turret in _turretsReset) then {
-        _vehicle removeAllMagazinesTurret _turret;
+        [_vehicle, _turret] remoteExecCall["removeAllMagazinesTurret", _vehicle];
         _turretsReset pushBack _turret;
     };
 
-    _vehicle addMagazineTurret[_magazine, _turret, _count];
+    [_vehicle, [_magazine, _turret, _count]] remoteExecCall["addMagazineTurret", _vehicle];
 };
 
 _data get "pylons" apply {
@@ -56,8 +56,8 @@ _data get "pylons" apply {
     TRACE_5(QFUNC(restoreWeaponry),_index,_name,_turret,_magazine,_count);
 
     if (_count >= 0) then {
-        _vehicle setPylonLoadout[_index, _magazine, true, _turret];
-        _vehicle setAmmoOnPylon[_index, _count];
+        [_vehicle, [_index, _magazine, true, _turret]] remoteExecCall["setPylonLoadout", _vehicle];
+        [_vehicle, [_index, _count]] remoteExecCall["setAmmoOnPylon", _vehicle];
     };
 };
 

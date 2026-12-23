@@ -40,8 +40,7 @@ if !assert([_request, [
 private _vehicle = [_request get "uuid"] call EFUNC(vehicle,load);
 if !assert(!isNil "_vehicle") exitWith { ERROR_1("No such vehicle ""%1""",_request get "uuid") };
 
-// Avert your eyes...
-_vehicle get "_serialized" set["custom", _request get "customization"];
+_vehicle call["setCustomization", [_request get "customization"]];
 _vehicle call["write", [false]]; // false --> no reserialization
 
 [A3OVG_EVENT_VEHICLE_DATA_CHANGED, [_vehicle]] call EFUNC(core,triggerGlobalEvent);

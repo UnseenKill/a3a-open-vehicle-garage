@@ -60,21 +60,21 @@ private _toStr = switch true do {
         if (_keys isEqualTo []) exitWith { [[_indent, "createHashMap"]] };
         _keys sort true;
         private _elements = [];
-        
+
         _keys apply {
-            private _v = _value get _x;
-            if (isNil "_v" || { IS_SCALAR(_v) }) then {
-                private _vStr = if (isNil "_v") then { "nil" } else { str _v };
+            private _element = _value get _x;
+            if (isNil "_element" || { IS_SCALAR(_element) }) then {
+                private _elementStr = if (isNil "_element") then { "nil" } else { str _element };
                 _elements pushBack[
                     _indent + 1,
-                    format["[""%1"",%2],", _x, _vStr]
+                    format["[""%1"",%2],", _x, _elementStr]
                 ];
                 continue;
             };
 
             _elements pushBack [_indent + 1, "["];
             _elements pushBack [_indent + 2, format["""%1"",", _x]];
-            _elements append([RETNIL(_v), _indent + 2] call FUNC(prettyPrint));
+            _elements append([RETNIL(_element), _indent + 2] call FUNC(prettyPrint));
             _elements pushBack [_indent + 1, "],"];
         };
 
@@ -90,7 +90,7 @@ private _toStr = switch true do {
 if (_indent > 0) exitWith { _toStr };
 
 private _prefixes = [""];
-for "_p" from 1 to 20 do {
+for "_i" from 1 to 20 do {
     _prefixes pushBack((_prefixes select -1) + "    ");
 };
 

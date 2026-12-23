@@ -9,8 +9,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP> - Garage class definition
 
@@ -22,7 +20,7 @@ Author:
 ---------------------------------------------------------------------------- */
 createHashMapFromArray[
     ["#type", QADDON],
-    ["#flags", ["sealead", "unscheduled"]],
+    ["#flags", ["sealed", "unscheduled"]],
 
     // Properties
     ["_resupply", nil],
@@ -67,25 +65,25 @@ createHashMapFromArray[
     METHOD_DEFINE(canResupply),
 
     /**
-     * canResupplyAmmo() -> Bool
+     * canResupplyAmmo([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can resupply ammunition.
      */
-    METHOD_DEFINE_BODY(canResupplyAmmo,{ [ARR_2(_self,[A3OVG_RESUPPLY_AMMO])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyAmmo,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_AMMO,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
-     * canResupplyFuel() -> Bool
+     * canResupplyFuel([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can resupply fuel.
      */
-    METHOD_DEFINE_BODY(canResupplyFuel,{ [ARR_2(_self,[A3OVG_RESUPPLY_FUEL])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyFuel,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_FUEL,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
-     * canResupplyRepair() -> Bool
+     * canResupplyRepair([Vehicle vehicle]) -> Bool
      *
      * Determine if a garaged vehicle can repair vehicles.
      */
-    METHOD_DEFINE_BODY(canResupplyRepair,{ [ARR_2(_self,[A3OVG_RESUPPLY_REPAIR])] call FUNC(method_canResupply) }),
+    METHOD_DEFINE_BODY(canResupplyRepair,{ _self call[ARR_2("canResupply",[ARR_2(A3OVG_RESUPPLY_REPAIR,param[ARR_3(0,nil,[objNull])])])] }),
 
     /**
      * count(Code callback) -> Number
@@ -97,7 +95,7 @@ createHashMapFromArray[
     METHOD_DEFINE(count),
 
     /**
-     * doResupply(Hashmap stock, String type, Vehicle vehicle) -> Bool
+     * doResupply(Hashmap stock, String type, Hashmap updates, Vehicle vehicle) -> Bool
      *
      * Perform resupply on the given vehicle.
      */
@@ -122,7 +120,7 @@ createHashMapFromArray[
     METHOD_DEFINE(findFirst),
 
     /**
-     * generateSyncUUID() -> Nothing     
+     * generateSyncUUID() -> Nothing
      *
      * Generate a new server-side synchronization UUID for the garage object.
      * Clients are to consider themselves stale until their local UUID matches
@@ -179,6 +177,20 @@ createHashMapFromArray[
     METHOD_DEFINE(onVehicleGaraged),
 
     /**
+     * purge([String prefix]) -> Nothing
+     *
+     * Purge vehicle data and TOC entries from storage.
+     */
+    METHOD_DEFINE(purge),
+
+    /**
+     * readVehicleTOC() -> HASHMAP
+     *
+     * Read the Table of Contents (TOC) for vehicles from storage.
+     */
+    METHOD_DEFINE(readVehicleTOC),
+
+    /**
      * resupplyVehicles(String type, Array vehicles) -> Array
      *
      * Resupply vehicles with given resupply type in the garage.
@@ -206,5 +218,12 @@ createHashMapFromArray[
      *
      * Sync garage singleton object with clients. Trigger A3OVG_EVENT_GARAGE_CHANGED_AFTER on clients.
      */
-    METHOD_DEFINE(syncAndNotify)
+    METHOD_DEFINE(syncAndNotify),
+
+    /**
+     * updateVehicleTOC(String uuid, HashMap data, Bool create) -> Bool
+     *
+     * Update the Table of Contents (TOC) for vehicles in storage.
+     */
+    METHOD_DEFINE(updateVehicleTOC)
 ];

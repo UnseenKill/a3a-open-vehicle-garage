@@ -28,7 +28,7 @@ LOG("Garage Dialog unloading. Cleaning UI namespace.");
 player setVariable[QGVAR(playerSide), nil];
 
 [A3OVG_EVENT_UI_DIALOG_UNLOAD, [uiNamespace getVariable QGVAR(dialog)]] call EFUNC(core,triggerLocalEvent);
-    
+
 uiNamespace setVariable[QGVAR(dialog), nil];
 uiNamespace getVariable[QGVAR(events), []] apply {
     TRACE_1(QFUNC(dialogOnUnload),_x);

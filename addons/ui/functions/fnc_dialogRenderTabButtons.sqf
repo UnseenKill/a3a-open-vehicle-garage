@@ -10,8 +10,6 @@ Parameters:
 Optional:
     0: _tabIndex - Index of the first tab to render <NUMBER>
 
-Example:
-
 Returns:
     Nothing
 

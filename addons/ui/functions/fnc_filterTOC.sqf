@@ -11,8 +11,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP> New filtered table of contents
 

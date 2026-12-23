@@ -73,7 +73,7 @@ private _vehicles = _dialog getVariable QGVAR(vehicles);
 
 _data apply {
     if assert(VALIDATE_OBJECT(_x,QUOTE(DOUBLES(PREFIX,vehicle)))) then {
-        _vehicles set[_x get "_uuid", _x];
+        _vehicles set[_x call["getUUID", []], _x];
 
         [A3OVG_EVENT_UI_VEHICLE_DATA_CHANGED, [_x]] call EFUNC(core,triggerLocalEvent);
     };

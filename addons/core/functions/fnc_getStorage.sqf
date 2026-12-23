@@ -61,7 +61,7 @@ if (isNil QGVAR(storageSingleton)) then {
             nil
         };
     };
-    
+
     LOG_1("Storage database: %1",_database);
     LOG_1("Storage prefix: %1",RETDEF(_prefix,"<none>"));
 

@@ -12,6 +12,8 @@ class CfgFunctions {
             PATHTO_FNC(loadVehicles);
             PATHTO_FNC(purgePrefix);
             PATHTO_FNC(registerClassDefinition);
+            PATHTO_FNC(runCallback);
+            PATHTO_FNC(runCallbackVerbose);
             PATHTO_FNC(setStoragePrefix);
             PATHTO_FNC(subscribeToUiEvent);
             PATHTO_FNC(tieUiEventToEvent);

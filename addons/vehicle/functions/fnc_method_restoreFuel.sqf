@@ -28,6 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-_vehicle setFuel(_data get "fuel");
+call FUNC(restoreFuel);
 
 nil;

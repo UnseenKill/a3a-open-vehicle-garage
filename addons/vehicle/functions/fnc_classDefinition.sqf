@@ -9,8 +9,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     <HASHMAP> - Vehicle class definition
 
@@ -22,7 +20,7 @@ Author:
 ---------------------------------------------------------------------------- */
 createHashMapFromArray[
     ["#type", QADDON],
-    ["#flags", ["sealead", "unscheduled"]],
+    ["#flags", ["sealed", "unscheduled"]],
 
     // Properties
 
@@ -50,6 +48,10 @@ createHashMapFromArray[
     ["_vehicle", nil],
 
     // Methods
+    //
+    // Methods that persist (write, saveProperties, delete) run on the server only.
+    // Clients call the free functions EFUNC(vehicle,write), EFUNC(vehicle,saveProperties)
+    // and EFUNC(vehicle,delete), which route the request to the server.
 
     /**
      * CTOR(Object vehicle[, String uuid]) -> Nothing
@@ -94,6 +96,13 @@ createHashMapFromArray[
     METHOD_DEFINE(delete),
 
     /**
+     * getCanShowPlates() -> Boolean
+     *
+     * Check if the vehicle can show license plates.
+     */
+    METHOD_DEFINE_GETTER(getCanShowPlates,_canShowPlates),
+
+    /**
      * getCategory() -> Hashmap
      *
      * Get vehicle category metadata.
@@ -127,6 +136,13 @@ createHashMapFromArray[
      * Get resupply gauge information for a specific supply type.
      */
     METHOD_DEFINE(getResupplyGauge),
+
+    /**
+     * getSerialized() -> HashMap
+     *
+     * Get a deep copy of the serialized vehicle data. Changes to the copy do not persist.
+     */
+    METHOD_DEFINE(getSerialized),
 
     /**
      * getStateGauge(String supplyType) -> Number
@@ -185,7 +201,7 @@ createHashMapFromArray[
     METHOD_DEFINE(restoreDamage),
 
     /**
-     * restoreFuel(Object vehicle, Number data) -> Nothing
+     * restoreFuel(Object vehicle, HashMap data) -> Nothing
      *
      * Restore vehicle fuel from serialized data.
      */
@@ -218,6 +234,20 @@ createHashMapFromArray[
      * Restore vehicle weaponry from serialized data.
      */
     METHOD_DEFINE(restoreWeaponry),
+
+    /**
+     * resupply(String type[, Number fuel]) -> Nothing
+     *
+     * Resupply the serialized vehicle data of the given type. Fuel is set to the given level, 0 to 1.
+     */
+    METHOD_DEFINE(resupply),
+
+    /**
+     * drawResupply(String type, Boolean vanilla, Number amount) -> Number
+     *
+     * Draw up to the given amount from the resupply stock of this vehicle. Returns the amount drawn.
+     */
+    METHOD_DEFINE(drawResupply),
 
     /**
      * saveProperties() -> Nothing
@@ -295,6 +325,13 @@ createHashMapFromArray[
      * Set the display name of the vehicle.
      */
     METHOD_DEFINE_SETTER(setDisplayName,_displayName),
+
+    /**
+     * setCustomization(Array customization) -> Nothing
+     *
+     * Set the customization of the serialized vehicle data. Persisting is up to the caller.
+     */
+    METHOD_DEFINE(setCustomization),
 
     /**
      * setFaction(Side faction) -> Nothing

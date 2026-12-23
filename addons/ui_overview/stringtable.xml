@@ -21,6 +21,10 @@
             <Original>Condition</Original>
             <German>Zustand</German>
         </Key>
+        <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_FuelAceCargo_Text">
+            <Original>%1 of %2 liters (%3)</Original>
+            <German>%1 von %2 Litern (%3)</German>
+        </Key>
         <Key ID="STR_A3OVG_UI_Overview_GarageDialog_PreviewDynamic_Fuel_Label">
             <Original>Fuel</Original>
             <German>Kraftstoff</German>

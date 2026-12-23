@@ -29,9 +29,9 @@ if !(_self get "_autoCommit") then {
     private _nsKey = _self get "_nsKey";
     private _nsKeyTemp = _self get "_nsKeyTemp";
 
-    private _ns = _self call["getNamespace", []];
-    private _tempStorage = _ns getVariable _nsKeyTemp;
-    _ns setVariable[_nsKey, +_tempStorage];
+    private _namespace = _self call["getNamespace", []];
+    private _tempStorage = _namespace getVariable _nsKeyTemp;
+    _namespace setVariable[_nsKey, +_tempStorage];
 
     LOG_2("committed changes from temporary storage %1 to main storage %2",str _nsKeyTemp,str _nsKey);
 };

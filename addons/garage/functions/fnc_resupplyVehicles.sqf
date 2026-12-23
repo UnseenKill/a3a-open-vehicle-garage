@@ -7,7 +7,7 @@ Description:
 
 Parameters:
     0: _resupplyType - The type of resupply (refuel/rearm/repair) <STRING>
-    1: _vehicleUUIDs - The UUIDs/objects of vehicles to be resupplied <ARRAY> (of STRING or OBJECT)
+    1: _vehiclesToSupply - The UUIDs/objects of vehicles to be resupplied <ARRAY> (of STRING or OBJECT)
 
 Optional:
     2: _responseKey - The missionNamespace variable key to store the response <STRING>
@@ -27,7 +27,7 @@ A3OVG_VERIFY_SERVER();
 
 if !assert(params[
     ["_resupplyType", nil, [""]],
-    ["_vehicles", nil, [[]]]
+    ["_vehiclesToSupply", nil, [[]]]
 ]) exitWith {};
 
 private _resupply = GVAR(garage) call["getResupply", [_resupplyType]];
@@ -38,23 +38,26 @@ private _responseRecipient = param[3, nil, [0]];
 if !assert(!isNil "_resupply") exitWith {};
 
 // Convert UUIDs to vehicle objects
-_resupply set["vehicles", _resupply get "vehicles" apply {
-    [_x] call EFUNC(vehicle,load);
-}];
+_resupply set["vehicles", createHashMapFromArray(_resupply get "vehicles" apply {
+    [_x, [_x] call EFUNC(vehicle,load)];
+})];
 
-_vehicles apply {
+_vehiclesToSupply apply {
     private _vehicleUUID = _x;
     private _vehicle = if (_vehicleUUID isEqualType "") then {
-        [_vehicleUUID] call EFUNC(vehicle,load);
+        // Reuse the stock instance if it is one, a second instance would overwrite its changes in _updates
+        if (_vehicleUUID in (_resupply get "vehicles")) then {
+            _resupply get "vehicles" get _vehicleUUID;
+        } else {
+            [_vehicleUUID] call EFUNC(vehicle,load);
+        };
     } else {
-        _x;
+        _vehicleUUID;
     };
 
-    if !isNil "_vehicle" then {
-        if (GVAR(garage) call["doResupply", [_resupply, _resupplyType, _updates, _vehicle]]) then {
-            /* okay */
-        };
-    };
+    if (isNil "_vehicle") then { continue };
+
+    GVAR(garage) call["doResupply", [_resupply, _resupplyType, _updates, _vehicle]];
 };
 
 if !(isNil "_responseKey") then {

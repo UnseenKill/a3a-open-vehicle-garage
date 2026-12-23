@@ -291,7 +291,7 @@ class GVAR(Dialog) {
                                                     h = QUOTE(UI_LINE_HEIGHT * 1.5);
                                                     sizeEx = QUOTE(UI_LINE_HEIGHT);
                                                 };
-  
+
                                                 class VehicleDynamicText: RscControlsGroup {
                                                     idc = IDC_RSCGARAGEDIALOG_TAB_OVERVIEW_GROUP_DYNAMICTEXTHOST;
                                                     y = QUOTE(8 * UI_GRID_H + UI_PADDING_Y);

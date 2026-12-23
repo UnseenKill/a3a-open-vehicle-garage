@@ -1,5 +1,4 @@
 #include "..\script_component.hpp"
-#include "\z\a3ovg\addons\storage\script_macros.hpp"
 /* ----------------------------------------------------------------------------
 Function: a3ovg_vehicle_fnc_saveProperties
 
@@ -11,8 +10,6 @@ Parameters:
     1: _properties - Vehicle properties data <HASHMAP>
 
 Optional:
-
-Example:
 
 Returns:
     Nothing
@@ -32,9 +29,9 @@ if !assert(params[
 ]) exitWith {};
 
 private _storage = [] call EFUNC(core,getStorage);
-private _key = [_uuid, "_properties"] joinString(_storage get "_prefixSeparator");
+private _key = [_uuid, "_properties"] joinString(_storage call["getPrefixSeparator", []]);
 
 LOG_2("Writing vehicle properties %1: %2",_key,_properties);
-_storage call["write", [SECTION_VEHICLE, _key, _properties]];
+_storage call["write", [A3OVG_SECTION_VEHICLE, _key, _properties]];
 
 nil;

@@ -19,6 +19,8 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
+#pragma hemtt ignore_variables ["_y"]
+
 METHOD_PREAMBLE(count);
 A3OVG_VERIFY_SERVER();
 
@@ -28,9 +30,9 @@ if !assert(params[
 
 [_self call["getVehicleTOC", []], 0, {
     private _uuid = _x;
-    private _vehicle = [_uuid] call EFUNC(vehicle,load);
+    private _entry = _y;
 
-    if ([_vehicle] call _callback) then {
+    if ([_entry, _uuid] call _callback) then {
         INC(_accumulator);
     };
 

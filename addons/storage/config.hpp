@@ -9,7 +9,7 @@ class A3OVG_CONFIG_CLASS_BASE {
             // Not to be instantiated directly
             scope = 0;
             // Automatically save changes
-            autoCommit = 1; 
+            autoCommit = 1;
             // Class definition name as registered with util_fnc_registerClassDefinition
             className = QADDON;
             // Human-readable name; unused

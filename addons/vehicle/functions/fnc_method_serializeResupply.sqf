@@ -33,20 +33,29 @@ if !assert(params[
 
 private _vehicle = _self get "_vehicle";
 
-_data set["cargo", createHashMapFromArray[
-    ["rearm", createHashMapFromArray[
-        ["cargo", getAmmoCargo _vehicle],
-        ["aceCurrent", if (A3OVG_HAVE_ACE()) then[{[_vehicle] call ace_rearm_fnc_getSupplyCount}, {-1}]],
-        ["aceMax", getNumber(configOf _vehicle >> "ace_rearm_defaultSupply")]
+_data set["resupply", createHashMapFromArray[
+    [A3OVG_RESUPPLY_AMMO, createHashMapFromArray[
+        ["cargo", getAmmoCargo _vehicle]
     ]],
-    ["refuel", createHashMapFromArray[
-        ["cargo", getFuelCargo _vehicle],
-        ["aceCurrent", if (A3OVG_HAVE_ACE()) then[{_vehicle getVariable["ace_refuel_currentFuelCargo", -1]}, {-1}]],
-        ["aceMax", getNumber(configOf _vehicle >> "ace_refuel_fuelCargo")]
+    [A3OVG_RESUPPLY_FUEL, createHashMapFromArray[
+        ["cargo", getFuelCargo _vehicle]
     ]],
-    ["repair", createHashMapFromArray[
+    [A3OVG_RESUPPLY_REPAIR, createHashMapFromArray[
         ["cargo", getRepairCargo _vehicle]
     ]]
 ]];
+
+if (A3OVG_HAVE_ACE()) then {
+    _data get "resupply" merge[createHashMapFromArray[
+        [A3OVG_RESUPPLY_AMMO, createHashMapFromArray[
+            ["aceCurrent", [_vehicle] call ace_rearm_fnc_getSupplyCount],
+            ["aceMax", getNumber(configOf _vehicle >> "ace_rearm_defaultSupply")]
+        ]],
+        [A3OVG_RESUPPLY_FUEL, createHashMapFromArray[
+            ["aceCurrent", [_vehicle] call ace_refuel_fnc_getFuel],
+            ["aceMax", [_vehicle] call ace_refuel_fnc_getFuelCargo]
+        ]]
+    ], true];
+};
 
 nil;

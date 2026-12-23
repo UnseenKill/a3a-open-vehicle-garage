@@ -38,12 +38,12 @@ private _vehicle = _request get "_vehicle";
 if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {};
 
 private _uuid = _vehicle call["getUUID", []];
-private _pp = _request get "_pp";
+private _positionProvider = _request get "_pp";
 
 TRACE_1(QFUNC(vehicleSelect),_request);
-TRACE_2(QFUNC(vehicleSelect),_uuid,_pp);
+TRACE_2(QFUNC(vehicleSelect),_uuid,_positionProvider);
 
-private _provider = [_pp, [_request, _vehicle]] call EFUNC(util,new);
+private _provider = [_positionProvider, [_request, _vehicle]] call EFUNC(util,new);
 
 if !assert(VALIDATE_OBJECT(_provider,QUOTE(DOUBLES(PREFIX,pp_base)))) exitWith {};
 

@@ -54,4 +54,4 @@ if (isNil "_vehicle") exitWith { true };
 
 private _gauge = _vehicle call["getStateGauge", [_resupplyType]];
 
-(_gauge >= 0) && { _gauge < 1 };
+(_gauge >= 0) && (_gauge < 1);

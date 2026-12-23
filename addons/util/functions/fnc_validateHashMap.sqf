@@ -64,7 +64,7 @@ try {
         if (_key in _hashmap) then {
             if (!(isNil "_types") && { _types isEqualType [] }) then {
                 if !([_hashmap get _key] params[
-                    ["_v", nil, _types]
+                    ["_typedValue", nil, _types]
                 ]) then { throw format["invalid type for key '%1' in hashmap: expected %2, got %3", _key, _types, typeName(_hashmap get _key)] };
             };
         } else {

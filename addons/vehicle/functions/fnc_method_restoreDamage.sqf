@@ -28,15 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _vehicle) exitWith {};
 
-private _hitpointDamage = _data get "hitPoints";
-
-_vehicle setDamage(_data get "damage");
-
-if (_hitpointDamage isNotEqualTo []) then {
-    ((_hitpointDamage select 0) createHashMapFromArray (_hitPointDamage select 2)) apply {
-        TRACE_2(QFUNC(method_restoreDamage),_x,_y);
-        _vehicle setHitPointDamage[_x, _y];
-    };
-};
+call FUNC(restoreDamage);
 
 nil;

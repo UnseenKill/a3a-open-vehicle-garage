@@ -38,5 +38,5 @@ private _data = if (_reserialize) then {
 
 private _toc = _self call["serializeTOC", []];
 
-(_storage call["updateTOC", [_self get "_uuid", _toc, true]]) &&
-{ _storage call["writeVehicle", [_self get "_uuid", _data]] };
+(EGVAR(garage,garage) call["updateVehicleTOC", [_self get "_uuid", _toc, true]]) &&
+{ _storage call["writeRecord", [A3OVG_SECTION_VEHICLE, _self get "_uuid", _data]] };

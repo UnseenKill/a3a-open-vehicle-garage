@@ -10,8 +10,6 @@ Parameters:
 Optional:
     0: _vehicle - New UI selected vehicle (can be `nil`) <HASHMAP>
 
-Example:
-
 Returns:
     Nothing
 

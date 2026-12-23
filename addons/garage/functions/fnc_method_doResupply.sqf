@@ -33,76 +33,64 @@ if !assert(params[
 ]) exitWith {false};
 
 TRACE_2(QFUNC(method_doResupply),_stock,_type);
-A3OVG_GET_CONFIG(_config);
-
-private _consumption = if (_stock get "vanilla") then {
-    [_config >> "Garage" >> "Resupply" >> "VanillaConsumption" >> _type, "NUMBER", -1] call CBA_fnc_getConfigEntry;
-} else {
-    -1;
-};
-
-if (_consumption < 0) exitWith {
-    WARNING_2("Cannot resupply vehicle %1: unknown consumption for type %2",_vehicle,_type);
-    false;
-};
 
 private _isRealVehicle = (_vehicle isEqualType objNull);
-private _data = _vehicle get "_serialized";
-
-if (_vehicle isEqualType objNull) then {
-    _vehicle setOwner 2;
-};
-
-TRACE_2(QFUNC(method_doResupply),_isRealVehicle,_vehicle);
+private _applied = false;
+private _fuelLevel = 1;
 
 switch _type do {
     case A3OVG_RESUPPLY_FUEL: {
-        if (_isRealVehicle) then {
-            _vehicle setFuel 1;
+        private _className = if (_isRealVehicle) then { typeOf _vehicle } else { _vehicle call["getClassName", []] };
+        private _currentFuel = if (_isRealVehicle) then { fuel _vehicle } else { (_vehicle call["getSerialized", []]) get "fuel" get "fuel" };
+        private _rawConsumption = 1 - _currentFuel;
+
+        // Amount to draw from the stock, in the stock's unit (cargo fraction or liters)
+        private _required = [_className, _currentFuel, _stock get "vanilla"] call EFUNC(vehicle,fuelRequirement);
+
+        if (_required < 0) then {
+            WARNING_2("Cannot resupply vehicle %1: unknown consumption for type %2",_vehicle,_type);
         } else {
-            _data get "fuel" set["fuel", 1];
+            private _remaining = _required;
+            private _drawn = 0;
+
+            // Drain the stock vehicles in order until the target is covered or the stock is empty
+            if (_rawConsumption > 0) then {
+                values(_stock get "vehicles") apply {
+                    private _taken = _x call["drawResupply", [A3OVG_RESUPPLY_FUEL, _stock get "vanilla", _remaining]];
+
+                    if (_taken > 0) then {
+                        _remaining = _remaining - _taken;
+                        _drawn = _drawn + _taken;
+                        _updates set[_x call["getUUID", []], _x];
+                    };
+                };
+            };
+
+            _stock set["current", (_stock get "current") - _drawn];
+
+            _fuelLevel = if (_drawn >= _required) then { 1 } else { _currentFuel + (1 - _currentFuel) * _drawn / _required };
+            _applied = true;
         };
     };
 
+    // Repair and ammo draw from unlimited stock, so nothing is taken from the stock vehicles
     case A3OVG_RESUPPLY_REPAIR: {
-        if (_isRealVehicle) then {
-            _vehicle setDamage 0;
-        } else {
-            _data get "damage" set["damage", 0];
-            _data get "damage" get "hitPoints" set[2, _data get "damage" get "hitPoints" select 2 apply { 0 }];
-        };
+        _applied = true;
     };
 
+    // Ammo draws from unlimited stock, see repair above
     case A3OVG_RESUPPLY_AMMO: {
-        private _loadout = if (_isRealVehicle) then {
-            [magazinesAllTurrets _vehicle, getAllPylonsInfo _vehicle];
-        } else {
-            [_data get "weaponry" get "magazines", _data get "weaponry" get "pylons"];
-        };
-
-        _loadout params["_magazines","_pylons"];
-
-        {
-            _x params["_className","","_count"];
-            _magazines select _foreachIndex set[2, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
-        } forEach _magazines;
-
-        {
-            _x params["","","","_className","_count"];
-            _pylons select _foreachIndex set[4, getNumber(configFile >> "CfgMagazines" >> _className >> "count")];
-        } forEach _pylons;
-
-        if (_isRealVehicle) then {
-            [_vehicle, createHashMapFromArray[
-                ["magazines", _magazines],
-                ["pylons", _pylons]
-            ]] call EFUNC(vehicle,restoreWeaponry);
-        };
+        _applied = true;
     };
 };
 
-if !(_isRealVehicle) then {
-    _updates set[_vehicle call["getUUID", []], _vehicle];
+if (_applied) then {
+    if (_isRealVehicle) then {
+        [_vehicle, _type, _fuelLevel] call EFUNC(vehicle,resupplyObject);
+    } else {
+        _vehicle call["resupply", [_type, _fuelLevel]];
+        _updates set[_vehicle call["getUUID", []], _vehicle];
+    };
 };
 
 true;
