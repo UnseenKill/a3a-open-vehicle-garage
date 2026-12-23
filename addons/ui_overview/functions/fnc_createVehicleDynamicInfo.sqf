@@ -118,9 +118,10 @@ if ("aceMax" in (_resupply get A3OVG_RESUPPLY_AMMO) && {(_resupply get A3OVG_RES
 };
 
 if ("aceMax" in (_resupply get A3OVG_RESUPPLY_FUEL) && {(_resupply get A3OVG_RESUPPLY_FUEL get "aceMax") > 0}) then {
-    _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RefuelCapacity_Label), format["%1l of %2l (%3)",
-        _resupply get A3OVG_RESUPPLY_FUEL get "aceCurrent",
-        _resupply get A3OVG_RESUPPLY_FUEL get "aceMax",
+    _items pushBack[LLSTRING(GarageDialog_PreviewDynamic_RefuelCapacity_Label), format[
+        LLSTRING(GarageDialog_PreviewDynamic_FuelAceCargo_Text),
+        round(_resupply get A3OVG_RESUPPLY_FUEL get "aceCurrent"),
+        round(_resupply get A3OVG_RESUPPLY_FUEL get "aceMax"),
         PERCENT((_resupply get A3OVG_RESUPPLY_FUEL get "aceCurrent") / (_resupply get A3OVG_RESUPPLY_FUEL get "aceMax"))]];
 } else {
     if (_resupply get A3OVG_RESUPPLY_FUEL get "cargo" > 0) then {

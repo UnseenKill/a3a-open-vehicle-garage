@@ -77,7 +77,10 @@ if (_resupply get "vehicles" isNotEqualTo []) then {
         _fuelProgress progressSetPosition(_totalCurrent / _totalMax);
 
         if !(_isVanilla) then {
-            _fuelText ctrlSetTooltip format["%1 / %2l", _totalCurrent, _totalMax];
+            _fuelText ctrlSetText format["%1: %2", LLSTRING(ResourceBar_Fuel_Label), format[
+                LELSTRING(ui_overview,GarageDialog_PreviewDynamic_FuelAceCargo_Text),
+                round _totalCurrent, round _totalMax, ((100 * progressPosition _fuelProgress) toFixed 0) + "%"
+            ]];
         } else {
             _fuelText ctrlSetText format["%1 (%2%3)", LLSTRING(ResourceBar_Fuel_Label), (100 * progressPosition _fuelProgress) toFixed 0, "%"];
         };
