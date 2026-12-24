@@ -15,8 +15,6 @@ class A3OVG_CONFIG_CLASS_BASE {
         // (Bool [Object attached]) Whether things attached to a vehicle can be ignored when garaging
         canIgnoreAttached = QUOTE(([ARR_3(QQUOTE(Chemlight_base),QQUOTE(IRStrobeBase),QQUOTE(ACE_IR_Strobe_Effect))] findIf {(_this select 0) isKindOf _x} != -1) || {throw false};nil);
 
-        // (Bool [Object vehicle, Object player]) Whether players can store a vehicle in the garage
-
         // (Bool [Object vehicle, Object player[, Object parentVehicle]]) Whether players can store a vehicle in the garage
         canVehicleGarage[] = {
             QCOND(FEATURE_ENABLED(allowGaragingNonVehicleObjects) || {[ARR_3(QQUOTE(LandVehicle),QQUOTE(Ship),QQUOTE(Air))] findIf {__V isKindOf _x} != -1},VehicleGarageDeniedNotAVehicle),
@@ -28,6 +26,9 @@ class A3OVG_CONFIG_CLASS_BASE {
             // Called alternatively (with args vehicle+player+parentVehicle), we _want_ the vehicle attached to parentVehicle
             QCOND((count _this isNotEqualTo 3) || { !isNull attachedTo __V && { attachedTo __V isEqualTo (_this select 2) } },VehicleGarageDeniedAttachedToSomething)
         };
+
+        // (Bool [Hashmap vehicle, Object player]) Whether players can un-garage a vehicle
+        canVehicleUngarage[] = {};
 
         // (Bool [Vehicle vehicle, Object player]) Whether players can lock a vehicle from within the garage
         canVehicleLock[] = {
