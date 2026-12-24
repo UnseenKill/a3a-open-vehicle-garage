@@ -42,7 +42,9 @@ _vehicles apply {
     };
 
     INFO_2("Parking vehicle %1 for player %2",_vehicleObject,_player);
-    [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,triggerLocalEvent);
+    
+    private _canStore = [A3OVG_EVENT_VEHICLE_GARAGE_BEFORE, [_vehicleObject, _player]] call EFUNC(core,triggerResultEvent);
+    if (!isNil "_canStore" && {!_canStore}) exitWith {}; // if some handler explicitly denies storing this vehicle (returns false), we skip storing it. Otherwise, continue.
 
     private _vehicle = [_vehicleObject] call FUNC(new);
 
