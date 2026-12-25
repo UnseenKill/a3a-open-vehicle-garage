@@ -40,6 +40,12 @@ if !assert(VALIDATE_OBJECT(_vehicle,QUOTE(DOUBLES(PREFIX,vehicle)))) exitWith {}
 private _uuid = _vehicle call["getUUID", []];
 private _positionProvider = _request get "_pp";
 
+private _result = ["canVehicleUngarage", [_vehicle, player]] call EFUNC(core,runCallbackVerbose);
+if (!isNil "_result") exitWith {
+    LOG_3("%1(): un-garaging of ""%2"" declined by callback: %3",QFUNC(vehicleSelect),_vehicle,_result);
+    [_uuid, objNull] remoteExecCall[QFUNC(setMutex), 2];
+};
+
 TRACE_1(QFUNC(vehicleSelect),_request);
 TRACE_2(QFUNC(vehicleSelect),_uuid,_positionProvider);
 
