@@ -35,12 +35,6 @@ if ([_uuid] call EFUNC(core,isMutexLocked)) exitWith {
     [A3OVG_EVENT_UI_PUSHSTATUS, [format[LLSTRING(VehicleSelectDeniedMutex), _vehicle call["getDisplayName", []]], true]] call EFUNC(core,triggerLocalEvent);
 };
 
-private _result = ["canVehicleUngarage", [_vehicle, player]] call EFUNC(core,runCallbackVerbose);
-if (!isNil "_result") exitWith {
-    [_result] call EFUNC(ui,showHint);
-    LOG_3("%1(): un-garaging of ""%2"" declined by callback: %3",QFUNC(dialogButtonSelectOnClicked),_vehicle,_result);
-};
-
 [_uuid, player] remoteExecCall[QEFUNC(core,setMutex), 2];
 
 [
