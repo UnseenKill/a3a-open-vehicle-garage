@@ -45,7 +45,7 @@ private _pos = [[(_boundingBox select 2) * _viewDist, 0, 0], _viewY, 1] call BIS
 _pos = [_pos, _viewX] call BIS_fnc_rotateVector2D;
 _pos = _previewVehicle modelToWorldWorld _pos;
 
-_camera camSetPos _pos;
+_camera camSetPos ASLToAGL _pos;
 _camera camSetTarget getPos _previewVehicle;
 _camera camCommit _camCommit;
 

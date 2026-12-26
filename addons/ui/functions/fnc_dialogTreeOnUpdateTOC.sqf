@@ -61,7 +61,7 @@ _entries apply {
     if !assert(_x params[
         ["_uuid", nil, [""]],
         ["_data", nil, [createHashMap]]
-    ]) exitWith {};
+    ]) then { continue };
 
     private _parentNode = _categoryToNodeMap get(_data get "category");
     private _index = _treeView tvAdd[[_parentNode], _data get "displayName"];

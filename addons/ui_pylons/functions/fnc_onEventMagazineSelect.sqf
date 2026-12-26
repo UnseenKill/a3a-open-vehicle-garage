@@ -54,8 +54,9 @@ if (cbChecked(_controls get "pylonsCheckMirror")) then {
     _tabHostCtrl getVariable QGVAR(controls) apply {
         _x params["_comboMirrored","_mirroredIndex"];
 
-        if (_mirroredIndex == _pylonIndex) exitWith {
+        if (_mirroredIndex == _pylonIndex) then {
             _comboMirrored lbSetCurSel _selectedIndex;
+            break;
         };
     };
 };

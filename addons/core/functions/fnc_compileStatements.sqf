@@ -45,8 +45,9 @@ _statements apply {
         default { compile _x };
     };
 
-    if (!assert(!isNil "_code") || {!assert(_code isEqualType {})}) exitWith {
+    if (!assert(!isNil "_code") || {!assert(_code isEqualType {})}) then {
         ERROR_1("Callback statement could not be compiled: %1",_x);
+        continue;
     };
 
     _compiled pushBack compileFinal _code;

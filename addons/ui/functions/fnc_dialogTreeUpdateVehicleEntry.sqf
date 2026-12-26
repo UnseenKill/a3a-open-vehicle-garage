@@ -76,7 +76,7 @@ if (_nodePath isEqualTo []) then {
 if (count _nodePath isEqualTo 1) then {
     LOG_2("creating new vehicle node for %1 (%2)",_uuid,_vehicle call[ARR_2("getDisplayName",[])]);
 
-    private _index = _treeView tvAdd[[_nodePath], _vehicle call["getDisplayName", []]];
+    private _index = _treeView tvAdd[_nodePath, _vehicle call["getDisplayName", []]];
     _nodePath pushBack _index;
 };
 
