@@ -36,7 +36,10 @@ configProperties[_config >> "Callbacks", "true", true] apply {
         default { nil };
     };
 
-    if !assert(!isNil "_statements") exitWith { ERROR_2("Callback %1 not found or not array/text: %2",_key,_x) };
+    if !assert(!isNil "_statements") then {
+        ERROR_2("Callback %1 not found or not array/text: %2",_key,_x);
+        continue;
+    };
 
     private _compiled = [_statements] call FUNC(compileStatements);
 

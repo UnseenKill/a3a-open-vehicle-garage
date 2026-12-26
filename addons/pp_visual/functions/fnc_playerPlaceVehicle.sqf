@@ -403,7 +403,7 @@ _events apply { _display displayRemoveEventHandler _x };
 private _vectorDirAndUp = [vectorDir _vehicle, vectorUp _vehicle];
 
 if (_canDelete || { !GVAR(validPlacement) }) then {
-    attachedObjects _vehicle apply { deleteVehicle _x };
+    deleteVehicle attachedObjects _vehicle;
     deleteVehicle _vehicle;
     _vehicle = objNull;
 };
